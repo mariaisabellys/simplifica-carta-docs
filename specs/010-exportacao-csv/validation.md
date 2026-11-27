@@ -1,5 +1,10 @@
 # Validação documental: Exportação CSV
 
+> **Implementação local — 24/11/2026:** F010-01 e F010-03–08 foram concluídas e
+> verificadas por 93 testes automatizados e typecheck. O build Vite ficou inconclusivo em
+> `transforming…`. Homologação em Excel/Calc, browser/mobile, leitor de tela e
+> desempenho permanece pendente; não há declaração de segurança universal.
+
 > **Revalidação vigente — 27/10/2026:** `/spec:validar` reexecutado após a
 > propagação do modelo v3. Contrato documental coerente; G4, implementação e
 > testes em planilhas reais permanecem pendentes. Evidência no

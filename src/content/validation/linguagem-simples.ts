@@ -7,3 +7,23 @@ export const jargonCatalog = [
   ["fica o requerente ciente", "você precisa saber que"], ["manifestação de vontade", "pedido ou escolha"], ["efetuar", "fazer"], ["providenciar", "resolver"], ["requerente", "solicitar"], ["protocolar", "entregar"], ["pertinente", "considerar"], ["consoante", "seguir"], ["destarte", "concluir"], ["outrossim", "acrescentar"], ["doravante", "adotar"], ["subsidiar", "apoiar"], ["usufruir", "usar"], ["imprescindível", "garantir"], ["preliminarmente", "começar"], ["viabilizar", "facilitar"], ["encaminhamento", "enviar"], ["disponibilizar", "oferecer"], ["ratificar", "confirmar"], ["deferir", "aprovar"], ["indeferir", "negar"], ["conceder", "liberar"], ["pleitear", "pedir"],
 ] as const;
 export const significantExclusions = new Set("o a os as um uma uns umas ante após até com contra de desde em entre para perante por sem sob sobre trás ao aos à às do da dos das dum duma duns dumas no na nos nas num numa nuns numas pelo pela pelos pelas".split(" "));
+
+export const languageMessages = {
+  sentenceLength: (count: number) => `Esta frase tem ${count} palavras significativas. Use até 20 e divida a frase, se necessário.`,
+  paragraphFourLines: "Este parágrafo ocupa quatro linhas. Considere dividi-lo.",
+  paragraphTooLong: (lines: number) => `Este parágrafo ocupa ${lines} linhas. Divida-o em blocos de até quatro linhas.`,
+  jargon: (term: string, suggestion: string) => `Revise “${term}”. Sugestão contextual: ${suggestion}. Adapte a frase sem mudar seu sentido.`,
+  passiveVoice: "Este trecho pode estar na voz passiva. Verifique se é possível dizer quem faz a ação.",
+  directAddress: "Considere falar diretamente com o cidadão ou usar uma orientação direta.",
+  hierarchy: "A primeira frase apresenta a informação principal deste campo?",
+  noAutomaticOccurrence: "Não encontramos ocorrências automáticas nas regras avaliadas. Conclua a revisão manual.",
+  approved: "Revisão editorial concluída para os textos avaliados. Isso não comprova completude ou aprovação da Carta.",
+  failed: "Não foi possível concluir esta análise. Tente revisar novamente; você pode continuar preenchendo.",
+  inconclusive: (reason: string) => `Esta análise está inconclusiva: ${reason}. Não podemos confirmar este resultado. Você pode continuar.`,
+  changed: "O texto mudou. Revise novamente para atualizar o resultado.",
+  review: "Ainda há pontos para revisar. As sugestões não impedem continuar.",
+  notApplicable: "Não há texto aplicável a esta revisão.",
+  otherJargon: "Há termos técnicos sem explicação clara neste campo?",
+  activeVoice: "A voz usada está adequada e deixa claro quem faz a ação?",
+  clearAddress: "O texto se dirige ao público de forma clara e adequada ao campo?",
+} as const;

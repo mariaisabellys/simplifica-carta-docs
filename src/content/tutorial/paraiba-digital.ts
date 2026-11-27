@@ -1,8 +1,9 @@
 export type TutorialStepId =
+  | "prepare-data"
   | "access-platform"
-  | "sign-in"
   | "locate-registration"
   | "fill-information"
+  | "review-data"
   | "publish-service";
 
 export type TutorialAction = {
@@ -11,11 +12,12 @@ export type TutorialAction = {
 };
 
 const tutorialNavigation = [
+  { id: "prepare-data", label: "Prepare as informações" },
   { id: "access-platform", label: "Acesse a plataforma" },
-  { id: "sign-in", label: "Faça login" },
   { id: "locate-registration", label: "Localize o cadastro" },
   { id: "fill-information", label: "Cadastre as informações de sua Carta" },
-  { id: "publish-service", label: "Publique o serviço" },
+  { id: "review-data", label: "Confira as informações" },
+  { id: "publish-service", label: "Siga o fluxo oficial" },
 ] as const;
 
 const platformPreview = {
@@ -45,66 +47,52 @@ export const tutorialCartaDataContent = {
 export const tutorialParaibaDigitalContent = {
   completion: {
     title: "Guia concluído!",
-    description: "Você concluiu todas as etapas do guia para publicar sua Carta de Serviço.",
-    guidance: "Agora, confira se todas as informações foram cadastradas corretamente na plataforma oficial. Após o envio, o serviço seguirá para análise antes da publicação no Paraíba Digital.",
+    description: "Você concluiu a consulta ao guia. Isso não confirma cadastro, envio ou publicação do serviço.",
+    guidance: "Confira o estado do serviço diretamente na plataforma oficial e siga as orientações da equipe responsável.",
     homeLabel: "Voltar ao início",
     platformLabel: "Acessar plataforma oficial",
   },
   officialPlatformUrl: "https://gestor.paraibadigital.pb.gov.br/",
   title: "Publique sua Carta de Serviço",
   description:
-    "Siga o guia interativo de 5 etapas para publicar as informações do seu serviço de forma simples, direta e acessível.",
+    "Consulte as seis etapas para preparar e transferir manualmente as informações da Carta. Os passos da plataforma precisam ser confirmados com a equipe responsável.",
   progress: {
     title: "Progresso do tutorial",
-    totalSteps: 5,
+    totalSteps: 6,
     navigation: tutorialNavigation,
     stepLabelTemplate: "Etapa {current} de {total}",
     completionLabelTemplate: "{percentage}% concluído",
   },
   steps: [
     {
-      id: "access-platform",
+      id: "prepare-data",
       number: 1,
-      percentage: 20,
-      title: "Acesse a plataforma",
+      percentage: 17,
+      title: "Prepare as informações",
       description:
-        "Abra a plataforma oficial utilizada para cadastrar e gerenciar os serviços do seu órgão, clicando no botão abaixo.",
+        "Revise a Carta com a equipe responsável pelo serviço. Este guia e os dados preparados ajudam no preenchimento manual; não enviam informações à plataforma.",
       platformPreview,
-      actions: [
-        { label: "Próxima etapa", kind: "next" },
-      ] satisfies readonly TutorialAction[],
+      actions: [{ label: "Próxima etapa", kind: "next" }] satisfies readonly TutorialAction[],
     },
     {
-      id: "sign-in",
+      id: "access-platform",
       number: 2,
-      percentage: 40,
-      title: "Faça login",
-      description: "Utilize suas credenciais institucionais para acessar o sistema.",
-      instructionsTitle: "Como fazer",
-      instructions: [
-        "Informe seu usuário institucional no campo correspondente.",
-        "Digite sua senha e clique em “Entrar”.",
-        "Aguarde o redirecionamento para a página de Carta de Serviços.",
-      ],
+      percentage: 33,
+      title: "Acesse a plataforma",
+      description: "Confirme com a equipe responsável o endereço administrativo e as permissões necessárias. Use suas credenciais institucionais apenas no ambiente oficial.",
+      instructionsTitle: "Acesso institucional",
+      instructions: ["A equipe responsável deve confirmar o endereço e o perfil de acesso do seu órgão.", "Não compartilhe suas credenciais neste tutorial nem em canais não oficiais."],
       platformPreview,
       actions: [
-        { label: "Etapa anterior", kind: "previous" },
         { label: "Próxima etapa", kind: "next" },
       ] satisfies readonly TutorialAction[],
     },
     {
       id: "locate-registration",
       number: 3,
-      percentage: 60,
+      percentage: 50,
       title: "Localize o cadastro",
-      description:
-        "Encontre a seção de cadastro de novas Cartas de Serviço no menu interno.",
-      instructionsTitle: "Como fazer",
-      instructions: [
-        "No painel esquerdo, expanda o menu principal clicando em “Carta de Serviços”.",
-        "Clique em “Serviços” para ir para a página de cadastro.",
-        "Clique no botão “Novo Serviço” para começar a cadastrar um serviço.",
-      ],
+      description: "Os nomes dos menus podem variar conforme o perfil e a versão da plataforma. Peça à equipe responsável o caminho atualizado para iniciar ou localizar o cadastro da Carta.",
       platformPreview,
       actions: [
         { label: "Etapa anterior", kind: "previous" },
@@ -114,7 +102,7 @@ export const tutorialParaibaDigitalContent = {
     {
       id: "fill-information",
       number: 4,
-      percentage: 80,
+      percentage: 67,
       title: "Cadastre as informações de sua Carta",
       cartaData: tutorialCartaDataContent,
       editPrompt: "Precisa alterar alguma informação?",
@@ -125,19 +113,28 @@ export const tutorialParaibaDigitalContent = {
       ] satisfies readonly TutorialAction[],
     },
     {
-      id: "publish-service",
+      id: "review-data",
       number: 5,
+      percentage: 83,
+      title: "Confira as informações",
+      description: "Compare os dados transferidos com a Carta e confirme manualmente as opções e listas na interface oficial. Procure a equipe responsável se encontrar divergências.",
+      platformPreview,
+      actions: [
+        { label: "Etapa anterior", kind: "previous" },
+        { label: "Próxima etapa", kind: "next" },
+      ] satisfies readonly TutorialAction[],
+    },
+    {
+      id: "publish-service",
+      number: 6,
       percentage: 100,
-      title: "Publique o serviço",
+      title: "Siga o fluxo oficial",
       description:
-        "Esta é a etapa final do preenchimento. Após salvar, as informações do serviço serão enviadas para análise da equipe de Serviços Digitais antes da publicação no Paraíba Digital.",
+        "As ações disponíveis depois da conferência dependem do fluxo oficial e das permissões do seu órgão. Confirme com a equipe responsável se a ação salva, envia para análise ou publica o serviço.",
       instructionsTitle: "Como fazer",
       instructions: [
-        "Revise todas as informações e verifique se não há pendências.",
-        "Clique em “Salvar” no canto inferior direito da plataforma.",
-        "Após salvar, o serviço será encaminhado para análise da equipe de Serviços Digitais.",
-        "Aguarde a avaliação. Caso sejam necessários ajustes, você receberá orientações para realizar as correções.",
-        "Após a aprovação, o serviço estará pronto para ser publicado no Paraíba Digital.",
+        "Siga as instruções confirmadas pela equipe responsável para concluir o cadastro.",
+        "Não considere o serviço salvo, enviado para análise ou publicado sem confirmação na própria plataforma.",
       ],
       platformPreview,
       actions: [

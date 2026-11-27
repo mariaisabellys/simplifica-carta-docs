@@ -3,15 +3,16 @@
 T007 documental, 19/10/2026. Executar conforme [contrato operacional](contrato-validacao-editorial.md)
 e [plano detalhado](implementation-plan.md). IDs F008 distinguem tarefas futuras
 das tarefas globais. [Lista anterior](historico/2026-10-19-pre-t007-tasks.md).
-Contagem e matriz estão definidas documentalmente; nenhuma tarefa funcional abaixo
-foi executada pela T007.
+Contagem e matriz foram definidas documentalmente. Em 18/11/2026, tipos e
+conteúdo versionado também foram confirmados no código; o restante do motor e
+seu aceite continuam parciais.
 
 - [x] F008-01 — Aprovação explícita registrada em 27/10/2026: catálogo
   `ls-pt-BR-v1` (6 registros originais + 21 adicionais) e mensagens
   `msg-pt-BR-v1` (MSG01–MSG17). Responsável: usuário responsável pelo conteúdo
   do projeto. Sugestões permanecem contextuais; não há substituição automática
   nem homologação institucional implícita.
-- [ ] F008-02 — Criar tipos e conteúdo versionado: resultados por regra,
+- [x] F008-02 — Criar tipos e conteúdo versionado: resultados por regra,
   seis estados agregados, intervalos, revisão, checklist e MSG01–MSG17.
   Depende do contrato; reproduzir exatamente as versões aprovadas em F008-01.
 - [ ] F008-03 — Implementar contagem compartilhada T005 e segmentação pt-BR;

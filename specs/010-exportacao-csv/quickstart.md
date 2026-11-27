@@ -1,12 +1,12 @@
 # Quickstart: Exportação CSV
 
-Atualizado em 19/10/2026 — roteiro, não execução.
+Atualizado em 24/11/2026 — implementação local concluída; homologação manual pendente.
 [Versão anterior](historico/2026-10-19-pre-t009-quickstart.md).
 
 ## Estado
 
-Serializador genérico existe; carta.csv.ts já mapeia 22 dados v3.
-Isso não entrega pipeline validado, rótulos finais, safety, BOM/Blob ou download.
+O pipeline local captura e valida o snapshot v3, mapeia os 22 dados, aplica a
+proteção candidata, compõe Blob com BOM e solicita o download pela prévia.
 [Contrato atual](contrato-exportacao-v3.md) e [verificação](verification.md).
 
 ## Checks locais disponíveis
@@ -15,14 +15,14 @@ Na raiz, com Node compatível com import de TypeScript usado pelo teste
 (o registro histórico usa Node 24) e dependências do lockfile instaladas:
 
 ```sh
-node --test tests/csv.test.mjs
+node --test tests/*.test.mjs
 npm run typecheck
 npm run build
 ```
 
 No PowerShell, npm.cmd pode ser usado. Se dependências faltarem, instalar pelo
 fluxo autorizado do projeto; esta tarefa não instala nem executa checks.
-Os três testes existentes não cobrem exportação completa ou fórmulas em planilha.
+Os testes automatizados não substituem a homologação de fórmulas em planilha.
 
 ## Roteiro após implementação
 

@@ -10,22 +10,23 @@ function readStep(search) {
   return runInNewContext(`${reader}\nreadStep()`, { URLSearchParams, window: { location: { search } } });
 }
 
-test("five matching navigation entries with progress from 20 to 100 percent", () => {
-  assert.equal(content.progress.totalSteps, 5);
-  assert.deepEqual(content.steps.map(step => step.title), ["Acesse a plataforma", "Faça login", "Localize o cadastro", "Cadastre as informações de sua Carta", "Publique o serviço"]);
+test("six matching navigation entries with contracted progress percentages", () => {
+  assert.equal(content.progress.totalSteps, 6);
+  assert.deepEqual(content.steps.map(step => step.id), ["prepare-data", "access-platform", "locate-registration", "fill-information", "review-data", "publish-service"]);
   assert.deepEqual(content.progress.navigation.map(item => item.id), content.steps.map(step => step.id));
   assert.deepEqual(content.progress.navigation.map(item => item.label), content.steps.map(step => step.title));
-  assert.deepEqual(content.steps.map(step => step.number), [1, 2, 3, 4, 5]);
-  assert.deepEqual(content.steps.map(step => step.percentage), [20, 40, 60, 80, 100]);
-  assert(content.description.includes("5 etapas"));
+  assert.equal(content.steps.at(-1).title, "Siga o fluxo oficial");
+  assert.deepEqual(content.steps.map(step => step.number), [1, 2, 3, 4, 5, 6]);
+  assert.deepEqual(content.steps.map(step => step.percentage), [17, 33, 50, 67, 83, 100]);
+  assert(content.description.includes("seis etapas"));
 });
 
-test("direct query access accepts only steps 1 through 5", () => {
-  for (let number = 1; number <= 5; number++) assert.equal(readStep(`?etapa=${number}`), number);
-  for (const search of ["", "?etapa=6", "?etapa=0", "?etapa=7", "?etapa=05", "?etapa=abc"]) assert.equal(readStep(search), 1);
+test("direct query access accepts only one step value from 1 through 6", () => {
+  for (let number = 1; number <= 6; number++) assert.equal(readStep(`?etapa=${number}`), number);
+  for (const search of ["", "?etapa=0", "?etapa=7", "?etapa=05", "?etapa=abc", "?etapa=2&etapa=3"]) assert.equal(readStep(search), 1);
 });
 
-test("next and previous actions traverse five steps and publication finishes", () => {
+test("next and previous actions traverse six steps and finish returns home", () => {
   let number = readStep("?etapa=1");
   const visited = [number];
   while (content.steps[number - 1].actions.some(action => action.kind === "next")) {
@@ -33,16 +34,16 @@ test("next and previous actions traverse five steps and publication finishes", (
     assert(number <= content.steps.length);
     visited.push(number);
   }
-  assert.deepEqual(visited, [1, 2, 3, 4, 5]);
-  assert.equal(content.steps[3 + 1].id, "publish-service");
+  assert.deepEqual(visited, [1, 2, 3, 4, 5, 6]);
+  assert.equal(content.steps[3].id, "fill-information");
   assert.equal(content.steps[number - 1].percentage, 100);
   assert(content.steps[number - 1].actions.some(action => action.kind === "finish"));
-  while (content.steps[number - 1].actions.some(action => action.kind === "previous")) number--;
+  while (number > 1) number--;
   assert.equal(number, 1);
-  assert.equal(content.steps[5 - 2].id, "fill-information");
+  assert.equal(content.steps[5 - 1].id, "review-data");
   assert(page.includes('navigate(number + (action.kind === "previous" ? -1 : 1))'));
-  assert(page.includes('action.kind === "finish" ? setFinished(true)'));
-  assert(page.includes("const icons = [MonitorCog, KeyRound, ScanSearch, FilePlusCorner, Rocket]"));
+  assert(page.includes('action.kind === "finish" ? window.location.assign("/")'));
+  assert(page.includes("const icons = [ListChecks, MonitorCog, ScanSearch, FilePlusCorner, ClipboardCheck, Rocket]"));
 });
 
 const returnReader = page.match(/function readReturnHref\(\) \{[\s\S]*?\n\}/)[0];
@@ -74,7 +75,7 @@ test("step navigation preserves origin and return destination after reload", () 
       setFinished: () => {},
       setNumber: value => { number = value; context.number = value; },
     };
-    for (const next of [2, 3, 4, 5, 4, 3, 2, 1]) {
+    for (const next of [2, 3, 4, 5, 6, 5, 4, 3, 2, 1]) {
       runInNewContext(`${navigate}\nnavigate(${next})`, context);
       const search = new URL(href).search;
       assert.equal(new URLSearchParams(search).get("origem"), origin);
@@ -86,7 +87,7 @@ test("step navigation preserves origin and return destination after reload", () 
 });
 
 test("direct access and unknown origins safely return to explore", () => {
-  for (const search of ["", "?etapa=3", "?etapa=2&origem=", "?etapa=5&origem=unknown"]) {
+  for (const search of ["", "?etapa=3", "?etapa=2&origem=", "?etapa=6&origem=unknown"]) {
     assert.equal(readReturnHref(search), "/explorar-por-etapas");
   }
 });
