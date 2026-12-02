@@ -1,5 +1,25 @@
 # Verificação: Exportação CSV
 
+## Implementação de 24/11/2026
+
+Implementados snapshot profundo por gesto, validação estrutural da 007, matriz
+normativa de 22 dados, rótulos legíveis, condições K/S/ON/E, proteção candidata
+de fórmulas, quoting integral, BOM único, Blob e download local com cleanup. A
+ação foi integrada ao cabeçalho da prévia com trava, estados verdadeiros,
+retry e links que abrem e focalizam a pendência válida no formulário.
+
+Evidência automatizada: `node --test tests/*.test.mjs` aprovou 93/93 testes;
+`npm run typecheck` e `git diff --check` foram aprovados. Os sete testes novos
+usam parser CSV independente e cobrem EX01–EX14 no recorte automatizável.
+`npm run build` concluiu o TypeScript, mas o Vite permaneceu em `transforming…`
+por 60 s e foi interrompido; build permanece inconclusivo neste workspace.
+
+F010-02 permanece parcial pela ausência do ERS e da aprovação institucional da
+copy/política. F010-09–11 continuam pendentes: Excel/Calc reais,
+browsers/tecnologias assistivas e medições de 1/2 MiB. Portanto, a política
+contra fórmulas segue candidata e não homologada, e F010-12 não pode ser
+encerrada integralmente.
+
 ## Registro de 19/10/2026 — T009 documental
 
 Autor: Codex. Base: HEAD 7948d35 e alterações locais anteriores preservadas.

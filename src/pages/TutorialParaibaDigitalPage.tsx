@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, MonitorCog, KeyRound, ScanSearch, FilePlusCorner, Rocket } from "lucide-react";
+import { ArrowLeft, ArrowRight, ClipboardCheck, MonitorCog, ScanSearch, FilePlusCorner, Rocket, ListChecks } from "lucide-react";
 import { tutorialParaibaDigitalContent as content } from "../content/tutorial/paraiba-digital";
 import { TutorialCartaData } from "../components/tutorial/TutorialCartaData";
 import acessarPlataformaIllustration from "../assets/tutorial/acessar-plataforma.png";
 import computer from "../assets/tutorial/computer.svg";
-import { TutorialCompletionDialog } from "../components/tutorial/TutorialCompletionDialog";
 import { ButtonLink } from "../components/ui/ButtonLink";
 import "../styles/tutorial.css";
 
-const icons = [MonitorCog, KeyRound, ScanSearch, FilePlusCorner, Rocket];
+const icons = [ListChecks, MonitorCog, ScanSearch, FilePlusCorner, ClipboardCheck, Rocket];
 
 function readStep() {
-  const value = new URLSearchParams(window.location.search).get("etapa");
-  return value && /^[1-5]$/.test(value) ? Number(value) : 1;
+  const values = new URLSearchParams(window.location.search).getAll("etapa");
+  const value = values.length === 1 ? values[0] : null;
+  return value && /^[1-6]$/.test(value) ? Number(value) : 1;
 }
 
 function readReturnHref() {
@@ -23,7 +23,6 @@ function readReturnHref() {
 export function TutorialParaibaDigitalPage() {
   const [number, setNumber] = useState(readStep);
   const [returnHref, setReturnHref] = useState(readReturnHref);
-  const [finished, setFinished] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const explicitChange = useRef(false);
   const step = content.steps[number - 1];
@@ -36,7 +35,6 @@ export function TutorialParaibaDigitalPage() {
       explicitChange.current = true;
       setNumber(readStep());
       setReturnHref(readReturnHref());
-      setFinished(false);
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -44,22 +42,30 @@ export function TutorialParaibaDigitalPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = `${finished ? content.completion.title : step.title} | Tutorial Paraíba Digital | Simplifica Carta`;
+    document.title = `${step.title} | Tutorial Paraíba Digital | Simplifica Carta`;
     if (explicitChange.current) {
       heading.current?.focus();
       explicitChange.current = false;
     }
     return () => { document.title = previousTitle; };
-  }, [step, finished]);
+  }, [step]);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const values = url.searchParams.getAll("etapa");
+    if (values.length !== 1 || values[0] !== String(number)) {
+      url.searchParams.delete("etapa");
+      url.searchParams.append("etapa", String(number));
+      window.history.replaceState(window.history.state, "", url);
+    }
+  }, [number]);
 
   function navigate(next: number) {
     if (next === number) return;
     const url = new URL(window.location.href);
     url.searchParams.set("etapa", String(next));
-    url.hash = "";
     window.history.pushState(null, "", url);
     explicitChange.current = true;
-    setFinished(false);
     setNumber(next);
   }
 
@@ -116,13 +122,12 @@ export function TutorialParaibaDigitalPage() {
             {number === 1 && <ButtonLink href={returnHref} variant="secondary" iconLeft={<ArrowLeft size={16} aria-hidden="true" />}>Voltar</ButtonLink>}
             {step.actions.map(action =>
               <button className={action.kind === "previous" ? "button-link button-link--secondary" : "tutorial-button"} key={action.kind} type="button"
-                onClick={() => action.kind === "finish" ? setFinished(true) : navigate(number + (action.kind === "previous" ? -1 : 1))}>
+                onClick={() => action.kind === "finish" ? window.location.assign("/") : navigate(number + (action.kind === "previous" ? -1 : 1))}>
                 {action.kind === "previous" && <ArrowLeft size={16} aria-hidden="true" />}{action.label}{action.kind === "next" && <ArrowRight size={16} aria-hidden="true" />}
               </button>)}
           </div>
         </section>
       </div>
-      {finished && <TutorialCompletionDialog onClose={() => setFinished(false)} />}
     </div>
   );
 }

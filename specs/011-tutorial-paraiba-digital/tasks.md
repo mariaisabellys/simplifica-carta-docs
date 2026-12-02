@@ -2,8 +2,10 @@
 
 Revisão documental em 20/10/2026. IDs locais T001–T018 preservados; não
 confundir T011 local (assets) com T011 de docs/tasks.md (reconciliação).
-Todas as entregas abaixo continuam pendentes de execução/aceite funcional.
-A reconciliação documental não encerra automaticamente tarefas de implementação.
+Revisão de 18/11/2026: há implementação parcial funcional. Os itens comprovados
+foram marcados; fontes administrativas, sexta etapa contratada, ambientes e
+aceite continuam abertos no
+[registro atual](../../docs/verificacoes/estado-implementacao-2026-11-18.md).
 
 Base: [spec CA01–CA20](spec.md), [plan](plan.md), [plano detalhado](implementation-plan.md)
 e [contrato de integração v3](contrato-integracao-v3.md). Antecedentes no
@@ -11,7 +13,7 @@ e [contrato de integração v3](contrato-integracao-v3.md). Antecedentes no
 
 ## Fontes e contratos
 
-- [ ] **T001 — Inventariar contexto e integrações reais.**
+- [x] **T001 — Inventariar contexto e integrações reais.**
   Conferir ERS, conteúdo, página, navegação e contratos atuais 007/012.
   Separar contratos de entrega; registrar lacunas sem afirmar ausência de
   utilitários existentes. Evidência: inventário datado; CA01/05–07/16.
@@ -23,7 +25,7 @@ e [contrato de integração v3](contrato-integracao-v3.md). Antecedentes no
   Preencher as 25 linhas do contrato com nome/tela/modo/diferenças/fonte/data.
   Separar pendente de sem equivalente comprovado; entradas de listas/opções
   são manuais, sem equivalência/importação presumidas. Depende T002; CA08/17/18/20.
-- [ ] **T004 — Conferir integração com 012.**
+- [x] **T004 — Conferir integração com 012.**
   Adotar matriz já reconciliada de 25 campos, 13 abertos/12 escolhas, K/S/ON/E,
   itens por ID, vazio/default e coordenador acima das rotas. Não reintroduzir
   campos legados. Definir interface sem ciclo, CTA único e alvos reais.

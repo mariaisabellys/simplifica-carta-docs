@@ -1,20 +1,24 @@
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, CircleHelp, Plus, Trash2 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { CartaPreview } from "../components/carta/CartaPreview";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
 import { ButtonLink } from "../components/ui/ButtonLink";
 import { charterFormPageContent } from "../content/pages/formulario-carta";
 import { organizeInformationPageContent, type PreparationInformationId } from "../content/pages/organizar-informacoes";
+import { languageMessages } from "../content/validation/linguagem-simples";
 import { categoriasServico, modalidadesEtapa, perfisUsuario, publicosEspecificos, subcategoriasPorCategoria, tiposPrazo } from "../features/carta/carta.catalogs";
 import { criarModeloPreviaCarta } from "../features/carta/carta.preview";
 import { adicionarDocumento, adicionarEtapa, moverEtapa as moverEtapaNaCarta, removerDocumento as removerDocumentoDaCarta, removerEtapa as removerEtapaDaCarta, selecionarCategoria } from "../features/carta/carta.operations";
 import { useCartaSession } from "../features/carta/CartaSessionProvider";
 import { validarCartaObrigatoria, type CharterPartId, type ValidacaoCarta } from "../features/carta/carta.validation";
-import { analisarLinguagemSimples } from "../features/carta/carta.language";
-import type { LanguageReview } from "../features/carta/carta.language.types";
+import { analisarLinguagemSimples, criarRevisaoNaoAnalisada, explicacaoJargaoValida } from "../features/carta/carta.language";
+import { medirParagrafosDoControle } from "../features/carta/carta.language.geometry";
+import { criarAlvosLinguagem } from "../features/carta/carta.language.targets";
+import type { LanguageChecklist, LanguageGeometry, LanguageManualAnswer, LanguageOccurrence, LanguageReview, LanguageTargetReview } from "../features/carta/carta.language.types";
 import type { CartaServico, TipoAgendamento } from "../features/carta/carta.types";
 
 const parts = charterFormPageContent.parts;
+const LanguageReviewContext = createContext<LanguageReview | null>(null);
 const uid = () => typeof crypto !== "undefined" && "randomUUID" in crypto
   ? crypto.randomUUID()
   : `item-${Date.now()}-${Math.random().toString(16).slice(2)}`;
@@ -28,6 +32,10 @@ export function FormularioCartaPage() {
   const [partId, setPartId] = useState<CharterPartId>("about-service");
   const [touched, setTouched] = useState(() => new Set<string>());
   const [languageReview, setLanguageReview] = useState<LanguageReview | null>(null);
+  const [languageChecklist, setLanguageChecklist] = useState<LanguageChecklist>({});
+  const [languageGeometry, setLanguageGeometry] = useState<LanguageGeometry>({});
+  const [resolvedJargon, setResolvedJargon] = useState(() => new Set<string>());
+  const [explanationDrafts, setExplanationDrafts] = useState<Record<string, string>>({});
   const [announcement, setAnnouncement] = useState("");
   const partIndex = parts.findIndex((item) => item.id === partId);
   const part = parts[partIndex];
@@ -35,10 +43,63 @@ export function FormularioCartaPage() {
   const previewModel = useMemo(() => criarModeloPreviaCarta(carta), [carta]);
   const reviewIsCurrent = review?.revision === revision;
   const ready = reviewIsCurrent && review.status === "complete";
+  const handledTarget = useRef(false);
+
+  useEffect(() => {
+    if (handledTarget.current) return;
+    handledTarget.current = true;
+    const targetId = new URLSearchParams(window.location.search).get("campo");
+    const targetIssue = targetId ? currentIssues.find((item) => item.targetId === targetId) : undefined;
+    if (!targetIssue) return;
+    setTouched((current) => new Set(current).add(targetIssue.campo));
+    setPartId(targetIssue.partId);
+    focusAfterRender(targetIssue.targetId);
+  }, [currentIssues]);
+
+  useEffect(() => {
+    if (typeof ResizeObserver === "undefined") return;
+    const widths = new Map<string, number>();
+    const paths = new Map<Element, string>();
+    const observer = new ResizeObserver((entries) => {
+      const invalidated = entries.filter((entry) => {
+        const previous = widths.get(entry.target.id);
+        widths.set(entry.target.id, entry.contentRect.width);
+        return previous !== undefined && Math.abs(previous - entry.contentRect.width) > 0.5;
+      }).map((entry) => paths.get(entry.target)).filter((path): path is string => !!path);
+      if (!invalidated.length) return;
+      setLanguageGeometry((current) => {
+        const next = { ...current };
+        invalidated.forEach((path) => { next[path] = undefined; });
+        return next;
+      });
+    });
+    for (const target of criarAlvosLinguagem(carta, true)) {
+      const control = document.getElementById(target.targetId);
+      if (!(control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement)) continue;
+      widths.set(control.id, control.getBoundingClientRect().width);
+      paths.set(control, target.fieldPath);
+      observer.observe(control);
+    }
+    return () => observer.disconnect();
+  }, [partId, carta.etapas.length, carta.publicoRequisitos.documentos.length]);
+
+  useEffect(() => {
+    if (!languageReview || languageReview.status === "nao-analisado") return;
+    setLanguageReview(analisarLinguagemSimples(carta, { textRevision: revision, checklist: languageChecklist, geometry: languageGeometry, resolvedJargonOccurrenceIds: resolvedJargon }));
+  }, [languageGeometry]);
+
+  useEffect(() => {
+    if (!document.fonts || document.fonts.status !== "loading") return;
+    let active = true;
+    void document.fonts.ready.then(() => {
+      if (active) setLanguageGeometry((current) => collectMountedGeometry(current));
+    });
+    return () => { active = false; };
+  }, [partId]);
 
   const update = (mutate: (next: CartaServico) => void | CartaServico) => {
     updateCarta(mutate);
-    setLanguageReview(null);
+    setLanguageReview(criarRevisaoNaoAnalisada(revision + 1));
   };
   const markTouched = (path: string) => setTouched((current) => new Set(current).add(path));
   const errorFor = (path: string) => (touched.has(path) || reviewIsCurrent)
@@ -48,8 +109,78 @@ export function FormularioCartaPage() {
 
   function runReview() {
     const result = reviewCarta();
-    setLanguageReview(analisarLinguagemSimples(carta));
+    const geometry = collectMountedGeometry(languageGeometry);
+    setLanguageGeometry(geometry);
+    const editorial = analyzeLanguage(languageChecklist, geometry, resolvedJargon);
+    setLanguageReview(editorial);
+    announce(editorial.message);
     if (result.issues.length) focusIssue(result.issues[0]);
+  }
+
+  function analyzeLanguage(checklist = languageChecklist, geometry = languageGeometry, resolved = resolvedJargon) {
+    return analisarLinguagemSimples(carta, { textRevision: revision, checklist, geometry, resolvedJargonOccurrenceIds: resolved });
+  }
+
+  function collectMountedGeometry(current: LanguageGeometry): LanguageGeometry {
+    const next = { ...current };
+    for (const target of criarAlvosLinguagem(carta)) {
+      const control = document.getElementById(target.targetId);
+      if (!(control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement)) continue;
+      const measurement = medirParagrafosDoControle(control, revision);
+      if (measurement) next[target.fieldPath] = { text: control.value, ...measurement };
+    }
+    return next;
+  }
+
+  function editorialTargetFromEvent(event: FormEvent<HTMLElement>) {
+    const control = event.target;
+    if (!(control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement)) return null;
+    const target = criarAlvosLinguagem(carta, true).find((item) => item.targetId === control.id);
+    return target ? { target, control } : null;
+  }
+
+  function handleEditorialChange(event: FormEvent<HTMLElement>) {
+    const match = editorialTargetFromEvent(event);
+    if (!match) return;
+    setLanguageChecklist((current) => ({ ...current, [match.target.fieldPath]: undefined }));
+    setLanguageGeometry((current) => ({ ...current, [match.target.fieldPath]: undefined }));
+    setResolvedJargon(new Set());
+    setLanguageReview(criarRevisaoNaoAnalisada(revision + 1));
+  }
+
+  function handleEditorialBlur(event: FormEvent<HTMLElement>) {
+    const match = editorialTargetFromEvent(event);
+    if (!match || !match.control.value.trim()) return;
+    const measurement = medirParagrafosDoControle(match.control, revision);
+    const geometry = measurement
+      ? { ...languageGeometry, [match.target.fieldPath]: { text: match.control.value, ...measurement } }
+      : languageGeometry;
+    setLanguageGeometry(geometry);
+    setLanguageReview(analyzeLanguage(languageChecklist, geometry, resolvedJargon));
+  }
+
+  function answerChecklist(fieldPath: string, key: keyof NonNullable<LanguageChecklist[string]>, answer: LanguageManualAnswer) {
+    const checklist = { ...languageChecklist, [fieldPath]: { ...languageChecklist[fieldPath], [key]: answer } };
+    setLanguageChecklist(checklist);
+    setLanguageReview(analyzeLanguage(checklist, languageGeometry, resolvedJargon));
+  }
+
+  function focusLanguageTarget(target: LanguageTargetReview) {
+    setPartId(target.partId);
+    focusAfterRender(target.targetId);
+  }
+
+  function confirmJargon(found: LanguageOccurrence) {
+    const target = criarAlvosLinguagem(carta).find((item) => item.targetId === found.targetId);
+    const explanation = explanationDrafts[found.id] ?? "";
+    if (!target || !explicacaoJargaoValida(target.text, found, explanation)) {
+      announce("Informe o trecho explicativo na mesma frase ou na frase seguinte do mesmo parágrafo.");
+      return;
+    }
+    const resolved = new Set(resolvedJargon).add(found.id);
+    setResolvedJargon(resolved);
+    setLanguageReview(analyzeLanguage(languageChecklist, languageGeometry, resolved));
+    announce("Explicação vinculada a esta revisão editorial.");
   }
 
   function focusIssue(item: ValidacaoCarta) {
@@ -107,7 +238,7 @@ export function FormularioCartaPage() {
     <nav className="charter-part-tabs" aria-label="Partes da Carta"><ol>{parts.map((item, index) => <li key={item.id}><button type="button" aria-current={item.id === partId ? "step" : undefined} className={item.id === partId ? "is-active" : ""} onClick={() => setPartId(item.id)}><span>{index + 1}</span>{item.title}</button></li>)}</ol></nav>
     <div className="charter-form-layout">
       <aside className="charter-form-sidebar"><h2>Progresso da Carta</h2><strong>{currentIssues.length ? `${currentIssues.length} pendência(s)` : "Sem pendências detectadas"}</strong><small>Parte {partIndex + 1} de {parts.length}</small><p>Você pode mudar de parte sem perder o que já preencheu.</p></aside>
-      <main className="charter-form-content">
+      <LanguageReviewContext.Provider value={languageReview}><main className="charter-form-content" onChangeCapture={handleEditorialChange} onBlurCapture={handleEditorialBlur}>
         <section className="charter-part-heading"><p className="eyebrow">Parte {partIndex + 1} de {parts.length}</p><h2>{part.title}</h2><p>{part.description}</p></section>
         {partId === "about-service" ? <AboutService carta={carta} update={update} errorFor={errorFor} touch={markTouched} announce={announce} /> : null}
         {partId === "audience-requirements" ? <Audience carta={carta} update={update} errorFor={errorFor} touch={markTouched} addDocument={addDocument} removeDocument={removeDocument} /> : null}
@@ -116,8 +247,8 @@ export function FormularioCartaPage() {
         {partId === "final-information" ? <FinalInfo carta={carta} update={update} touch={markTouched} /> : null}
         <div className="charter-part-navigation"><button type="button" className="button-link button-link--outline-navy" disabled={partIndex === 0} onClick={() => setPartId(parts[partIndex - 1].id)}><ArrowLeft size={16} aria-hidden="true" />Parte anterior</button>{partIndex < parts.length - 1 ? <button type="button" className="button-link button-link--primary" onClick={() => setPartId(parts[partIndex + 1].id)}>Próxima parte<ArrowRight size={16} aria-hidden="true" /></button> : <button type="button" className="button-link button-link--primary" onClick={runReview}>Revisar Carta</button>}</div>
         {reviewIsCurrent ? <ReviewSummary review={review} ready={ready} focusIssue={focusIssue} /> : null}
-        {languageReview ? <LanguageSummary review={languageReview} /> : null}
-      </main>
+        {languageReview ? <LanguageSummary review={languageReview} checklist={languageChecklist} explanationDrafts={explanationDrafts} setExplanationDrafts={setExplanationDrafts} answerChecklist={answerChecklist} focusTarget={focusLanguageTarget} confirmJargon={confirmJargon} /> : null}
+      </main></LanguageReviewContext.Provider>
       <aside className="charter-live-preview" aria-labelledby={`inline-preview-${part.id}-heading`}><div className="charter-inline-preview__heading"><div><p className="eyebrow">Prévia ao vivo</p><h2 id={`inline-preview-${part.id}-heading`}>Veja a Carta enquanto preenche</h2></div><ButtonLink href="/previa" variant="outline-navy">Abrir prévia completa</ButtonLink></div><CartaPreview model={previewModel} idPrefix={`form-preview-${part.id}`} headingLevel={3} /></aside>
     </div>
   </div></div>;
@@ -128,13 +259,23 @@ type FieldProps = { label: string; id: string; path: string; value: string; onCh
 
 function Field({ label, id, path, value, onChange, touch, issue, help, type = "text" }: FieldProps) {
   const descriptionId = `${id}-description`;
-  return <label className="charter-field" htmlFor={id}><span>{label}</span><input id={id} type={type} value={value} onChange={(event) => onChange(event.target.value)} onBlur={() => touch(path)} aria-invalid={issue ? true : undefined} aria-describedby={(help || issue) ? descriptionId : undefined} />{help || issue ? <small id={descriptionId} className={issue ? "charter-error" : undefined}>{issue?.mensagem ?? help}</small> : null}</label>;
+  const editorial = useContext(LanguageReviewContext)?.occurrences.filter((item) => item.fieldPath === path) ?? [];
+  const editorialId = `${id}-editorial`;
+  const describedBy = [help || issue ? descriptionId : "", editorial.length ? editorialId : ""].filter(Boolean).join(" ") || undefined;
+  return <label className="charter-field" htmlFor={id}><span>{label}</span><input id={id} type={type} value={value} onChange={(event) => onChange(event.target.value)} onBlur={() => touch(path)} aria-invalid={issue ? true : undefined} aria-describedby={describedBy} />{help || issue ? <small id={descriptionId} className={issue ? "charter-error" : undefined}>{issue?.mensagem ?? help}</small> : null}{editorial.length ? <EditorialMessages id={editorialId} occurrences={editorial} /> : null}</label>;
 }
 
 function TextArea(props: FieldProps) {
   const { label, id, path, value, onChange, touch, issue, help } = props;
   const descriptionId = `${id}-description`;
-  return <label className="charter-field" htmlFor={id}><span>{label}</span><textarea id={id} value={value} onChange={(event) => onChange(event.target.value)} onBlur={() => touch(path)} rows={5} aria-invalid={issue ? true : undefined} aria-describedby={(help || issue) ? descriptionId : undefined} />{help || issue ? <small id={descriptionId} className={issue ? "charter-error" : undefined}>{issue?.mensagem ?? help}</small> : null}</label>;
+  const editorial = useContext(LanguageReviewContext)?.occurrences.filter((item) => item.fieldPath === path) ?? [];
+  const editorialId = `${id}-editorial`;
+  const describedBy = [help || issue ? descriptionId : "", editorial.length ? editorialId : ""].filter(Boolean).join(" ") || undefined;
+  return <label className="charter-field" htmlFor={id}><span>{label}</span><textarea id={id} value={value} onChange={(event) => onChange(event.target.value)} onBlur={() => touch(path)} rows={5} aria-invalid={issue ? true : undefined} aria-describedby={describedBy} />{help || issue ? <small id={descriptionId} className={issue ? "charter-error" : undefined}>{issue?.mensagem ?? help}</small> : null}{editorial.length ? <EditorialMessages id={editorialId} occurrences={editorial} /> : null}</label>;
+}
+
+function EditorialMessages({ id, occurrences }: { id: string; occurrences: readonly LanguageOccurrence[] }) {
+  return <span id={id} className="charter-editorial-messages">{occurrences.map((item) => <small key={item.id}>{item.message}</small>)}</span>;
 }
 
 function Guidance({ infoId, complement }: { infoId: PreparationInformationId; complement?: string }) {
@@ -202,6 +343,35 @@ function ReviewSummary({ review, ready, focusIssue }: { review: NonNullable<Retu
   return <section className={`charter-review ${ready ? "is-complete" : "has-issues"}`} aria-live="polite"><h3>{review.status === "failed" ? "Não foi possível concluir a revisão" : ready ? "Informações obrigatórias concluídas" : "Ainda há informações para revisar"}</h3>{review.status === "failed" ? <p>Tente revisar novamente. A Carta continua disponível para edição.</p> : review.issues.length ? <ol>{review.issues.map((item) => <li key={`${item.campo}-${item.mensagem}`}><button type="button" onClick={() => focusIssue(item)}><strong>{item.label}:</strong> {item.mensagem}</button></li>)}</ol> : <p>A estrutura está completa no snapshot atual. Isso não representa aprovação institucional nem publicação automática.</p>}<div className="charter-review__actions"><ButtonLink href="/previa" variant="outline-navy">Conferir prévia</ButtonLink><ButtonLink href="/tutorial-paraiba-digital?etapa=1&origem=guia" variant={ready ? "primary" : "secondary"} iconRight={<ArrowRight size={16} aria-hidden="true" />}>{ready ? "Ver tutorial de publicação" : "Consultar tutorial com dados parciais"}</ButtonLink></div></section>;
 }
 
-function LanguageSummary({ review }: { review: LanguageReview }) {
-  return <section className={`charter-language-review ${review.occurrences.length ? "has-guidance" : "is-pending"}`} aria-live="polite"><h3>Revisão em linguagem simples</h3><p>{review.message}</p>{review.occurrences.length ? <ul>{review.occurrences.map((item) => <li key={item.id}><strong>{item.fieldPath}</strong>: {item.message}{item.excerpt ? <blockquote>{item.excerpt}</blockquote> : null}</li>)}</ul> : null}<small>Esta orientação editorial não bloqueia prévia, navegação ou exportação.</small></section>;
+type LanguageSummaryProps = {
+  review: LanguageReview;
+  checklist: LanguageChecklist;
+  explanationDrafts: Record<string, string>;
+  setExplanationDrafts: (value: Record<string, string>) => void;
+  answerChecklist: (fieldPath: string, key: keyof NonNullable<LanguageChecklist[string]>, answer: LanguageManualAnswer) => void;
+  focusTarget: (target: LanguageTargetReview) => void;
+  confirmJargon: (occurrence: LanguageOccurrence) => void;
+};
+
+function LanguageSummary({ review, checklist, explanationDrafts, setExplanationDrafts, answerChecklist, focusTarget, confirmJargon }: LanguageSummaryProps) {
+  return <section className={`charter-language-review ${review.status === "aprovado" ? "is-complete" : "has-guidance"}`} aria-labelledby="language-review-title">
+    <h3 id="language-review-title">Revisão em linguagem simples</h3><p><strong>Estado:</strong> {review.status.replaceAll("-", " ")}.</p><p>{review.message}</p>
+    {review.targetReviews.map((target) => {
+      const answers = checklist[target.fieldPath] ?? {};
+      const prose = target.ruleResults.some(({ ruleId }) => ruleId === "information-hierarchy");
+      const occurrences = review.occurrences.filter((item) => item.fieldPath === target.fieldPath);
+      return <article className="charter-language-target" key={target.fieldPath}><h4><button type="button" onClick={() => focusTarget(target)}>{target.label}</button></h4>
+        {occurrences.length ? <ul>{occurrences.map((item) => <li key={item.id}><button type="button" className="charter-language-focus" onClick={() => focusTarget(target)}>{item.message}</button>{item.excerpt ? <blockquote>{item.excerpt}</blockquote> : null}{item.ruleId === "unexplained-jargon" ? <div className="charter-language-explanation"><label htmlFor={`explanation-${safeDomId(item.id)}`}>Trecho que explica o termo</label><input id={`explanation-${safeDomId(item.id)}`} value={explanationDrafts[item.id] ?? ""} onChange={(event) => setExplanationDrafts({ ...explanationDrafts, [item.id]: event.target.value })} /><button type="button" className="button-link button-link--outline-navy" onClick={() => confirmJargon(item)}>Confirmar explicação</button></div> : null}</li>)}</ul> : null}
+        <ChecklistQuestion name={`${target.targetId}-jargon`} question={languageMessages.otherJargon} value={answers.otherJargon} onChange={(answer) => answerChecklist(target.fieldPath, "otherJargon", answer)} />
+        {prose ? <><ChecklistQuestion name={`${target.targetId}-voice`} question={languageMessages.activeVoice} value={answers.activeVoice} onChange={(answer) => answerChecklist(target.fieldPath, "activeVoice", answer)} /><ChecklistQuestion name={`${target.targetId}-address`} question={languageMessages.clearAddress} value={answers.directAddress} onChange={(answer) => answerChecklist(target.fieldPath, "directAddress", answer)} /><ChecklistQuestion name={`${target.targetId}-hierarchy`} question={languageMessages.hierarchy} value={answers.hierarchy} onChange={(answer) => answerChecklist(target.fieldPath, "hierarchy", answer)} /></> : null}
+      </article>;
+    })}
+    <small>Esta orientação editorial não altera o texto nem bloqueia prévia, navegação, cópia ou exportação.</small>
+  </section>;
 }
+
+function ChecklistQuestion({ name, question, value, onChange }: { name: string; question: string; value?: LanguageManualAnswer; onChange: (answer: LanguageManualAnswer) => void }) {
+  return <fieldset className="charter-language-question"><legend>{question}</legend><div>{(["sim", "nao", "revisar"] as const).map((answer) => <label key={answer}><input type="radio" name={name} checked={value === answer} onChange={() => onChange(answer)} />{answer === "sim" ? "Sim" : answer === "nao" ? "Não" : "A revisar"}</label>)}</div></fieldset>;
+}
+
+function safeDomId(value: string) { return value.replace(/[^a-zA-Z0-9_-]/g, "-"); }
