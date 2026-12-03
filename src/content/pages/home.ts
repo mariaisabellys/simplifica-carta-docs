@@ -57,7 +57,7 @@ export const homeContent = {
         number: 2,
         eyebrow: "Reúna",
         title: "Organizar informações",
-        description: "Reúna todas as informações necessárias",
+        description: "Reúna todas as informações necessárias.",
         href: "/organizar-informacoes",
       },
       {
@@ -72,8 +72,8 @@ export const homeContent = {
         id: "simular",
         number: 4,
         eyebrow: "Conclua",
-        title: "Simular publicação",
-        description: "Siga o tutorial para publicar a carta na plataforma.",
+        title: "Publicar o serviço",
+        description: "Aprenda a cadastrar o serviço no Paraíba Digital.",
         href: "/tutorial-paraiba-digital",
       },
     ] satisfies readonly HomeProcessStep[],
@@ -82,7 +82,7 @@ export const homeContent = {
     eyebrow: "Não sabe por onde começar?",
     title: "Conheça primeiro o que é uma Carta de Serviços",
     description:
-      "Entenda o que caracteriza uma Carta de Serviços e qual é sua finalidade",
+      "Entenda o que caracteriza uma Carta de Serviços e qual é a sua finalidade",
     actionLabel: "O que é a Carta de Serviço?",
     actionHref: "/o-que-e-carta-de-servicos",
   },

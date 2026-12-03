@@ -181,6 +181,9 @@ textarea {
   width: 100%;
   max-width: none;
   padding: 0;
+  /* main grows to fill the screen (flex: 1); paint that extra space white like the page,
+     instead of letting the grey html background show above the footer. */
+  background: var(--color-background-default);
 }
 
 .site-main:has(.charter-page) {
@@ -656,7 +659,7 @@ textarea {
   border: 2px solid var(--color-home-navy);
 }
 
-.explore-guide-cta {
+.cta-banner {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -671,14 +674,14 @@ textarea {
   box-shadow: var(--shadow-explore-cta);
 }
 
-.explore-guide-cta p {
+.cta-banner p {
   margin: 0;
   color: var(--color-text-secondary);
   font-size: 0.875rem;
   line-height: 1.5;
 }
 
-.explore-guide-cta__icon {
+.cta-banner__icon {
   display: grid;
   place-items: center;
   width: var(--space-16);
@@ -688,35 +691,35 @@ textarea {
   background: var(--color-brand-orange);
 }
 
-.explore-guide-cta__icon svg {
+.cta-banner__icon svg {
   width: var(--space-8);
   height: var(--space-8);
 }
 
-.explore-guide-cta .explore-guide-cta__label {
+.cta-banner .cta-banner__label {
   margin-bottom: var(--space-2);
   color: var(--color-home-navy);
   font-size: 0.75rem;
   font-weight: 800;
 }
 
-.explore-guide-cta h2 {
+.cta-banner h2 {
   margin-bottom: var(--space-2);
   color: var(--color-home-navy);
   font-size: 1.25rem;
   line-height: 1.3;
 }
 
-.explore-guide-cta .button-link--primary {
+.cta-banner .button-link--primary {
   background: var(--color-brand-orange);
   text-align: center;
 }
 
-.explore-guide-cta .button-link--primary:hover {
+.cta-banner .button-link--primary:hover {
   background: var(--color-charter-orange);
 }
 
-.explore-guide-cta .button-link--primary:active {
+.cta-banner .button-link--primary:active {
   background: var(--color-feedback-warning);
 }
 
@@ -726,11 +729,11 @@ textarea {
     padding: var(--space-6);
   }
 
-  .explore-guide-cta {
+  .cta-banner {
     grid-template-columns: auto minmax(0, 1fr);
   }
 
-  .explore-guide-cta .button-link {
+  .cta-banner .button-link {
     grid-column: 2;
     justify-self: start;
   }
@@ -808,98 +811,119 @@ textarea {
 }
 
 .home-section-heading {
-  max-width: 47rem;
-  margin: 0 auto var(--space-12);
+  margin: 0 auto var(--space-16);
   text-align: center;
 }
 
-.home-section-heading h2,
-.home-intro-cta h2 {
+.home-section-heading h2 {
   color: var(--color-home-navy);
 }
 
-.home-section-heading p,
-.home-intro-cta p {
+.home-section-heading p {
+  max-width: 700px;
+  margin: 0 auto;
   color: var(--color-home-muted);
   line-height: 1.65;
 }
 
 .process-grid {
+  --process-circle: 3.25rem;
+  --process-ring: 6px; /* room for the outer ring drawn with box-shadow */
+  --process-gap: var(--space-8);
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-6);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--process-gap);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.process-step {
-  position: relative;
-  padding-top: 4.5rem;
+/* One connector line through the circles' vertical centre, from the centre of
+   step 1 to the centre of step 4 (half a column in from each side), behind them. */
+.process-grid::before {
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--process-ring) + var(--process-circle) / 2 - 1px);
+  left: calc((100% - 3 * var(--process-gap)) / 8);
+  right: calc((100% - 3 * var(--process-gap)) / 8);
+  height: 2px;
+  content: "";
+  background: var(--color-neutral-200);
 }
 
-.process-step:not(:last-child)::after {
-  position: absolute;
-  top: 2rem;
-  right: -1.5rem;
-  width: 3rem;
-  height: 1px;
-  content: "";
-  background: var(--color-home-cyan);
+.process-step {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  min-width: 0;
+  align-content: start;
+  align-items: start;
+  justify-items: center;
+  text-align: center;
 }
 
 .process-step__number {
-  position: absolute;
-  top: 0;
-  left: 0;
+  position: relative;
+  z-index: 1;
   display: grid;
-  width: 4rem;
-  height: 4rem;
+  width: var(--process-circle);
+  height: var(--process-circle);
+  margin: var(--process-ring) 0 calc(var(--process-ring) + var(--space-5));
   place-items: center;
-  color: var(--color-home-navy);
+  color: var(--color-white);
   font-size: 1.25rem;
   font-weight: 800;
-  background: #e6f8fb;
-  border: 2px solid var(--color-home-cyan);
+  line-height: 1;
+  background: var(--color-home-cyan);
   border-radius: 50%;
+  /* White gap, then a thin dark-blue outer ring. */
+  box-shadow: 0 0 0 3px var(--color-white), 0 0 0 5px var(--color-home-navy);
 }
 
 .process-step__eyebrow {
-  margin-bottom: var(--space-2);
+  margin: 0 0 var(--space-2);
   color: var(--color-home-orange) !important;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 800;
+  letter-spacing: .06em;
   text-transform: uppercase;
 }
 
 .process-step h3 {
-  margin-bottom: var(--space-2);
-  font-size: 1.25rem;
-}
-
-.process-step > p:last-child {
-  color: var(--color-home-muted);
-  line-height: 1.55;
-}
-
-.home-intro-cta {
-  background: var(--color-home-cta-background);
-}
-
-.home-intro-cta__inner {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: var(--space-8);
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
-}
-
-.home-intro-cta h2 {
-  margin-bottom: var(--space-2);
-}
-
-.home-intro-cta .eyebrow {
+  margin: 0 0 var(--space-2);
   color: var(--color-home-navy);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.process-step__description {
+  width: 100%;
+  max-width: 200px;
+  margin: 0 auto;
+  color: var(--color-home-muted);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.55;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.home-cta {
+  padding-bottom: clamp(3.5rem, 8vw, 6rem);
+}
+
+/* On the home page the banner follows the process section, which already has bottom padding. */
+.home-cta .cta-banner {
+  margin-top: 0;
+}
+
+.cta-banner--home .cta-banner__label {
+  text-transform: uppercase;
 }
 
 .site-footer--expanded {
@@ -1173,10 +1197,11 @@ h3 {
   }
 
   .process-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-12);
   }
 
-  .process-step:nth-child(2)::after {
+  .process-grid::before {
     display: none;
   }
 
@@ -1213,7 +1238,6 @@ h3 {
   }
 
   .process-grid,
-  .home-intro-cta__inner,
   .site-footer__grid {
     grid-template-columns: 1fr;
   }
@@ -1223,14 +1247,14 @@ h3 {
     padding: var(--space-6);
   }
 
-  .explore-guide-cta {
+  .cta-banner {
     gap: var(--space-4);
     margin-top: var(--space-8);
     padding: var(--space-4);
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .explore-guide-cta .button-link {
+  .cta-banner .button-link {
     grid-column: 1;
     justify-self: stretch;
   }
@@ -1248,13 +1272,14 @@ h3 {
     justify-self: start;
   }
 
-  .process-step:not(:last-child)::after {
-    display: none;
+  .process-grid {
+    row-gap: var(--space-10);
   }
 
-  .home-intro-cta__inner {
-    gap: var(--space-5);
+  .home-section-heading {
+    margin-bottom: var(--space-12);
   }
+
 }
 
 .organize-page { background: var(--color-white); min-height: 100%; padding: 2rem 0 5rem; }

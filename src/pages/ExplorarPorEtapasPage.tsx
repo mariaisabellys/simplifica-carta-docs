@@ -1,6 +1,6 @@
 import { Breadcrumb } from "../components/ui/Breadcrumb";
-import { ArrowRight, Route } from "lucide-react";
-import { ButtonLink } from "../components/ui/ButtonLink";
+import { Route } from "lucide-react";
+import { CtaBanner } from "../components/ui/CtaBanner";
 import { ExploreStepsCarousel } from "../components/explorar/ExploreStepsCarousel";
 import { explorePageContent } from "../content/pages/explorar-por-etapas";
 
@@ -14,17 +14,15 @@ export function ExplorarPorEtapasPage() {
           <p>{explorePageContent.description}</p>
         </header>
         <ExploreStepsCarousel />
-        <section className="explore-guide-cta" aria-labelledby="explore-guide-title">
-          <span className="explore-guide-cta__icon" aria-hidden="true"><Route /></span>
-          <div className="explore-guide-cta__content">
-            <p className="explore-guide-cta__label">{explorePageContent.guideCta.label}</p>
-            <h2 id="explore-guide-title">{explorePageContent.guideCta.title}</h2>
-            <p>{explorePageContent.guideCta.description}</p>
-          </div>
-          <ButtonLink href={explorePageContent.guideCta.href} variant="primary" iconRight={<ArrowRight size={16} aria-hidden="true" />}>
-            {explorePageContent.guideCta.actionLabel}
-          </ButtonLink>
-        </section>
+        <CtaBanner
+          id="explore-guide"
+          icon={<Route />}
+          label={explorePageContent.guideCta.label}
+          title={explorePageContent.guideCta.title}
+          description={explorePageContent.guideCta.description}
+          actionLabel={explorePageContent.guideCta.actionLabel}
+          actionHref={explorePageContent.guideCta.href}
+        />
       </div>
     </div>
   );
