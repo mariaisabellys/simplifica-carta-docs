@@ -12,7 +12,6 @@ export function ExplorarPorEtapasPage() {
           <Breadcrumb items={[{ label: "Início", href: "/" }, { label: explorePageContent.title, current: true }]} />
           <h1>{explorePageContent.introTitle}</h1>
           <p>{explorePageContent.description}</p>
-          <span className="explore-intro__accent" aria-hidden="true" />
         </header>
         <ExploreStepsCarousel />
         <section className="explore-guide-cta" aria-labelledby="explore-guide-title">
