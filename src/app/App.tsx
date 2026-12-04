@@ -41,7 +41,7 @@ export function App() {
   const CurrentPage = route.Component;
 
   return (
-    <AppShell currentPath={route.path} onNavigate={navigate} routes={routes}>
+    <AppShell currentPath={route.path} onNavigate={navigate} routes={routes} navbarVariant={route.darkHero ? "light" : "dark"}>
       <CurrentPage />
     </AppShell>
   );

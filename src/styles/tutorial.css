@@ -1,13 +1,14 @@
-.site-main:has(.tutorial-page) { width: 100%; max-width: none; padding: 0 0 var(--space-20); }
+.site-main:has(.tutorial-page) { width: 100%; max-width: none; padding: 0 0 var(--space-20); background: var(--color-white); }
 .tutorial-page { --tutorial-muted: #566c88; --tutorial-cyan: #1B9E95; --tutorial-orange: #b94700; --tutorial-gutter: clamp(var(--space-4), 6.25vw, var(--space-20)); }
 .tutorial-container { width: min(var(--container-home), calc(100% - 2 * var(--tutorial-gutter))); margin-inline: auto; }
-.tutorial-banner { width: 100%; background: var(--gradient-explore-hero); color: white; padding-block: var(--space-8) var(--space-10); }
-.tutorial-banner h1 { color: white; font-size: clamp(1.8rem, 3vw, 2rem); max-width: none; margin: 16px 0; }
-.tutorial-banner p { color: #b4c6d9; line-height: 1.6; margin: 0; }
-.tutorial-breadcrumb { display: flex; flex-wrap: wrap; gap: 12px; font-size: .8rem; }
-.tutorial-breadcrumb a { color: #b4c6d9; }
-.tutorial-workspace { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-8); padding-top: var(--space-10); align-items: start; }
-.tutorial-sidebar, .tutorial-panel { background: var(--color-white); border: 1px solid var(--color-border-default); border-radius: 16px; }
+/* Page header in the same pattern as the other internal pages ("Identificar um serviço"):
+   white background, default breadcrumb, navy title, grey subtitle; guide stepper left-aligned below. */
+.tutorial-page { background: var(--color-white); }
+.tutorial-header { padding-top: var(--space-8); }
+.tutorial-header h1 { margin: var(--space-2) 0 var(--space-4); color: var(--color-diagnostic-heading); font-size: clamp(1.75rem, 2.6vw, 2.25rem); line-height: 1.2; }
+.tutorial-header > p { max-width: 52rem; margin: 0; color: var(--color-diagnostic-muted); font-size: 1rem; line-height: 1.6; }
+.tutorial-workspace { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-8); padding-top: var(--space-8); align-items: start; }
+.tutorial-sidebar, .tutorial-panel { background: var(--color-white); border: 1px solid var(--color-border-default); border-radius: 16px; box-shadow: var(--shadow-explore-card); }
 .tutorial-sidebar { padding: 24px; }
 .tutorial-sidebar > p { text-transform: uppercase; font-size: .7rem; font-weight: 800; color: var(--tutorial-muted); margin-bottom: 6px; }
 .tutorial-sidebar > strong { color: var(--color-brand-navy); font-size: 1.125rem; }
@@ -98,7 +99,6 @@
   .tutorial-panel { padding: 24px; }
 }
 @media (max-width: 480px) {
-  .tutorial-banner { padding-block: var(--space-6) var(--space-8); }
   .tutorial-panel, .tutorial-sidebar { padding: var(--space-5); }
   .tutorial-sidebar ol { grid-template-columns: minmax(0, 1fr); }
   .tutorial-panel h2 { font-size: 1.5rem; }

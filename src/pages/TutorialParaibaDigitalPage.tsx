@@ -5,6 +5,9 @@ import { TutorialCartaData } from "../components/tutorial/TutorialCartaData";
 import acessarPlataformaIllustration from "../assets/tutorial/acessar-plataforma.png";
 import computer from "../assets/tutorial/computer.svg";
 import { ButtonLink } from "../components/ui/ButtonLink";
+import { Breadcrumb } from "../components/ui/Breadcrumb";
+import { GuideStepper } from "../components/diagnostico/GuideStepper";
+import { readFluxo, withFluxo } from "../features/fluxo/fluxo";
 import "../styles/tutorial.css";
 
 const icons = [ListChecks, MonitorCog, ScanSearch, FilePlusCorner, ClipboardCheck, Rocket];
@@ -17,7 +20,7 @@ function readStep() {
 
 function readReturnHref() {
   const origin = new URLSearchParams(window.location.search).get("origem");
-  return origin === "guia" ? "/formulario-carta" : "/explorar-por-etapas";
+  return origin === "guia" ? "/formulario-carta?origem=guia" : "/explorar-por-etapas";
 }
 
 export function TutorialParaibaDigitalPage() {
@@ -71,15 +74,13 @@ export function TutorialParaibaDigitalPage() {
 
   return (
     <div className="tutorial-page">
-      <header className="tutorial-banner">
-        <div className="tutorial-container">
-        <nav aria-label="Breadcrumb" className="tutorial-breadcrumb">
-          <a href="/">Início</a><span aria-hidden="true">›</span>
-          <span aria-current="page">Tutorial de publicação</span>
-        </nav>
+      <header className="tutorial-container tutorial-header">
+        <Breadcrumb path="/tutorial-paraiba-digital" />
+        {/* Guide stepper only on the "Iniciar guia" flow (?origem=guia); hidden when coming from "Explorar por etapas".
+            Same component and placement as "Identificar um serviço" and "Elaborar a Carta": centered, right below the breadcrumb. */}
+        {readFluxo() === "guia" ? <GuideStepper current="publicar" /> : null}
         <h1>{content.title}</h1>
         <p>{content.description}</p>
-        </div>
       </header>
       <div className="tutorial-container tutorial-workspace">
         <nav className="tutorial-sidebar" aria-label={content.progress.title}>
@@ -109,7 +110,7 @@ export function TutorialParaibaDigitalPage() {
           </section>}
           {"cartaData" in step ? <>
             <TutorialCartaData />
-            <p className="tutorial-edit">{step.editPrompt} <a href={step.editAction.href}>{step.editAction.label}</a></p>
+            <p className="tutorial-edit">{step.editPrompt} <a href={withFluxo(step.editAction.href)}>{step.editAction.label}</a></p>
           </> : number === 1 ? <a className="tutorial-access-link" href={officialUrl} target="_blank" rel="noopener noreferrer"
             aria-label="Acessar a plataforma oficial do Paraíba Digital (abre em nova aba)">
             <img className="tutorial-access-illustration" src={acessarPlataformaIllustration}

@@ -55,9 +55,11 @@ test("entry links declare their origin and return to existing routes", () => {
   const explore = readFileSync(new URL("../src/content/pages/explorar-por-etapas.ts", import.meta.url), "utf8");
   const form = readFileSync(new URL("../src/pages/FormularioCartaPage.tsx", import.meta.url), "utf8");
   assert(explore.includes('href: "/tutorial-paraiba-digital?etapa=1&origem=etapas"'));
-  assert(form.includes('href="/tutorial-paraiba-digital?etapa=1&origem=guia"'));
+  const formContent = readFileSync(new URL("../src/content/pages/formulario-carta.ts", import.meta.url), "utf8");
+  assert(formContent.includes('href: "/tutorial-paraiba-digital?etapa=1"'));
+  assert(form.includes("withFluxo(charterFormPageContent.completion.action.href)"));
   assert.equal(readReturnHref("?etapa=1&origem=etapas"), "/explorar-por-etapas");
-  assert.equal(readReturnHref("?etapa=1&origem=guia"), "/formulario-carta");
+  assert.equal(readReturnHref("?etapa=1&origem=guia"), "/formulario-carta?origem=guia");
   assert(page.includes('href={returnHref} variant="secondary"'));
 });
 
@@ -81,7 +83,7 @@ test("step navigation preserves origin and return destination after reload", () 
       assert.equal(new URLSearchParams(search).get("origem"), origin);
       assert.equal(readStep(search), next);
       assert.equal(number, next);
-      assert.equal(readReturnHref(search), origin === "guia" ? "/formulario-carta" : "/explorar-por-etapas");
+      assert.equal(readReturnHref(search), origin === "guia" ? "/formulario-carta?origem=guia" : "/explorar-por-etapas");
     }
   }
 });

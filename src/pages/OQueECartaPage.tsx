@@ -22,9 +22,11 @@ export function OQueECartaPage() {
   return (
     <div className="charter-page">
       <section className="charter-intro">
+        <div className="charter-container page-breadcrumb">
+          <Breadcrumb path="/o-que-e-carta-de-servicos" />
+        </div>
         <div className="charter-container charter-intro__grid">
           <div className="charter-intro__copy">
-            <Breadcrumb items={[{ label: "Início", href: "/" }, { label: aboutCharterPageContent.title, current: true }]} />
             <p className="eyebrow">Conceito</p>
             <h1>{aboutCharterPageContent.title}</h1>
             <p>{aboutCharterPageContent.description}</p>

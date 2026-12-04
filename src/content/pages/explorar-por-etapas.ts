@@ -80,6 +80,6 @@ export const explorePageContent = {
     title: "Siga o fluxo completo do manual",
     description: "Acesse o guia passo a passo para acompanhar a sequência completa do Simplifica Carta.",
     actionLabel: "Ir para o guia passo a passo",
-    href: "/diagnostico",
+    href: "/diagnostico?origem=guia",
   },
 } as const;

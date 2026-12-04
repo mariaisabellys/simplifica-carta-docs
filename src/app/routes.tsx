@@ -1,9 +1,11 @@
 import type { ComponentType } from "react";
+import type { RoutePath } from "./breadcrumbs";
 import { AjudaPage } from "../pages/AjudaPage";
 import { AtendimentoAgendadoPage } from "../pages/AtendimentoAgendadoPage";
 import { DiagnosticoPage } from "../pages/DiagnosticoPage";
 import { FormularioCartaPage } from "../pages/FormularioCartaPage";
 import { HomePage } from "../pages/HomePage";
+import { LinguagemSimplesPage } from "../pages/LinguagemSimplesPage";
 import { ExplorarPorEtapasPage } from "../pages/ExplorarPorEtapasPage";
 import { OQueECartaPage } from "../pages/OQueECartaPage";
 import { OrganizarInformacoesPage } from "../pages/OrganizarInformacoesPage";
@@ -13,13 +15,15 @@ import { SuporteEmailPage } from "../pages/SuporteEmailPage";
 import { TutorialParaibaDigitalPage } from "../pages/TutorialParaibaDigitalPage";
 
 export type AppRoute = {
-  path: string;
+  path: RoutePath;
   label: string;
   Component: ComponentType;
   showInNav?: boolean;
   figmaNodeId?: string;
   specId?: string;
   layoutType?: "page" | "section" | "support";
+  /* The page starts with a full-width dark (blue gradient) hero: keep the white navbar. Other pages get the blue navbar. */
+  darkHero?: boolean;
 };
 
 export const routes: AppRoute[] = [
@@ -27,6 +31,7 @@ export const routes: AppRoute[] = [
     path: "/",
     label: "Inicio",
     Component: HomePage,
+    darkHero: true,
     showInNav: true,
     figmaNodeId: "310:175",
     specId: "002-home-e-navegacao",
@@ -45,6 +50,7 @@ export const routes: AppRoute[] = [
     path: "/explorar-por-etapas",
     label: "Explorar por etapas",
     Component: ExplorarPorEtapasPage,
+    darkHero: true,
     figmaNodeId: "575:483",
     specId: "003-explorar-por-etapas",
     layoutType: "page",
@@ -100,6 +106,12 @@ export const routes: AppRoute[] = [
     figmaNodeId: "564:635",
     specId: "011-tutorial-paraiba-digital",
     layoutType: "section",
+  },
+  {
+    path: "/linguagem-simples",
+    label: "Linguagem simples",
+    Component: LinguagemSimplesPage,
+    layoutType: "support",
   },
   {
     path: "/ajuda",

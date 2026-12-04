@@ -7,12 +7,15 @@ import { explorePageContent } from "../content/pages/explorar-por-etapas";
 export function ExplorarPorEtapasPage() {
   return (
     <div className="explore-page">
-      <div className="explore-content explore-container">
-        <header className="explore-intro">
-          <Breadcrumb items={[{ label: "Início", href: "/" }, { label: explorePageContent.title, current: true }]} />
+      {/* Full-width gradient hero; the step cards below overlap its bottom edge. */}
+      <header className="explore-hero">
+        <div className="explore-intro explore-container">
+          <Breadcrumb path="/explorar-por-etapas" variant="on-dark" />
           <h1>{explorePageContent.introTitle}</h1>
           <p>{explorePageContent.description}</p>
-        </header>
+        </div>
+      </header>
+      <div className="explore-content explore-container">
         <ExploreStepsCarousel />
         <CtaBanner
           id="explore-guide"

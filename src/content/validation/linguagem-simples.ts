@@ -24,6 +24,7 @@ export const languageMessages = {
   review: "Ainda há pontos para revisar. As sugestões não impedem continuar.",
   notApplicable: "Não há texto aplicável a esta revisão.",
   otherJargon: "Há termos técnicos sem explicação clara neste campo?",
+  serviceNameInfinitive: "O nome do serviço deve começar, preferencialmente, com um verbo no infinitivo.",
   activeVoice: "A voz usada está adequada e deixa claro quem faz a ação?",
   clearAddress: "O texto se dirige ao público de forma clara e adequada ao campo?",
 } as const;

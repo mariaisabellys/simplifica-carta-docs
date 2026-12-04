@@ -12,6 +12,8 @@ export type PerguntaDiagnostico = {
   id: PerguntaDiagnosticoId;
   order: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
   text: string;
+  /* Optional short supporting text shown below the question. */
+  hint?: string;
 };
 
 export const diagnosticoContent = {

@@ -7,11 +7,12 @@ export type AcaoNavegavelDiagnostico = {
 
 export type AcoesResultadoDiagnostico = {
   cardPrimary?: AcaoNavegavelDiagnostico;
-  navigationNext?: AcaoNavegavelDiagnostico;
+  /* Show "continue to the next guide step"; the step (and link) depends on the flow. */
+  continueGuide?: true;
 };
 
 export const acaoRefazerDiagnostico = {
-  label: "Refazer diagnóstico",
+  label: "Recomeçar diagnóstico",
 } as const;
 
 export const acaoVoltarInicioDiagnostico = {
@@ -33,16 +34,10 @@ export const acoesResultadoDiagnosticoPorId = {
     },
   },
   "servico-publico": {
-    navigationNext: {
-      label: "Organizar informações",
-      href: "/organizar-informacoes",
-    },
+    continueGuide: true,
   },
   autosservico: {
-    navigationNext: {
-      label: "Organizar informações",
-      href: "/organizar-informacoes",
-    },
+    continueGuide: true,
   },
   "analisar-melhor": {
     cardPrimary: {
