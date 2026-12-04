@@ -1332,6 +1332,8 @@ h3 {
 .charter-language-explanation .button-link { justify-self: start; }
 
 .diagnostic-page { background: var(--color-white); min-height: 100%; padding: 2rem 0 4rem; }
+.process-step__link { display: block; height: 100%; color: inherit; text-decoration: none; }
+.process-step__link:hover h3, .process-step__link:focus-visible h3 { color: var(--color-home-orange); }
 .diagnostic-container { width: min(1200px, calc(100% - 2rem)); margin: 0 auto; }
 .diagnostic-page .breadcrumb { margin-bottom: 2rem; }
 .diagnostic-process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; list-style: none; padding: 0; margin: 0 0 4.5rem; }
