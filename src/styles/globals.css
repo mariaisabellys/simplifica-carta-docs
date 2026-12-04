@@ -1418,6 +1418,8 @@ h3 {
 
 .diagnostic-page { background: var(--color-white); min-height: 100%; padding: var(--space-8) 0 var(--space-16); }
 .diagnostic-container { width: min(var(--container-home), calc(100% - 2rem)); margin: 0 auto; }
+.process-step__link { display: block; height: 100%; color: inherit; text-decoration: none; }
+.process-step__link:hover h3, .process-step__link:focus-visible h3 { color: var(--color-home-orange); }
 .diagnostic-layout, .diagnostic-result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .diagnostic-intro h1, .diagnostic-result__intro h1 { color: var(--color-diagnostic-heading); font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.05; margin: .6rem 0 1.25rem; }.diagnostic-intro h1 span, .diagnostic-result__intro h1 span { color: var(--color-diagnostic-orange); }.diagnostic-intro > p:not(.eyebrow) { color: var(--color-diagnostic-muted); font-size: 1.15rem; line-height: 1.6; max-width: 34rem; }
 .diagnostic-highlights { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .9rem; color: var(--color-diagnostic-muted); }.diagnostic-highlights li::before { content: "✓"; color: var(--color-diagnostic-cyan); font-weight: 800; margin-right: .75rem; }
