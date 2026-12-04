@@ -1,5 +1,6 @@
-import { ArrowRight } from "lucide-react";
+import { CircleHelp, Play } from "lucide-react";
 import { ButtonLink } from "../components/ui/ButtonLink";
+import { CtaBanner } from "../components/ui/CtaBanner";
 import { homeContent } from "../content/pages/home";
 import heroImage from "../assets/home/hero-carta-servico.png";
 import playIcon from "../assets/home/play.svg";
@@ -17,7 +18,7 @@ export function HomePage() {
             <p>{homeContent.hero.description}</p>
             <div className="hero-actions">
               {homeContent.hero.actions.map((action) => (
-                <ButtonLink key={action.href} href={action.href} variant={action.variant} icon={action.icon === "list" ? listIcon : undefined} iconRight={action.icon === "play" ? <ArrowRight size={16} aria-hidden="true" /> : undefined}>
+                <ButtonLink key={action.href} href={action.href} variant={action.variant} icon={action.icon === "list" ? listIcon : undefined} iconLeft={action.icon === "play" ? <Play size={16} fill="currentColor" aria-hidden="true" /> : undefined}>
                   {action.label}
                 </ButtonLink>
               ))}
@@ -36,28 +37,30 @@ export function HomePage() {
           {homeContent.process.steps.map((step) => (
             <li className="process-step" key={step.id}>
               <a className="process-step__link" href={step.href}>
-                <span className="process-step__number" aria-hidden="true">{step.number}</span>
+                <span className="process-step__number" aria-hidden="true">
+                  {step.number}
+                </span>
                 <p className="process-step__eyebrow">{step.eyebrow}</p>
                 <h3>{step.title}</h3>
-                <p>{step.description}</p>
+                <p className="process-step__description">{step.description}</p>
               </a>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="home-intro-cta" aria-labelledby="intro-cta-title">
-        <div className="home-container home-intro-cta__inner">
-          <div>
-            <p className="eyebrow">{homeContent.introCta.eyebrow}</p>
-            <h2 id="intro-cta-title">{homeContent.introCta.title}</h2>
-            <p>{homeContent.introCta.description}</p>
-          </div>
-          <ButtonLink href={homeContent.introCta.actionHref} variant="primary" iconRight={<ArrowRight size={16} aria-hidden="true" />}>
-            {homeContent.introCta.actionLabel}
-          </ButtonLink>
-        </div>
-      </section>
+      <div className="home-container home-cta">
+        <CtaBanner
+          id="intro-cta"
+          className="cta-banner--home"
+          icon={<CircleHelp />}
+          label={homeContent.introCta.eyebrow}
+          title={homeContent.introCta.title}
+          description={homeContent.introCta.description}
+          actionLabel={homeContent.introCta.actionLabel}
+          actionHref={homeContent.introCta.actionHref}
+        />
+      </div>
     </div>
   );
 }
