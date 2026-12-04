@@ -7,7 +7,8 @@ import computer from "../assets/tutorial/computer.svg";
 import { ButtonLink } from "../components/ui/ButtonLink";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
 import { GuideStepper } from "../components/diagnostico/GuideStepper";
-import { readFluxo, withFluxo } from "../features/fluxo/fluxo";
+import { withFluxo } from "../features/fluxo/fluxo";
+import { FlowStepBadge } from "../components/fluxo/StepBadge";
 import "../styles/tutorial.css";
 
 const icons = [ListChecks, MonitorCog, ScanSearch, FilePlusCorner, ClipboardCheck, Rocket];
@@ -76,9 +77,9 @@ export function TutorialParaibaDigitalPage() {
     <div className="tutorial-page">
       <header className="tutorial-container tutorial-header">
         <Breadcrumb path="/tutorial-paraiba-digital" />
-        {/* Guide stepper only on the "Iniciar guia" flow (?origem=guia); hidden when coming from "Explorar por etapas".
-            Same component and placement as "Identificar um serviço" and "Elaborar a Carta": centered, right below the breadcrumb. */}
-        {readFluxo() === "guia" ? <GuideStepper current="publicar" /> : null}
+        {/* Same as every step page: stepper on the guide flow, "ETAPA 4" badge above the title on "Explorar por etapas". */}
+        <GuideStepper current="publicar" />
+        <FlowStepBadge step="publicar" />
         <h1>{content.title}</h1>
         <p>{content.description}</p>
       </header>

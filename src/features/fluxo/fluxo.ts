@@ -22,8 +22,14 @@ export function withFluxo(href: string, fluxo: Fluxo = readFluxo()): string {
 
 export type GuideStepId = "identificar" | "organizar" | "elaborar" | "publicar";
 
+/* Step color, the same as the "Explorar por etapas" cards. */
+export type StepTone = "cyan" | "orange" | "navy" | "wine";
+
 export type GuideStep = {
   id: GuideStepId;
+  /* Position among the four steps ("Etapa 2"), the same in both flows. */
+  number: number;
+  tone: StepTone;
   /* Short label in the stepper. */
   label: string;
   /* Page name, as in the breadcrumb. */
@@ -35,15 +41,19 @@ export type GuideStep = {
   href: string;
 };
 
-const step = (id: GuideStepId, label: string, shortTitle: string, path: RoutePath, href: string = path): GuideStep =>
-  ({ id, label, shortTitle, title: breadcrumbMap[path]?.label ?? label, path, href });
+const step = (id: GuideStepId, number: number, tone: StepTone, label: string, shortTitle: string, path: RoutePath, href: string = path): GuideStep =>
+  ({ id, number, tone, label, shortTitle, title: breadcrumbMap[path]?.label ?? label, path, href });
 
 const allSteps: readonly GuideStep[] = [
-  step("identificar", "Entenda", "Identificar", "/diagnostico"),
-  step("organizar", "Reúna", "Organizar", "/organizar-informacoes"),
-  step("elaborar", "Desenvolva", "Elaborar", "/formulario-carta"),
-  step("publicar", "Conclua", "Publicar", "/tutorial-paraiba-digital", "/tutorial-paraiba-digital?etapa=1"),
+  step("identificar", 1, "cyan", "Entenda", "Identificar", "/diagnostico"),
+  step("organizar", 2, "orange", "Reúna", "Organizar", "/organizar-informacoes"),
+  step("elaborar", 3, "navy", "Desenvolva", "Elaborar", "/formulario-carta"),
+  step("publicar", 4, "wine", "Conclua", "Publicar", "/tutorial-paraiba-digital", "/tutorial-paraiba-digital?etapa=1"),
 ];
+
+export function getStep(id: GuideStepId): GuideStep {
+  return allSteps.find((item) => item.id === id)!;
+}
 
 export function guideSteps(fluxo: Fluxo = readFluxo()): readonly GuideStep[] {
   return fluxo === "guia" ? allSteps.filter((item) => item.id !== "organizar") : allSteps;

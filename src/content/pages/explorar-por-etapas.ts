@@ -10,7 +10,7 @@ export type ExploreStepHref =
   | "/diagnostico"
   | "/organizar-informacoes"
   | "/formulario-carta"
-  | "/tutorial-paraiba-digital?etapa=1&origem=etapas";
+  | "/tutorial-paraiba-digital?etapa=1";
 
 export type ExploreStep = {
   id: ExploreStepId;
@@ -66,7 +66,7 @@ export const explorePageContent = {
       description:
         "Veja como cadastrar o serviço na plataforma oficial do Estado da Paraíba passo a passo acompanhado de dicas visuais e orientações.",
       actionLabel: "Ver tutorial",
-      href: "/tutorial-paraiba-digital?etapa=1&origem=etapas",
+      href: "/tutorial-paraiba-digital?etapa=1",
     },
   ] satisfies readonly ExploreStep[],
   introduction: {
