@@ -1,22 +1,97 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useEffect, useReducer } from "react";
+import { ArrowLeft, CircleCheck } from "lucide-react";
+import { useEffect, useReducer, useRef } from "react";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
-import { ButtonLink } from "../components/ui/ButtonLink";
-import { diagnosticoContent, opcoesDiagnostico, perguntasDiagnostico } from "../content/diagnostico/perguntas";
+import { GuideStepper } from "../components/diagnostico/GuideStepper";
+import { GuideFooter } from "../components/fluxo/GuideFooter";
+import type { OpcaoDiagnostico } from "../content/diagnostico/condicoes";
+import { diagnosticoContent, opcoesDiagnostico, perguntasDiagnostico, type PerguntaDiagnostico } from "../content/diagnostico/perguntas";
 import { diagnosticoReducer, loadDiagnosticoSession, navigateDiagnostico, saveDiagnosticoSession } from "../features/diagnostico/diagnostico.state";
 
 export function DiagnosticoPage() {
   const [state, dispatch] = useReducer(diagnosticoReducer, undefined, loadDiagnosticoSession);
   useEffect(() => saveDiagnosticoSession(state), [state]);
+
   const index = Math.max(0, perguntasDiagnostico.findIndex(({ id }) => id === state.currentQuestionId));
   const question = perguntasDiagnostico[index];
+  const hint = (question as PerguntaDiagnostico).hint;
   const selected = state.answers[question.id];
-  const goNext = () => { if (!selected) return; const last = index === perguntasDiagnostico.length - 1; dispatch({ type: "next" }); if (last) saveDiagnosticoSession({ ...state, completed: true }); if (last) navigateDiagnostico("/diagnostico/resultado"); };
-  return <div className="diagnostic-page"><div className="diagnostic-container">
-    <Breadcrumb items={[{ label: "Início", href: "/" }, { label: "Guia" }, { label: "Identificar serviço", current: true }]} />
-    <ol className="diagnostic-process" aria-label="Etapas do guia">{["Entenda", "Reúna", "Desenvolva", "Conclua"].map((label, step) => <li className={step === 0 ? "is-active" : ""} key={label}><span>{step + 1}</span><strong>{label}</strong></li>)}</ol>
-    <div className="diagnostic-layout"><section className="diagnostic-intro" aria-labelledby="diagnostic-title"><p className="eyebrow">{diagnosticoContent.sectionLabel}</p><h1 id="diagnostic-title">Isso é mesmo um <span>serviço?</span></h1><p>{diagnosticoContent.description}</p><ul className="diagnostic-highlights">{diagnosticoContent.highlights.map((item) => <li key={item}>{item}</li>)}</ul></section>
-      <form className="diagnostic-card" onSubmit={(event) => { event.preventDefault(); goNext(); }}><div className="diagnostic-progress" aria-label={`Pergunta ${index + 1} de ${perguntasDiagnostico.length}`}><span>Pergunta {index + 1} de {perguntasDiagnostico.length}</span><div>{perguntasDiagnostico.map((item, itemIndex) => <i className={itemIndex <= index ? "is-active" : ""} key={item.id} />)}</div></div><fieldset><legend>{question.text}</legend><div className="diagnostic-options">{opcoesDiagnostico.map((option) => <label className={`diagnostic-option ${selected === option.value ? "is-selected" : ""}`} key={option.value}><input type="radio" name={question.id} value={option.value} checked={selected === option.value} onChange={() => dispatch({ type: "answer", questionId: question.id, value: option.value })} /><span>{option.label}</span></label>)}</div></fieldset><div className="diagnostic-card__controls"><button type="button" className="button-link button-link--outline-navy" onClick={() => index > 0 ? dispatch({ type: "previous" }) : navigateDiagnostico("/")}><ArrowLeft size={16} aria-hidden="true" />Voltar</button><button type="submit" className="button-link button-link--primary" disabled={!selected}>{index === perguntasDiagnostico.length - 1 ? "Ver resultado" : "Continuar"}<ArrowRight size={16} aria-hidden="true" /></button></div></form>
-    </div><div className="diagnostic-restart"><ButtonLink href="/diagnostico" variant="secondary" iconLeft={<ArrowLeft size={16} aria-hidden="true" />}>Recomeçar diagnóstico</ButtonLink></div>
-  </div></div>;
+  const isLast = index === perguntasDiagnostico.length - 1;
+  const total = perguntasDiagnostico.length;
+
+  /* After the question changes (answer or "Voltar"), move focus to the new question
+     so keyboard and screen-reader users land on it. Not on the first render. */
+  const questionRef = useRef<HTMLHeadingElement>(null);
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return; }
+    questionRef.current?.focus();
+  }, [index]);
+
+  /* Choosing an option answers and moves on; the last answer opens the result. */
+  function answer(value: OpcaoDiagnostico) {
+    dispatch({ type: "answer", questionId: question.id, value });
+    dispatch({ type: "next" });
+    if (isLast) {
+      saveDiagnosticoSession({ ...state, answers: { ...state.answers, [question.id]: value }, completed: true });
+      navigateDiagnostico("/diagnostico/resultado");
+    }
+  }
+
+  return (
+    <div className="diagnostic-page">
+      <div className="diagnostic-container">
+        <Breadcrumb path="/diagnostico" />
+        <GuideStepper current="identificar" />
+
+        <div className="diagnostic-layout">
+          <section className="diagnostic-intro" aria-labelledby="diagnostic-title">
+            <p className="eyebrow">{diagnosticoContent.sectionLabel}</p>
+            <h1 id="diagnostic-title">Isso é mesmo um <span>serviço?</span></h1>
+            <p>{diagnosticoContent.description}</p>
+            <ul className="diagnostic-highlights">
+              {diagnosticoContent.highlights.map((item) => (
+                <li key={item}><CircleCheck size={20} aria-hidden="true" />{item}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="diagnostic-card" aria-labelledby="diagnostic-question">
+            <div className="diagnostic-progress">
+              <span>Pergunta {index + 1} de {total}</span>
+              <div aria-hidden="true">
+                {perguntasDiagnostico.map((item, itemIndex) => <i className={itemIndex <= index ? "is-active" : ""} key={item.id} />)}
+              </div>
+            </div>
+
+            <h2 id="diagnostic-question" className="diagnostic-question" ref={questionRef} tabIndex={-1}>{question.text}</h2>
+            {hint ? <p className="diagnostic-hint">{hint}</p> : null}
+
+            <div className="diagnostic-options" role="group" aria-labelledby="diagnostic-question">
+              {opcoesDiagnostico.map((option) => (
+                <button
+                  type="button"
+                  key={option.value}
+                  className={`diagnostic-option diagnostic-option--${option.value}${selected === option.value ? " is-selected" : ""}`}
+                  aria-pressed={selected === option.value}
+                  onClick={() => answer(option.value)}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+
+            {index > 0 ? (
+              <div className="diagnostic-card__controls">
+                <button type="button" className="diagnostic-back" onClick={() => dispatch({ type: "previous" })}>
+                  <ArrowLeft size={16} aria-hidden="true" />Voltar
+                </button>
+              </div>
+            ) : null}
+          </section>
+        </div>
+
+        <GuideFooter current="identificar" />
+      </div>
+    </div>
+  );
 }

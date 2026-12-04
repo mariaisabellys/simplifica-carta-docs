@@ -13,12 +13,15 @@ export type CharterFormFieldKind = "text" | "textarea" | "checkbox" | "checkbox-
 export const charterFormPageContent = {
   sectionLabel: "Reunir dados",
   title: "Elabore sua Carta de Serviço",
+  /* Part of the title shown in the accent color. */
+  titleHighlight: "Carta de Serviço",
   description: "Preencha as informações do serviço. Enquanto você escreve, vamos ajudar a melhorar os textos e mostrar o que ainda falta para sua Carta ficar completa.",
   progress: { title: "Progresso da sua Carta", question: "O que falta para finalizar?", currentPartExample: 1, totalParts: 5, labelTemplate: "Parte {current} de {total}" },
   parts: [
     {
       id: "about-service",
       title: "Sobre o serviço",
+      shortTitle: "Sobre",
       description: "Comece pelas informações principais que ajudam o cidadão a entender o que é o serviço.",
       fields: [
         { id: "service-name", label: "Nome do serviço", kind: "text" },
@@ -33,6 +36,7 @@ export const charterFormPageContent = {
     {
       id: "audience-requirements",
       title: "Público e requisitos",
+      shortTitle: "Público",
       description: "Informe quem pode utilizar o serviço e o que é necessário para acessá-lo.",
       fields: [
         { id: "specific-audience", label: "Público específico", kind: "checkbox-group", options: publicosEspecificos, maximumSelections: 2, helpText: "Você pode escolher até 2 grupos de público específico." },
@@ -55,7 +59,7 @@ export const charterFormPageContent = {
       ],
     },
     {
-      id: "service-flow", title: "Como o serviço funciona",
+      id: "service-flow", title: "Como o serviço funciona", shortTitle: "Funcionamento",
       description: "Organize o passo a passo que o cidadão precisa seguir para utilizar o serviço.",
       fields: [{ id: "service-steps", label: "Etapas do serviço", kind: "collection", addLabel: "Adicionar etapa", itemLabelTemplate: "Passo {number}", itemFields: [
         { id: "step-title", label: "Título da etapa", kind: "text" },
@@ -64,7 +68,7 @@ export const charterFormPageContent = {
       ], removeLabel: "Remover" }],
     },
     {
-      id: "service-attendance", title: "Atendimento",
+      id: "service-attendance", title: "Atendimento", shortTitle: "Atendimento",
       description: "Organize as informações sobre atendimento e agendamento do serviço.",
       fields: [
         { id: "requires-scheduling", label: "Necessita de agendamento?", kind: "select", options: ["Sim", "Não"] },
@@ -83,17 +87,17 @@ export const charterFormPageContent = {
       ],
     },
     {
-      id: "final-information", title: "Informações finais",
+      id: "final-information", title: "Informações finais", shortTitle: "Finais",
       description: "Inclua somente informações complementares que sejam importantes para o cidadão.",
       fields: [
         { id: "important-additional-information", label: "Informações adicionais importantes", kind: "textarea" },
         { id: "keywords", label: "Palavras-chave", kind: "text" },
       ],
     },
-  ] satisfies readonly { id: CharterFormPartId; title: string; description: string; fields: readonly Record<string, unknown>[] }[],
+  ] satisfies readonly { id: CharterFormPartId; title: string; shortTitle: string; description: string; fields: readonly Record<string, unknown>[] }[],
   completion: {
     title: "Informações obrigatórias concluídas",
     description: "A revisão estrutural do snapshot atual não encontrou pendências. Isso não representa aprovação institucional nem publicação automática.",
-    action: { label: "Ver tutorial de publicação", href: "/tutorial-paraiba-digital?etapa=1&origem=guia" },
+    action: { label: "Ver tutorial de publicação", href: "/tutorial-paraiba-digital?etapa=1" },
   },
 } as const;

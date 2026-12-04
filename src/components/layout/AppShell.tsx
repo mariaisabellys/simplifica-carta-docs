@@ -9,12 +9,14 @@ type AppShellProps = {
   currentPath: string;
   onNavigate: (path: string) => void;
   routes: AppRoute[];
+  /* "dark": blue navbar for pages with a white background; "light": white navbar for pages with a blue hero. */
+  navbarVariant?: "light" | "dark";
 };
 
-export function AppShell({ children, currentPath, onNavigate, routes }: AppShellProps) {
+export function AppShell({ children, currentPath, onNavigate, routes, navbarVariant = "light" }: AppShellProps) {
   return (
     <div className="app-shell">
-      <header className="site-header">
+      <header className={navbarVariant === "dark" ? "site-header site-header--dark" : "site-header"}>
         <Brand onNavigate={onNavigate} />
         <MainNavigation currentPath={currentPath} onNavigate={onNavigate} />
       </header>

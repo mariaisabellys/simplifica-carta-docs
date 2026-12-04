@@ -1,4 +1,5 @@
 import { perguntasDiagnostico } from "../../content/diagnostico/perguntas";
+import { withFluxo } from "../fluxo/fluxo";
 import type { PerguntaDiagnosticoId } from "../../content/diagnostico/perguntas";
 import type { OpcaoDiagnostico, RespostasDoDiagnostico } from "../../content/diagnostico/condicoes";
 
@@ -60,8 +61,9 @@ export function clearDiagnosticoSession() {
   try { window.localStorage.removeItem(DIAGNOSTICO_SESSION_KEY); } catch { /* storage is optional */ }
 }
 
+/* Keeps the current flow (?origem=guia) while moving between the quiz and its result. */
 export function navigateDiagnostico(path: string) {
-  window.history.pushState(null, "", path);
+  window.history.pushState(null, "", withFluxo(path));
   window.dispatchEvent(new PopStateEvent("popstate"));
   window.scrollTo({ top: 0 });
 }

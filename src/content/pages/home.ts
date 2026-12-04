@@ -1,6 +1,6 @@
 export type HomeAction = {
   label: string;
-  href: "/diagnostico" | "/explorar-por-etapas";
+  href: "/diagnostico?origem=guia" | "/explorar-por-etapas";
   variant: "primary" | "secondary-inverse";
   icon: "play" | "list";
 };
@@ -27,7 +27,7 @@ export const homeContent = {
     actions: [
       {
         label: "Iniciar guia",
-        href: "/diagnostico",
+        href: "/diagnostico?origem=guia",
         variant: "primary",
         icon: "play",
       },

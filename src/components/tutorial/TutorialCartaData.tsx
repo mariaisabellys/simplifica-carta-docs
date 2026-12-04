@@ -6,6 +6,7 @@ import { hasMissingTutorialInformation, projectCartaForTutorial, type TutorialFi
 import { TutorialMiniStepper } from "./TutorialMiniStepper";
 import { organizeTutorialSteps } from "./tutorial.steps";
 import { copiarTexto } from "../../lib/clipboard";
+import { withFluxo } from "../../features/fluxo/fluxo";
 
 // Locks survive a step unmount while the browser's clipboard write is pending.
 const pendingCopies = new Set<string>();
@@ -64,7 +65,7 @@ export function TutorialCartaData() {
     <p className="tutorial-description">{content.manualChoiceNotice}</p>
     {hasMissingTutorialInformation(carta) && <div className="tutorial-notice">
       <AlertTriangle className="tutorial-notice-icon" size={18} aria-hidden="true" />
-      <p className="tutorial-notice-content">Algumas informações da sua Carta ainda não foram preenchidas. <a href="/formulario-carta">Preencher Carta</a></p>
+      <p className="tutorial-notice-content">Algumas informações da sua Carta ainda não foram preenchidas. <a href={withFluxo("/formulario-carta")}>Preencher Carta</a></p>
     </div>}
     <TutorialMiniStepper title={content.title} emptyText={content.emptyTextValue}
       steps={groups.flatMap((group, index) => group.steps.length ? group.steps.map(step => ({
