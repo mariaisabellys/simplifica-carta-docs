@@ -3,6 +3,7 @@ import { useEffect, useReducer, useRef } from "react";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
 import { GuideStepper } from "../components/diagnostico/GuideStepper";
 import { GuideFooter } from "../components/fluxo/GuideFooter";
+import { FlowStepBadge } from "../components/fluxo/StepBadge";
 import type { OpcaoDiagnostico } from "../content/diagnostico/condicoes";
 import { diagnosticoContent, opcoesDiagnostico, perguntasDiagnostico, type PerguntaDiagnostico } from "../content/diagnostico/perguntas";
 import { diagnosticoReducer, loadDiagnosticoSession, navigateDiagnostico, saveDiagnosticoSession } from "../features/diagnostico/diagnostico.state";
@@ -45,6 +46,7 @@ export function DiagnosticoPage() {
 
         <div className="diagnostic-layout">
           <section className="diagnostic-intro" aria-labelledby="diagnostic-title">
+            <FlowStepBadge step="identificar" />
             <p className="eyebrow">{diagnosticoContent.sectionLabel}</p>
             <h1 id="diagnostic-title">Isso é mesmo um <span>serviço?</span></h1>
             <p>{diagnosticoContent.description}</p>

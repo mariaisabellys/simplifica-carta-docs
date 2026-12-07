@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { ExploreStep } from "../../content/pages/explorar-por-etapas";
 import { ButtonLink } from "../ui/ButtonLink";
+import { StepBadge } from "../fluxo/StepBadge";
 
 type ExploreStepCardProps = {
   step: ExploreStep;
@@ -12,7 +13,7 @@ export function ExploreStepCard({ step, icon }: ExploreStepCardProps) {
     <article className={`explore-step-card explore-step-card--${step.tone}`}>
       <div className="explore-step-card__topline">
         <div className="explore-step-card__icon"><img src={icon} alt="" aria-hidden="true" /></div>
-        <span className="explore-step-card__badge">Etapa {step.number}</span>
+        <StepBadge number={step.number} tone={step.tone} />
       </div>
       <div>
         <h2>{step.title}</h2>

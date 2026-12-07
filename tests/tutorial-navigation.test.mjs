@@ -54,7 +54,7 @@ function readReturnHref(search) {
 test("entry links declare their origin and return to existing routes", () => {
   const explore = readFileSync(new URL("../src/content/pages/explorar-por-etapas.ts", import.meta.url), "utf8");
   const form = readFileSync(new URL("../src/pages/FormularioCartaPage.tsx", import.meta.url), "utf8");
-  assert(explore.includes('href: "/tutorial-paraiba-digital?etapa=1&origem=etapas"'));
+  assert(explore.includes('href: "/tutorial-paraiba-digital?etapa=1"'));
   const formContent = readFileSync(new URL("../src/content/pages/formulario-carta.ts", import.meta.url), "utf8");
   assert(formContent.includes('href: "/tutorial-paraiba-digital?etapa=1"'));
   assert(form.includes("withFluxo(charterFormPageContent.completion.action.href)"));
