@@ -4,6 +4,7 @@ import { CartaPreview } from "../components/carta/CartaPreview";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
 import { ButtonLink } from "../components/ui/ButtonLink";
 import { GuideStepper } from "../components/diagnostico/GuideStepper";
+import { FlowStepBadge } from "../components/fluxo/StepBadge";
 import { adjacentSteps, withFluxo } from "../features/fluxo/fluxo";
 import { criarCartaServicoInicial } from "../features/carta/carta.schema";
 import { charterFormPageContent } from "../content/pages/formulario-carta";
@@ -251,7 +252,7 @@ export function FormularioCartaPage() {
   return <div className="charter-form-page"><div className="charter-form-container">
     <Breadcrumb path="/formulario-carta" />
     <GuideStepper current="elaborar" />
-    <header className="charter-form-header"><p className="eyebrow">{charterFormPageContent.sectionLabel}</p><h1>{titleLead}<span>{charterFormPageContent.titleHighlight}</span></h1><p>{charterFormPageContent.description}</p></header>
+    <header className="charter-form-header"><FlowStepBadge step="elaborar" /><p className="eyebrow">{charterFormPageContent.sectionLabel}</p><h1>{titleLead}<span>{charterFormPageContent.titleHighlight}</span></h1><p>{charterFormPageContent.description}</p></header>
     <p className="sr-only" aria-live="polite">{announcement}</p>
     <StorageNotice mode={storageMode} status={loadStatus} replace={replaceStoredCarta} />
     {review && !reviewIsCurrent ? <div className="charter-session-notice"><strong>A Carta foi alterada após a última revisão.</strong><p>Revise novamente para confirmar o estado atual.</p></div> : null}

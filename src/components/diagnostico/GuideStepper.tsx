@@ -7,10 +7,13 @@ type GuideStepperProps = {
 };
 
 /* Centered stepper: numbered circles joined by a thin line, small uppercase label below each.
-   The steps depend on the flow: the quick flow ("Iniciar guia") has no "Organizar informações". */
+   The quick flow ("Iniciar guia") has no "Organizar informações".
+   Shown ONLY on the "Iniciar guia" flow; on "Explorar por etapas" the page shows <StepBadge> above its title instead. */
 export function GuideStepper({ current }: GuideStepperProps) {
-  const steps = guideSteps(readFluxo());
+  const fluxo = readFluxo();
+  const steps = guideSteps(fluxo);
   const currentIndex = steps.findIndex((item) => item.id === current);
+  if (fluxo !== "guia" || currentIndex < 0) return null;
   return (
     <ol className={`guide-stepper guide-stepper--${steps.length}`} aria-label="Etapas do guia">
       {steps.map((item, index) => {

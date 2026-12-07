@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { adjacentSteps, guideSteps, readFluxo, withFluxo } from "../src/features/fluxo/fluxo.ts";
+import { adjacentSteps, getStep, guideSteps, readFluxo, withFluxo } from "../src/features/fluxo/fluxo.ts";
 import { getBreadcrumbTrail } from "../src/app/breadcrumbs.ts";
 
 test("flow is read from ?origem and defaults to explore", () => {
@@ -32,4 +32,10 @@ test("breadcrumb skips Explorar por etapas on the quick flow", () => {
   assert.deepEqual(getBreadcrumbTrail("/formulario-carta", "guia").map((item) => item.href), ["/", "/formulario-carta"]);
   assert.deepEqual(getBreadcrumbTrail("/formulario-carta", "etapas").map((item) => item.href), ["/", "/explorar-por-etapas", "/formulario-carta"]);
   assert.deepEqual(getBreadcrumbTrail("/explorar-por-etapas", "guia").map((item) => item.href), ["/", "/explorar-por-etapas"]);
+});
+
+test("cada etapa tem o mesmo número e cor do selo nos dois fluxos (cards do Explorar)", () => {
+  assert.deepEqual(["identificar", "organizar", "elaborar", "publicar"].map((id) => [getStep(id).number, getStep(id).tone]),
+    [[1, "cyan"], [2, "orange"], [3, "navy"], [4, "wine"]]);
+  assert.deepEqual(guideSteps("guia").map((step) => step.number), [1, 3, 4]);
 });

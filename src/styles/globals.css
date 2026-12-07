@@ -613,7 +613,8 @@ textarea {
   height: var(--space-6);
 }
 
-.explore-step-card__badge {
+.step-badge {
+  display: inline-block;
   padding: var(--space-1) var(--space-3);
   color: var(--color-white);
   font-size: .6875rem;
@@ -640,16 +641,16 @@ textarea {
 
 .explore-step-card--cyan { --step-color: var(--color-explore-step-1); --step-hover-color: var(--color-explore-step-1-soft); }
 .explore-step-card--cyan .explore-step-card__icon { background: var(--color-explore-step-1-soft); }
-.explore-step-card--cyan .explore-step-card__badge { background: var(--color-explore-step-1); }
+.step-badge--cyan { background: var(--color-explore-step-1); }
 .explore-step-card--orange { --step-color: var(--color-explore-step-2); --step-hover-color: var(--color-explore-step-2-soft); }
 .explore-step-card--orange .explore-step-card__icon { background: var(--color-explore-step-2-soft); }
-.explore-step-card--orange .explore-step-card__badge { background: var(--color-explore-step-2); }
+.step-badge--orange { background: var(--color-explore-step-2); }
 .explore-step-card--navy { --step-color: var(--color-explore-step-3); --step-hover-color: var(--color-explore-step-3-soft); }
 .explore-step-card--navy .explore-step-card__icon { background: var(--color-explore-step-3-soft); }
-.explore-step-card--navy .explore-step-card__badge { background: var(--color-explore-step-3); }
+.step-badge--navy { background: var(--color-explore-step-3); }
 .explore-step-card--wine { --step-color: var(--color-explore-step-4); --step-hover-color: var(--color-explore-step-4-soft); }
 .explore-step-card--wine .explore-step-card__icon { background: var(--color-explore-step-4-soft); }
-.explore-step-card--wine .explore-step-card__badge { background: var(--color-explore-step-4); }
+.step-badge--wine { background: var(--color-explore-step-4); }
 
 .button-link--step {
   width: 100%;
@@ -1717,4 +1718,16 @@ h3 {
 .site-header--dark .menu-toggle:hover { background: color-mix(in srgb, var(--color-white) 10%, transparent); }
 @media (max-width: 860px) {
   .site-header--dark .site-nav { background: var(--color-home-footer); border-color: color-mix(in srgb, var(--color-white) 15%, transparent); box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.35); }
+}
+
+/* "ETAPA X" badge above the title of a step page (only on "Explorar por etapas"; the guide flow shows the stepper). */
+.step-badge-row { margin: 0 0 var(--space-3); line-height: 1; }
+/* Result intro is a 2-column grid up to 900px. Flexible rows above and below keep the text block (badge, eyebrow, title) together,
+   vertically centered next to the illustration — the same on both flows (the badge row is empty on the guide flow). */
+@media (max-width: 900px) {
+  .diagnostic-result__intro { grid-template-rows: 1fr auto auto auto 1fr; }
+  .diagnostic-result__intro .step-badge-row { grid-column: 1; grid-row: 2; }
+  .diagnostic-result__intro .eyebrow { grid-row: 3; }
+  .diagnostic-result__intro h1 { grid-row: 4; }
+  .diagnostic-result__intro .diagnostic-illustration { grid-row: 1 / -1; }
 }
