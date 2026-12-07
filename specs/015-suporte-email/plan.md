@@ -14,7 +14,7 @@ Versão anterior isolada no [histórico](historico/2026-10-20-pre-t012-plan.md).
 | src/content/ajuda/suporte-email.ts | emailSupportContent: texto, instrução e mensagens de cópia |
 | src/content/ajuda/canais.ts | helpChannelsContent: card copy-email derivado da mesma fonte |
 | src/lib/clipboard.ts | copiarTexto, resultado success/failed; neutro e existente |
-| src/pages/SuporteEmailPage.tsx | Página ainda placeholder, não renderiza copyAction |
+| src/pages/SuporteEmailPage.tsx | Renderiza contato/estado, mas ainda não renderiza copyAction nem feedback de cópia |
 | src/lib/mailto.ts e tests/mailto.test.mjs | Legado preservado, fora da interface e do aceite atual |
 
 Não recriar fontes já existentes nem usar src/content/pages/suporte-email.ts.

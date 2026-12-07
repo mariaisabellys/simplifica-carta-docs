@@ -90,15 +90,14 @@ Os totais abaixo contam tokens antes e depois das exclusões, respectivamente.
 | CP12 | `pedido pedido — enviar\nCPF 😊` | 4 | 4 | Repetição conta; quebra, travessão e emoji não. |
 | CP13 | `de devolver para parabenizar` | 4 | 2 | Sem exclusão por substring. |
 
-## Implementação ainda pendente
+## Implementação — estado em 04/12/2026
 
-`src/features/carta/carta.validation.ts` usa `contarPalavras`, que atualmente
-conta tokens totais, sem catálogo de exclusões. Adaptar esse helper ou substituí-lo
-por função compartilhada e testar os dois consumidores com estas fixtures.
-Não manter duas implementações independentes. A localização técnica final e a
-integração pertencem à implementação, não à conclusão documental da T005.
+`src/features/carta/carta.validation.ts` delega a contagem para a função
+compartilhada do motor editorial, com catálogo de exclusões e fixtures de
+fronteira. Validação estrutural e linguagem simples não mantêm implementações
+independentes. A homologação editorial continua distinta da presença do código.
 
 009, 010 e 012 consomem os valores originais e os resultados estruturais da
 Carta, sem recontar com uma regra própria. Em especial, 010 não transforma
-revisão editorial em impedimento de exportação. MC-01 fica resolvida quanto ao
-contrato documental, mas a divergência do código permanece até adaptação/testes.
+revisão editorial em impedimento de exportação. MC-01 está resolvida no contrato,
+código e testes automatizados.

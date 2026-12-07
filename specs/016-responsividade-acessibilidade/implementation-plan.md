@@ -52,9 +52,9 @@ leitura assistiva, contraste ou build; nenhum pacote foi instalado.
 | CSS | Body minimo 320px, header sticky, grade minima 220px, foco laranja com alpha | Medir no contexto; suspeitas nao sao defeitos comprovados, T010 |
 | Tipografia | Inter com fallback; tokens semanticos existentes | Reusar, testar falha de fonte e medir contrastes reais |
 | Home | Conteudo inicial e links, sem entrega completa da 002 comprovada | Avaliar shell/conteudo presente; nao aprovar jornada planejada |
-| 004/007 | Paginas inspecionadas usam PlaceholderCard | Verificacao funcional pendente das features proprietarias |
-| Demais fluxos | Contratos documentados, entrega funcional nao comprovada | Revalidar codigo e inventario antes de testar |
-| 005/017 | 005 documentada e com rotas placeholder; 017 estruturada documentalmente, sem ambiente publicado | Diagnostico permanece dependencia funcional; deploy e testes publicados seguem o plano da 017 |
+| 004/007 | Páginas e fluxo principal implementados | Executar verificação funcional, visual e assistiva das features proprietárias |
+| Demais fluxos | 002–013 possuem implementação relevante; 014 permanece placeholder e 015 parcial | Usar o inventário de 04/12/2026 antes de testar |
+| 005/017 | Diagnóstico implementado; Vercel possui fallback SPA, sem ambiente publicado homologado | Executar aceite do diagnóstico; deploy e testes publicados seguem o plano da 017 |
 | Testes | Apenas dev/build/preview/typecheck em package.json | Propor infraestrutura abaixo; reusar suite se entregue antes |
 
 Nao gerar baseline de acessibilidade por leitura de codigo. Diferenciar
@@ -64,7 +64,7 @@ Uma rota ou placeholder nao comprova processo entregue.
 | Rota/processo | Feature | Estados a incluir quando entregues |
 | --- | --- | --- |
 | `/` | 002 | Shell, links, menu, CTAs, titulo e foco |
-| `/explorar-por-etapas` | 003 | Cards, destinos e ancoras; rota ainda ausente do codigo atual |
+| `/explorar-por-etapas` | 003 | Cards, destinos e âncoras implementados; verificar estados responsivos e foco |
 | `/o-que-e-carta-de-servicos` | 004 | Leitura, secoes, imagens/listas e links |
 | `/diagnostico`, `/diagnostico/resultado` | 005 | Escolhas, resultado, retorno e continuidade |
 | `/organizar-informacoes` | 006 | Tres topicos e 13 informacoes, textos longos, acesso livre |

@@ -62,7 +62,8 @@ nao consulta backend, armazenamento, progresso ou dados da Carta.
 
 No momento da criacao deste plano:
 
-- a feature 002 ainda nao foi implementada no codigo;
+- na linha de base original, a feature 002 ainda não estava implementada; shell,
+  home, navbar e footer existem no estado de 04/12/2026;
 - `AppShell` deriva a navegacao de `showInNav` e possui header/footer
   placeholders;
 - `App` controla o pathname por `window.history`, sem contexto de navegacao;

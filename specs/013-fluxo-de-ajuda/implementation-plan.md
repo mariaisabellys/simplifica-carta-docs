@@ -1,5 +1,10 @@
 # Implementation Plan: Fluxo de ajuda
 
+> **Estado de código — 04/12/2026:** FAQ, âncoras, CTA, Breadcrumb, provider v3
+> e apresentação compartilhada estão implementados. A 014 permanece placeholder
+> e a 015 ainda não integra o botão de cópia. O inventário abaixo foi atualizado
+> para refletir esse estado.
+
 > **Atualização 04/11/2026:** a referência visual da FAQ foi extraída para
 > `docs/design-system/referencias-locais/013-fluxo-de-ajuda/` (node `169:495`).
 > A implementação deve usar esse pacote local; ERS, canais e aceite continuam
@@ -58,14 +63,14 @@ pela equipe e nenhum teste de interface/build executado.
 | Area | Estado atual | Pre-condicao futura |
 | --- | --- | --- |
 | Rota /ajuda | specId 013, node 169:495, layout support | Preservar identidade; confirmar associacao visual |
-| AjudaPage | PageHeader e dois PlaceholderCards, sem acoes | FAQ e apoio por estado; entrada de canais em 014/015 |
-| FAQ/hash | FAQ e ancora ausentes em src | Efetivar duvidas-frequentes pelo contrato 002 |
-| Canais | Rotas existem, paginas placeholder | Entrega 014/015 e evidencia separada dos links |
-| Contato | Placeholder 015 menciona endereco nao validado | Fonte unica validada da 015; nao duplicar na ajuda |
-| Navegacao | App trata pathname, ButtonLink pode recarregar | Hash/foco/historico e links internos 002/003 |
-| Sessao | Provider v2 planejado na 007, ainda ausente | Montagem acima das rotas para continuidade |
-| Breadcrumb | Ainda sem componente pronto em src | Reusar contrato compartilhado, sem shell duplicado |
-| Tests | Sem suite configurada | Reusar suite compartilhada; verificacoes manuais adequadas |
+| AjudaPage | FAQ com quatro itens, CTA e apoio por estado implementados | Aceite visual/assistivo e integração final dos canais |
+| FAQ/hash | Âncoras versionadas e renderizadas | Fechar foco global/alias pelo contrato 002 |
+| Canais | 014 placeholder; 015 exibe endereço sem ação de cópia | Entrega 014/015 e evidência separada dos links |
+| Contato | Fonte única em `supportContacts`; e-mail ativo editorialmente | Validar operação institucional sem duplicar na ajuda |
+| Navegação | History API e links internos implementados parcialmente | Centralizar foco/histórico e entregar 404 |
+| Sessão | `CartaSessionProvider` v3 montado acima das páginas | Verificar continuidade manual pelas rotas de ajuda |
+| Breadcrumb | Componente compartilhado implementado | Validar foco, semântica e reflow |
+| Testes | Suítes Node cobrem navegação, canais, clipboard e Carta | Acrescentar browser e tecnologia assistiva |
 
 Specs 014–016 existem; notas historicas de ausencia nao significam ausencia
 documental atual. Placeholder, URL ou tipo de atendimento nao provam operacao.

@@ -1,5 +1,9 @@
 # Verificação: O que é uma Carta de Serviço
 
+> **Atualização — 04/12/2026:** a página deixou de ser placeholder após esta
+> verificação. O corpo abaixo preserva o resultado histórico da rodada. Ver o
+> [estado vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 ## Registro T017 — 22/10/2026
 
 Escopo documental. Foram conferidos os sete artefatos, o conteúdo versionado,
@@ -9,7 +13,7 @@ a presença da rota e o estado placeholder da página.
 | --- | --- |
 | Artefatos esperados | Sete presentes após T017 |
 | Conteúdo | fonte TypeScript existe e documentos apontam para ela |
-| Página atual | placeholder; não equivale à tela especificada |
+| Página atual | implementada posteriormente; aceite visual/manual ainda pendente |
 | Visual/jurídico | evidências atuais pendentes |
 
 Não houve consulta externa, Figma, servidor, build ou teste funcional.

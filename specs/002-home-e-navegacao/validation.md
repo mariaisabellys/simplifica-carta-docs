@@ -1,5 +1,11 @@
 # Validação atual: Home e navegação
 
+> **Estado de código — 04/12/2026:** HomePage consome conteúdo versionado;
+> shell, navbar, footer, rota 003 e navegação por History API estão
+> implementados. Permanecem a centralização completa do contrato, 404, título,
+> foco, skip link e aceites visuais/assistivos. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 ## Parecer
 
 Validação documental registrada em 22/10/2026 contra spec, plan, tasks,

@@ -2,6 +2,11 @@
 
 Data: 22 de outubro de 2026.
 
+> **Registro histórico:** este relatório descreve a linha de base de 22/10/2026
+> e não o código atual. Desde então foram implementadas as rotas e páginas
+> 002–013, o formulário/provider v3, linguagem simples, prévia, CSV e tutorial.
+> Consultar o [estado vigente de 04/12/2026](estado-implementacao-2026-12-04.md).
+
 ## Escopo e método
 
 Revalidação exclusivamente documental das features 001–017. Para cada pasta,

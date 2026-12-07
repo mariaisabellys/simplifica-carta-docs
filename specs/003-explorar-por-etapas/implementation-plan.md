@@ -1,5 +1,10 @@
 # Implementation Plan: Explorar por Etapas
 
+> **Executado parcialmente — 04/12/2026:** a rota, página, cards, carousel e
+> CTA foram implementados. O plano permanece como referência de intenção; para
+> pendências atuais, consultar o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 > **Revisão T015 — 21/10/2026:** snippets de navegação e links
 > devem ser substituídos pelo contrato arquitetural compartilhado.
 
@@ -56,7 +61,8 @@ No momento da criacao deste plano:
 - `.site-main` limita todas as paginas a 1120 px, impedindo faixas de largura
   total como o hero;
 - nao existe breadcrumb compartilhado;
-- a rota e a pagina desta feature ainda nao existem;
+- na linha de base deste plano, a rota e a página ainda não existiam; ambas
+  estão implementadas em 04/12/2026;
 - nao ha Vitest, Testing Library ou ambiente jsdom configurados.
 
 A implementacao deve preferir o resultado real da feature 002 caso ela seja
@@ -495,7 +501,7 @@ Usar o [contrato de navegação](../../docs/arquitetura/contrato-navegacao.md) i
 pathname + search + hash, useAppNavigate para comandos e AppLink para links.
 A 003 não extrai segundo contexto nem registra listener/histórico próprio.
 AppShell coordena foco/título/scroll; popstate não gera pushState.
-Rota 003 permanece ausente do código atual: registrar na implementação desta
+Rota 003 foi registrada posteriormente no código; preservar na manutenção desta
 feature, sem substituir fallback por home. Ver inventário T015.
 
 ## CSS base
@@ -782,7 +788,8 @@ nesta feature.
 - Nao alterar a ordem ou os destinos definidos na spec.
 - Nao criar estado React para progresso, etapa ativa ou conclusao.
 - Nao acessar `sessionStorage`, `localStorage`, contexto da Carta ou backend.
-- Nao bloquear links porque uma pagina de destino ainda e placeholder.
+- Preservar destinos reais; a regra de não bloquear links para páginas ainda
+  placeholder pertenceu à linha de base original.
 - Nao implementar diagnostico, checklist, formulario ou tutorial nesta pagina.
 - Nao expor `Materiais de apoio` ou `Guia de Linguagem Simples`.
 - Nao sugerir publicacao automatica ou integracao direta com o Paraiba Digital.

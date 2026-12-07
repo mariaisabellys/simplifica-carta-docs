@@ -1,7 +1,12 @@
 # Especificação: Deploy e ambientes
 
-Criada em 22 de outubro de 2026. Estado: **contrato documental; nenhuma
-infraestrutura foi escolhida, provisionada ou publicada**.
+Criada em 22 de outubro de 2026.
+
+Atualização em 04 de dezembro de 2026: existe `vercel.json` com rewrite de
+fallback SPA e o histórico Git registra vinculação do projeto à Vercel. Isso
+constitui configuração inicial de provedor, mas não comprova pipeline, domínio,
+ambiente homologado, smoke tests publicados ou produção aprovada. O backend da
+agenda continua inexistente e bloqueado.
 
 ## Objetivo
 
@@ -49,10 +54,11 @@ fornecedor na documentação do Vite equivale a uma escolha do projeto.
   aprovados.
 - Não há uso atual de `import.meta.env`, `process.env` ou variáveis `VITE_*` no
   frontend.
-- O repositório não contém configuração de provedor, pipeline de publicação ou
-  backend implementado da agenda.
-- As 12 rotas oficiais são planejadas, mas a navegação e a 404 ainda possuem
-  lacunas registradas. Um deploy não pode ocultar essas lacunas.
+- O repositório contém `vercel.json` com fallback SPA; não contém pipeline
+  versionado nem evidência de ambiente homologado ou produção aprovada.
+- O backend da agenda não está implementado.
+- As 12 rotas oficiais e a rota auxiliar `/linguagem-simples` estão registradas
+  no app; a 404 interna ainda possui lacuna. Um deploy não pode ocultá-la.
 
 ## Escopo
 

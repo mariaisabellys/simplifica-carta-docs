@@ -926,14 +926,15 @@ setup compartilhado; nao criar runner exclusivo da feature.
 
 ### Alertas nao bloqueantes
 
-- `/diagnostico/resultado` ainda nao possui `figmaNodeId: "387:1362"` em
-  `src/app/routes.tsx`; o ajuste ja esta previsto para a implementacao.
-- A infraestrutura de testes ainda nao existe e `package.json` nao possui
-  script `test`; T038 cobre essa criacao antes dos testes automatizados.
-- As paginas continuam placeholders, o que e esperado antes de
-  `/spec:implementar`.
-- Os assets do Figma foram inventariados, mas ainda precisam ser exportados,
-  verificados e versionados em T031.
+- `/diagnostico/resultado` possui `figmaNodeId: "387:1362"` em
+  `src/app/routes.tsx` no estado de 04/12/2026.
+- Existem testes Node para motor, sessão e navegação; `package.json` ainda não
+  possui script agregado `test`.
+- Na linha de base original, as páginas eram placeholders. Em 04/12/2026,
+  questionário e resultado estão implementados; continuar com os aceites
+  funcionais, visuais e assistivos.
+- Os assets e as referências visuais locais foram exportados e versionados;
+  a comparação final em browser continua pendente.
 
 ### Parecer
 

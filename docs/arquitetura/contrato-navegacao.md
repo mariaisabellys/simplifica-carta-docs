@@ -2,9 +2,11 @@
 
 ## Status
 
-Decisão documental registrada em 16 de outubro de 2026. Este contrato deve ser
-implementado antes das páginas dependentes, mas esta rodada não altera código.
-Ele prevalece sobre exemplos divergentes de navegação nas specs 001–016.
+Decisão documental registrada em 16 de outubro de 2026 e reconciliada com o
+código em 04 de dezembro de 2026. As rotas e a navegação por History API estão
+implementadas parcialmente; centralização, foco global, skip link e 404 interna
+continuam pendentes. Este contrato prevalece sobre exemplos divergentes nas
+specs 001–016.
 
 ## Responsabilidades
 
@@ -141,6 +143,12 @@ Rotas oficiais desta fase:
 | `/ajuda` | 013 | FAQ e apoio. |
 | `/ajuda/atendimento-agendado` | 014 | Jornada de atendimento. |
 | `/ajuda/suporte-email` | 015 | Orientação de e-mail. |
+
+Rota auxiliar, fora das 12 rotas oficiais do fluxo principal:
+
+| Rota | Responsabilidade | Observação |
+| --- | --- | --- |
+| `/linguagem-simples` | Apoio editorial da 008 | Consulta independente e retorno ao formulário; não cria etapa adicional do guia. |
 
 Uma rota desconhecida nunca retorna a home silenciosamente. Deve renderizar
 uma página 404 dentro do shell, com título, explicação e link para a home,

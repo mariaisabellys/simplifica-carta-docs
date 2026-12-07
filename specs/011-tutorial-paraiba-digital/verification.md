@@ -1,5 +1,10 @@
 # Verificação T011 — Tutorial Paraíba Digital
 
+> **Atualização — 04/12/2026:** as seis etapas e a integração 011/012 foram
+> implementadas após a rodada descrita no corpo deste arquivo. Permanecem as
+> fontes administrativas e os aceites reais. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 Data: 20/10/2026. Escopo: somente documentação.
 Estado: **parte documental executada; T011 global parcial**, pois o item 1
 exige alteração em paraiba-digital.ts, expressamente preservado nesta rodada.
@@ -73,11 +78,11 @@ cinco grupos, 25 definições, 13 textos copiáveis e 12 escolhas informativas.
 As outras cinco etapas, IDs, percentuais, ações e o export de compatibilidade
 foram preservados.
 
-Checks executados: busca pelos identificadores/valores removidos, conferência
-das cardinalidades 25/13/12, `npm run typecheck`, `npm run build`, links locais
-dos artefatos alterados e `git diff --check`. A página continua provisória e a
-região da 012 ainda não foi implementada; não foram executados clipboard,
-IT01–IT11, browser, inspeção Figma/ERS ou validação da plataforma externa.
+Checks executados naquela rodada: busca pelos identificadores/valores removidos,
+conferência das cardinalidades 25/13/12, `npm run typecheck`, `npm run build`,
+links locais e `git diff --check`. Em 04/12/2026, a região 012 está integrada e
+há testes automatizados de clipboard/navegação; continuam pendentes browser,
+inspeção operacional do Paraíba Digital e aceites manuais IT01–IT11.
 
 ## Extração visual — 04/11/2026
 

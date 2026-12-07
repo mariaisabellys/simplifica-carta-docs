@@ -1,8 +1,13 @@
 # Validação documental: Prévia HTML
 
+> **Estado de código — 04/12/2026:** provider global, projeção dos 25 campos,
+> rota `/previa`, componente compartilhado e ação CSV estão implementados.
+> Permanecem aceites manuais de foco, visual e acessibilidade. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 > **Implementação parcial vigente — 18/11/2026:** `/spec:implementar` executado após a
 > propagação do modelo v3. Projeção dos 25 campos e condições atuais está
-> implementada; provider global, retorno por foco, CSV e aceites manuais continuam pendentes. Evidência no
+> implementada; naquela fotografia provider global, retorno por foco, CSV e aceites manuais estavam pendentes. Evidência no
 > [registro seletivo](../../docs/verificacoes/revalidacao-contratos-2026-10-27.md).
 
 ## Estado em 19/10/2026 — T008

@@ -1,5 +1,10 @@
 # Verificação: Cópia de dados no tutorial
 
+> **Estado de código — 04/12/2026:** projeção, componentes, paginação e
+> clipboard estão integrados à etapa 4 e possuem testes automatizados. TRs
+> manuais em browser/clipboard/tecnologia assistiva continuam pendentes. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 ## Registro de 20/10/2026 — conclusão da T010 documental iniciada em 19/10
 
 Autor: Codex. Base: HEAD 7948d35 e alterações locais anteriores.
@@ -26,6 +31,6 @@ assistivos não foram executados. A extração visual foi concluída em 04/11/20
 
 A sincronização de conteúdo T011 foi concluída e verificada por typecheck/build:
 cinco grupos, 25 definições, 13 textos copiáveis e 12 escolhas informativas,
-sem lista fixa, `copyLabel` ou valores ilustrativos. Isso encerra somente a
-dependência editorial; seletor, componentes, clipboard integrado, âncoras e
-TR01–TR17 continuam pendentes nas tarefas F012.
+sem lista fixa, `copyLabel` ou valores ilustrativos. Em 04/12/2026, seletor,
+componentes, clipboard integrado e paginação também existem; permanecem os
+cenários manuais de TR01–TR17 que exigem browser e tecnologias assistivas.

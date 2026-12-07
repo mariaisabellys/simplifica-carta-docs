@@ -7,6 +7,12 @@ somente nas features com contratos alterados — 006–012, 014, 016 e 017. O
 [registro consolidado](verificacoes/revalidacao-contratos-2026-10-27.md)
 preserva fontes consultadas, resultados, checks e dependências ainda abertas.
 
+> **Atualização de implementação — 04/12/2026:** este roteiro preserva a ordem
+> que orientou o desenvolvimento; não deve ser lido como backlog atual. As
+> features 002–013 já possuem implementação relevante. O estado vigente e as
+> pendências restantes estão no
+> [inventário atual](verificacoes/estado-implementacao-2026-12-04.md).
+
 Fontes: [spec da consolidação](spec.md), [plano documental](plan.md),
 [tarefas documentais](tasks.md), [auditoria T020](verificacoes/t020-auditoria-cruzada-final.md)
 e tarefas de cada feature.
@@ -172,12 +178,13 @@ Features: 011 e 012; depende dos lotes 3/4 e do gate G5.
 Ordem:
 
 1. 011/T001–T008 confirma fonte externa, correspondência e assets.
-2. 011/T009 migra `paraiba-digital.ts` de 10 exemplos/6 ações para a projeção
-   completa de 25 campos, 13 abertos e 12 escolhas.
-3. 011/T010–T014 compõe seis etapas e monta a 012 apenas na etapa 4.
-4. 012/F012-03–F012-06 implementa cinco grupos, repetição por item, cópia
-   apenas de texto aberto preenchido e alternativa manual.
-5. Executar 011/T015–T018 e 012/F012-07–F012-11.
+2. Concluído: 011/T009 migrou `paraiba-digital.ts` para a projeção completa de
+   25 campos, 13 abertos e 12 escolhas.
+3. Concluído: seis etapas foram compostas e a 012 é montada apenas na etapa 4.
+4. Concluído no código: cinco grupos, repetição por item, cópia apenas de texto
+   aberto preenchido e alternativa manual.
+5. Pendente: fontes administrativas autorizadas, clipboard real, aceite visual,
+   assistivo e cenários manuais de 011/012.
 
 Checks mínimos: IT01–IT11, TR01–TR17, query `etapa=1..6`, recarga/histórico,
 clipboard seguro/negado/indisponível, concorrência, retorno para edição,

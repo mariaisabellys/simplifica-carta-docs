@@ -1,5 +1,9 @@
 # Verificacao: Organizar informacoes
 
+> **Atualização — 04/12/2026:** a interface descrita como ausente nesta rodada
+> foi implementada posteriormente. O corpo permanece como evidência histórica;
+> consultar o [estado vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 > **Historico superado em 6 de outubro de 2026:** esta verificacao trata do
 > contrato antigo de dez assuntos estaticos. Ela nao comprova nem invalida o
 > contrato oficial atual de tres topicos e 13 informacoes; uma nova verificacao
@@ -22,7 +26,7 @@ Nao foram encontrados AGENTS.md no inventario do repositorio.
 | --- | --- |
 | V006-01 | PLAN alinhado a dez IDs/assuntos; nome popular opcional dentro de Nome. |
 | V006-02 | Tabela do plano detalhado inclui tipo/sistema e URL/exibicao somente para sistema externo, mantendo orientacao opcional. |
-| V006-03 | Exemplo Breadcrumb da 003 alinhado a useAppNavigate da 002/006; preserva clique modificado, target/download, eventos ja tratados e destinos externos. Componentes reais ainda ausentes. |
+| V006-03 | Exemplo Breadcrumb da 003 alinhado ao contrato de navegação; componentes reais foram implementados posteriormente, preservando href e cliques modificados. Centralização/foco global continuam pendentes. |
 | V006-04 | Registro historico corrigido: 005/007/013/016 possuem documentos, enquanto implementacao e aceite permanecem independentes. |
 | V006-05 | CA10 permite hook compartilhado de navegacao e proibe hooks/efeitos de dominio, storage/API/progresso. |
 | V006-06 | Plano detalhado referencia cinco obrigatorios gerais e obrigatoriedade condicional da 007/008, sem validar nesta pagina consultiva. |

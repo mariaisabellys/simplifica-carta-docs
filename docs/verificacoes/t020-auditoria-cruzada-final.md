@@ -2,6 +2,11 @@
 
 Data: 22 de outubro de 2026.
 
+> **Registro histórico:** pendências de implementação listadas neste relatório
+> refletem 22/10/2026. Várias foram encerradas posteriormente no código. O
+> estado vigente está em
+> [estado de implementação — 04/12/2026](estado-implementacao-2026-12-04.md).
+
 Escopo: auditoria documental cruzada dos contratos consolidados em
 [`docs/spec.md`](../spec.md), sem implementar ou corrigir código funcional.
 Base: estado local posterior à T019, com alterações preexistentes preservadas.

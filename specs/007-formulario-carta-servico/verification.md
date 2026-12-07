@@ -1,5 +1,11 @@
 # Verificacao: Formulario da Carta de Servicos
 
+> **Estado de código — 04/12/2026:** provider, sessão, formulário v3 em cinco
+> partes, validação, coleções, prévia e integração editorial estão
+> implementados. O corpo abaixo preserva uma verificação anterior. Permanecem
+> aceites manuais completos. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 > **Baseline de 16 de outubro de 2026:** modelo e conteúdo foram consolidados
 > na versão 3; interface, provider e aceite integrado continuam pendentes.
 
@@ -14,7 +20,7 @@ foi marcada concluida.
 ## Preparacao realizada
 
 Conferidos SPEC, PLAN, TASK, IMPLEMENTATION-PLAN e validation.md, modelo/factory,
-pagina placeholder, inventario src, package.json e regras locais de implementacao.
+página placeholder na linha de base, inventário src, package.json e regras locais de implementação.
 Conferido o alinhamento documental da navegacao 002/003/006 realizado na rodada
 anterior; componentes compartilhados ainda nao foram entregues.
 

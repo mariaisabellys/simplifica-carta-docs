@@ -257,10 +257,10 @@ certificacao formal ou cumprimento juridico apenas por adotar uma referencia.
 - `017-deploy`: ambiente publicado e verificacao final de rotas/assets.
 - Referencias visuais, inventario de criterios e matriz de testes definidos.
 
-Na criacao desta spec, 005 e 017 ainda nao possuem pastas em `specs/`.
-Diversas paginas sao placeholders e nao permitem concluir verificacao de seus
-fluxos. A 016 pode planejar e corrigir contratos compartilhados sem absorver
-a implementacao das funcionalidades ausentes.
+Na criação desta spec, 005 e 017 ainda não possuíam a cobertura atual. Em
+04/12/2026, as features 001–017 possuem artefatos e as páginas 002–013 têm
+implementação relevante; 014 permanece placeholder e 015 parcial. A 016 pode
+verificar contratos compartilhados sem absorver a implementação das features.
 
 ## Criterios de aceite
 

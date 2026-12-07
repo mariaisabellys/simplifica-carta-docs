@@ -1,8 +1,13 @@
 # Validação documental: Linguagem simples
 
+> **Estado de código — 04/12/2026:** motor, catálogo, geometria, checklist,
+> estados e integração com o formulário estão implementados e cobertos por
+> testes automatizados. Permanecem homologação editorial e aceites
+> visuais/assistivos. Ver o [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 > **Revalidação vigente — 27/10/2026:** `/spec:validar` reexecutado sobre
 > `ls-pt-BR-v1`, `msg-pt-BR-v1` e consumidores. Contrato pronto
-> documentalmente; motor, geometria, integração e testes seguem pendentes.
+> documentalmente; naquela rodada motor, geometria, integração e testes estavam pendentes.
 > Evidência no [registro seletivo](../../docs/verificacoes/revalidacao-contratos-2026-10-27.md).
 
 ## Estado em 19/10/2026 — T007
@@ -49,7 +54,8 @@ Resultados e checks documentais desta rodada estão em [verification](verificati
 
 ## Revalidação T019 — 22/10/2026
 
-Parecer atual: **contrato completo, aprovação editorial e motor pendentes**.
+Parecer de 04/12/2026: **contrato e motor implementados; homologação editorial,
+visual e assistiva pendente**.
 LS01–LS06/CA01–CA18 seguem para F008-01–F008-12 e VE01–VE18. O contrato de
 palavras significativas continua único, mas catálogo, MSG01–MSG17, heurísticas,
 geometria e execução precisam de aprovação/implementação. Metadados dos

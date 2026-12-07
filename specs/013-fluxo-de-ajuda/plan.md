@@ -25,7 +25,8 @@ Nao implementa agenda, coleta de solicitacoes ou envio de e-mail.
 - Plano de implementacao da 002, especialmente `/ajuda#duvidas-frequentes`.
 - Documentos locais de produto, arquitetura, processo e referencias visuais
   consultados durante a criacao da spec.
-- AjudaPage, paginas placeholder dos canais, rotas, AppShell, App, ButtonLink
+- AjudaPage implementada, páginas dos canais (014 placeholder e 015 parcial),
+  rotas, AppShell, App e ButtonLink
   e estilos atuais.
 
 Nao houve consulta direta ao Figma, leitura do PDF do ERS ou verificacao de

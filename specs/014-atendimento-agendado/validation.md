@@ -1,5 +1,10 @@
 # Validação documental: Atendimento agendado
 
+> **Estado confirmado — 04/12/2026:** a rota continua placeholder; não existem
+> API, banco, worker ou SMTP. Tipos e criação de chave de tentativa estão
+> implementados isoladamente. IN01–IN08 e ADR-004 continuam bloqueando a
+> operação. Ver o [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 > **Revalidação vigente — 27/10/2026:** `/spec:validar` reexecutado após a
 > abertura de IN01–IN08. O contrato técnico permanece coerente, mas operação e
 > implementação dependente seguem bloqueadas até respostas e ADR-004 final.

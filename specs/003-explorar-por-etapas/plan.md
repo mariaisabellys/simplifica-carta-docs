@@ -1,5 +1,9 @@
 # Plan: Explorar por Etapas
 
+> **Estado de código — 04/12/2026:** rota, página, quatro cards, destinos e CTA
+> do guia estão implementados. Descrições de ausência neste plano registram a
+> linha de base anterior à implementação.
+
 > **Contrato consolidado — 16 de outubro de 2026:** usar somente o provider,
 > hook e links definidos em `docs/arquitetura/contrato-navegacao.md`.
 
@@ -41,7 +45,8 @@ deve cristalizar valores visuais fora desse pacote.
 - A aplicacao usa React, TypeScript e CSS global com tokens.
 - O roteamento atual e interno e baseado em `window.history`, `findRoute` e uma
   tabela em `src/app/routes.tsx`; nao ha React Router.
-- A rota `/explorar-por-etapas` e sua pagina ainda nao existem.
+- Na linha de base deste plano, a rota `/explorar-por-etapas` e sua página ainda
+  não existiam; ambas estão implementadas no estado de 04/12/2026.
 - As quatro rotas de destino ja constam da tabela de rotas, ainda que suas
   paginas possam permanecer incompletas ate as respectivas specs.
 - A feature `002-home-e-navegacao` planeja substituir o shell atual por header,
@@ -295,7 +300,7 @@ de framework nao elimina as verificacoes manuais nem `typecheck` e `build`.
 
 ### Dependencia da feature 002
 
-Risco: implementar a pagina sobre o shell placeholder e depois duplicar ou
+Risco originalmente identificado: implementar a pagina sobre o shell placeholder e depois duplicar ou
 refazer navegacao, footer e estilos.
 
 Mitigacao: manter a pagina restrita ao seu conteudo e usar os contratos reais da

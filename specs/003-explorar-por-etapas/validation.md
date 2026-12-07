@@ -1,5 +1,10 @@
 # Validação atual: Explorar por etapas
 
+> **Estado de código — 04/12/2026:** rota e página estão implementadas com os
+> quatro destinos e CTA do fluxo completo. Permanecem aceites visuais,
+> responsivos e assistivos. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 ## Parecer
 
 Validação documental de 22/10/2026. Spec, plan, tasks, implementation-plan,
@@ -23,7 +28,8 @@ Nenhum teste, build, browser ou Figma foi executado nesta validação.
 
 ## Revalidação T019 — 22/10/2026
 
-Parecer atual: **documentação/conteúdo coerentes; rota e página ausentes**.
+Parecer de 04/12/2026: **documentação/conteúdo coerentes; rota e página
+implementadas; aceites visual, responsivo e assistivo pendentes**.
 `explorar-por-etapas.ts` permanece fonte editorial, enquanto as tarefas
 T011–T032 cobrem assets, rota, composição e testes. O node `575:483` existe e
 respondeu por metadados; isso não valida layout. Ver a

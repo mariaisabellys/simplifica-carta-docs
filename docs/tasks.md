@@ -1,6 +1,13 @@
 # Tasks — Correções documentais sequenciais
 
-Criado em 19 de outubro de 2026; atualizado em 23 de outubro de 2026. Estado atual: **T001–T010 e T012–T021 concluídas documentalmente; T011 parcial. Ciclo documental encerrado com roteiro de implementação publicado**.
+Criado em 19 de outubro de 2026; ciclo documental encerrado em 23 de outubro de
+2026. T001–T010 e T012–T021 foram concluídas documentalmente; T011 permaneceu
+parcial naquela rodada.
+
+> **Atualização de implementação — 04/12/2026:** este arquivo continua sendo o
+> registro do ciclo documental, não um painel atual do código. O estado vigente
+> das features está em
+> [estado de implementação](verificacoes/estado-implementacao-2026-12-04.md).
 
 Referências: [spec](spec.md) e [plan](plan.md). Execute preferencialmente uma tarefa por rodada para manter o resultado revisável.
 

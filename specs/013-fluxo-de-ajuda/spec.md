@@ -70,7 +70,8 @@ orientativo e nao substitui revisao oficial da GESED ou publica servicos.
 - `docs/design-system/mapa-figma-telas.md`: referencia FAQ `169:495`.
 - `src/app/routes.tsx`, `src/pages/AjudaPage.tsx`,
   `AtendimentoAgendadoPage.tsx` e `SuporteEmailPage.tsx`: rotas existentes e
-  paginas placeholder dos canais.
+  páginas dos canais, cuja implementação pode variar por feature (014 pendente;
+  015 sem integração do botão de cópia).
 - `src/features/atendimento/atendimento.types.ts`: contrato inicial de
   solicitacao, a detalhar na feature 014.
 

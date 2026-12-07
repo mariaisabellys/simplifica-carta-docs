@@ -2,10 +2,10 @@
 
 Revisão documental em 20/10/2026. IDs locais T001–T018 preservados; não
 confundir T011 local (assets) com T011 de docs/tasks.md (reconciliação).
-Revisão de 18/11/2026: há implementação parcial funcional. Os itens comprovados
-foram marcados; fontes administrativas, sexta etapa contratada, ambientes e
-aceite continuam abertos no
-[registro atual](../../docs/verificacoes/estado-implementacao-2026-11-18.md).
+Revisão de 04/12/2026: as seis etapas, navegação por query, projeção 25/13/12 e
+cópia integrada estão implementadas. Fontes administrativas autorizadas,
+ambientes e aceite continuam abertos no
+[registro atual](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
 
 Base: [spec CA01–CA20](spec.md), [plan](plan.md), [plano detalhado](implementation-plan.md)
 e [contrato de integração v3](contrato-integracao-v3.md). Antecedentes no

@@ -1,5 +1,10 @@
 # Validação documental: Suporte por e-mail
 
+> **Estado confirmado — 04/12/2026:** contato, estado e `copyAction` existem,
+> mas `SuporteEmailPage` ainda não renderiza o botão nem o feedback de cópia.
+> Esta é a pendência funcional principal da 015. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 Revisão atual: [verificação T013](../../docs/verificacoes/t013-canais-ajuda.md).
 A seção “Integração compartilhada — T013” ao final registra o contrato vigente.
 
@@ -17,7 +22,7 @@ nos consumidores 013/014/016/mapa. Nenhum TypeScript/teste alterado.
 | Assunto/URI e exemplos técnicos antigos ainda ativos | Removidos da base ativa; sete versões anteriores preservadas em histórico |
 | V015-01: propriedades de contato/estado divergentes | contatos.ts é fonte de endereço; canais.ts de estado/aviso/destinos; consumidores não duplicam |
 | V015-02: apresentação não ativa incompleta | Decisão documental fechada no contrato T013: referência com aviso sem incentivo; ação suspensa em não ativo |
-| Inventário afirmava configuração ausente e canal pendente | Corrigido: fontes existem; e-mail ativo editorialmente; página ainda placeholder |
+| Inventário afirmava configuração ausente e canal pendente | Corrigido: fontes existem; e-mail ativo editorialmente; página ainda não integra a ação de cópia |
 | Helper histórico confundido com entrega atual | Legado isolado, sem requisito de uso e sem reaproveitar seus checks como aceite da UI |
 | Consumidores 013/016 tratavam ação antiga como funcionalidade | Referências pontuais ajustadas para cópia; navegação genérica nativa preservada |
 

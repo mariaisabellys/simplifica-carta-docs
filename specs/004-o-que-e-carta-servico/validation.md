@@ -1,5 +1,10 @@
 # Validação atual: O que é uma Carta de Serviço
 
+> **Estado de código — 04/12/2026:** a página educativa completa, seus cards,
+> legislação e assets estão implementados. Permanecem revisão editorial/legal e
+> aceites visual, responsivo e assistivo. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 ## Parecer
 
 Validação documental registrada em 22/10/2026 e atualizada em 27/10/2026.
@@ -30,7 +35,7 @@ links do Planalto responderam e a Lei nº 13.460/2017 e o Decreto nº 9.094/2017
 sustentam o conteúdo principal. No Decreto nº 9.756/2019, a ementa oficial fala
 em “unificação dos canais digitais”, enquanto o conteúdo usa “migração dos
 sítios e portais”; revisar a paráfrase e a evidência de T006/T013 sem alterar a
-fonte por inferência. A página continua placeholder. O node `365:265` respondeu
+fonte por inferência. A página foi implementada posteriormente. O node `365:265` respondeu
 por metadados, sem aceite visual. Ver a
 [matriz T019](../../docs/verificacoes/t019-validacoes-features.md).
 

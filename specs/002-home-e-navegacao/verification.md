@@ -1,5 +1,9 @@
 # Verificação: Home e navegação
 
+> **Atualização — 04/12/2026:** a implementação da home e do shell avançou
+> depois desta verificação. O corpo abaixo preserva a evidência da rodada
+> original; consultar o [estado vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 ## Registro T017 — 22/10/2026
 
 Escopo documental: conferidos artefatos ativos, conteúdo e lacunas observáveis

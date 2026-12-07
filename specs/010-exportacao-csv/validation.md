@@ -1,5 +1,10 @@
 # Validação documental: Exportação CSV
 
+> **Estado de código — 04/12/2026:** matriz de 22 dados, snapshot, proteção de
+> fórmulas, Blob e download estão implementados e cobertos por testes. Continua
+> pendente a homologação em Excel/Calc reais. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 > **Implementação local — 24/11/2026:** F010-01 e F010-03–08 foram concluídas e
 > verificadas por 93 testes automatizados e typecheck. O build Vite ficou inconclusivo em
 > `transforming…`. Homologação em Excel/Calc, browser/mobile, leitor de tela e

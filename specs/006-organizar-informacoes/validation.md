@@ -1,5 +1,10 @@
 # Validacao: Organizar informacoes
 
+> **Estado de código — 04/12/2026:** página, 13 informações, expansão,
+> marcações e progresso em memória estão implementados. Permanecem aceites
+> editorial, visual e assistivo. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 > **Revalidação vigente — 27/10/2026:** `/spec:validar` reexecutado após as
 > alterações do contrato v3. Resultado: contrato documentalmente coerente;
 > aplicação do conteúdo, integração, revisão institucional e aceites continuam
@@ -107,7 +112,7 @@ agendamento ou enviar dados para fechar seu conteudo consultivo.
   pontuacao ou progresso. A decisao consultiva esta explicita nos artefatos,
   mas sua confirmacao frente ao PDF continua em P006-01.
 - A 006 aparece no roadmap e a rota existente tem path, specId, layoutType
-  e showInNav coerentes. A pagina atual e placeholder, nao entrega da feature.
+  e showInNav coerentes. A página está implementada em 04/12/2026.
 - Código apenas em /spec:implementar e consulta ao pacote visual local antes do
   trabalho visual são respeitados; não houve alteração executável nesta rodada.
 - Inter/tokens, shell unico e requisitos de acessibilidade sao previstos;
@@ -122,7 +127,7 @@ agendamento ou enviar dados para fechar seu conteudo consultivo.
 | RF01 | Rota, entradas, shell e breadcrumb planejados | Contrato compartilhado/entrada/deploy pendentes |
 | RF02 | Titulo, introducao, confirmacao e publicacao manual previstos | Copy/ERS pendentes |
 | RF03 | SPEC e exemplo com dez assuntos, desconhecidos e agendamento condicional | Divergencias V006-01/02/06 |
-| RF04 | Consulta livre, sem controles ou progresso, coerente | Confirmacao ERS e interface real pendentes |
+| RF04 | Consulta livre com expansão, marcações independentes e progresso implementados | Confirmação ERS e aceite assistivo pendentes |
 | RF05 | Destinos livres e preservacao sem suporte duplicado | Navegacao e provider reais pendentes |
 | RF06 | Conteudo tipado fora do JSX, acentos e revisao editorial | Homologacao futura; nao executada |
 
@@ -135,7 +140,7 @@ nao foram executados.
 | CA | Tarefas | Resultado desta validacao documental |
 | --- | --- | --- |
 | CA01 | T001/T008/T010 | Acesso independente previsto; navegacao/recarga publicada pendentes |
-| CA02 | T001/T008/T010 | Destino da etapa 2 coerente; rota/pagina da 003 ainda ausentes |
+| CA02 | T001/T008/T010 | Destino da etapa 2, rota e página da 003 implementados |
 | CA03 | T003/T006/T007/T010 | Divergente no PLAN: dez versus onze; agendamento exige tabela alinhada |
 | CA04 | T003/T006/T010 | Distincao desconhecido/gratuito/sem exigencia coerente; copy nao homologada |
 | CA05 | T006–T008/T010 | Acao sempre livre prevista; destino funcional depende da 007 |
@@ -181,7 +186,8 @@ Este relatorio nao autoriza iniciar codigo nem declara o produto aprovado.
 
 ## Revalidação T019 — 22/10/2026
 
-Parecer atual: **contrato vigente coerente; implementação pendente**. As
+Parecer de 04/12/2026: **contrato vigente coerente; implementação existente;
+aceites editorial, visual e assistivo pendentes**. As
 inconsistências deste registro antigo sobre dez assuntos estão superadas pelo
 contrato de três tópicos e 13 informações, sua ordem e os destinos v3. RF01–RF06
 e CA01–CA16 estão mapeados a F006-01–F006-14; copy/metadados e página continuam

@@ -1,5 +1,9 @@
 # Verificacao: Fluxo de ajuda
 
+> **Estado de código — 04/12/2026:** a FAQ e o resolvedor compartilhado estão
+> implementados. O corpo abaixo preserva verificações documentais anteriores;
+> consultar o [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 Revisão atual: [verificação T013](../../docs/verificacoes/t013-canais-ajuda.md).
 A seção “Integração compartilhada — T013” ao final registra o contrato vigente.
 

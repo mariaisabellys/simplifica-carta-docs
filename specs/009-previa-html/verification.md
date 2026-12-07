@@ -1,5 +1,10 @@
 # Verificação: Prévia HTML
 
+> **Estado de código — 04/12/2026:** a página deixou de ser placeholder;
+> projeção v3, componente de prévia, provider e ação CSV estão integrados. O
+> corpo abaixo preserva a rodada anterior. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 ## Registro de 19/10/2026 — T008 documental
 
 Autor: Codex. Base: HEAD 7948d35 + alterações documentais locais anteriores.
@@ -25,9 +30,9 @@ da 007 e registrada tarefa global. Nenhum arquivo de src alterado.
 - Seis arquivos históricos comparados com as versões anteriores: conteúdo
   preservado, ajustados apenas os links relativos para a nova localização.
 
-Esses checks verificam a documentação, não execução dos exemplos ou das fixtures.
-Não há evidência de compilação, segurança de runtime, fidelidade Figma ou jornada
-integrada nesta rodada. Página atual foi inspecionada e permanece placeholder.
+Esses checks verificaram a documentação daquela rodada, não execução dos
+exemplos ou das fixtures. Em 04/12/2026, a página e a jornada integrada estão
+implementadas; fidelidade visual e aceites manuais continuam pendentes.
 
 ## Próximos passos
 

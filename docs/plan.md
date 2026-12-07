@@ -2,6 +2,11 @@
 
 Data: 19 de outubro de 2026. Referências: [spec](spec.md) e [tarefas](tasks.md).
 
+> **Estado em 04/12/2026:** este plano registra a sequência documental original.
+> Os lotes de documentação foram executados e várias implementações posteriores
+> já existem. O inventário vigente está em
+> [estado de implementação](verificacoes/estado-implementacao-2026-12-04.md).
+
 ## Estratégia
 
 Executar lotes pequenos e verificáveis, começando pela fonte central e propagando decisões aos consumidores. A auditoria anterior é o ponto de partida; cada tarefa confirma o estado atual antes de editar. Preservar mudanças existentes no workspace e não assumir que arquivos não relacionados pertencem ao trabalho.

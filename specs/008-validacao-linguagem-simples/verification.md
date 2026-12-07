@@ -1,5 +1,11 @@
 # Verificação: Validação em linguagem simples
 
+> **Estado de código — 04/12/2026:** o motor e sua integração foram
+> implementados depois desta verificação documental. Os testes automatizados
+> cobrem contagem, LS01–LS05, jargão, estados agregados e preservação da Carta.
+> Permanecem homologação editorial e aceites visuais/assistivos. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 ## Registro de 19/10/2026 — T007 documental
 
 Autor: Codex. Base: HEAD 7948d35 e alterações locais anteriores preservadas.

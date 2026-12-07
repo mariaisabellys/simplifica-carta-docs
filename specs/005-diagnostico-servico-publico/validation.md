@@ -1,5 +1,10 @@
 # Validação atual: Diagnóstico de serviço público
 
+> **Estado de código — 04/12/2026:** questionário de oito perguntas, sessão,
+> motor determinístico, resultado e navegação estão implementados. Permanecem
+> enumeração exaustiva e aceites em navegador/tecnologia assistiva. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 ## Parecer
 
 Validação documental registrada em 22/10/2026 e atualizada em 27/10/2026. Foram

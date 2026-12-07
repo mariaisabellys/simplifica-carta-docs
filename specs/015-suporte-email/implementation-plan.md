@@ -24,7 +24,7 @@ conteúdo existente, sem string divergente no JSX.
 copyAction.value e contact.address derivam da fonte única.
 action:null existente não autoriza preencher link de contato alternativo.
 
-Página atual renderiza placeholder/endereço e eventual action, mas não
+Página atual renderiza título, endereço e eventual action, mas não
 copyAction: conteúdo pronto não significa interação entregue.
 copiarTexto já existe e retorna success ou failed com unavailable/write-failed.
 Reusar esse utilitário, sem recriar API de envio ou dependência da feature Carta.

@@ -6,7 +6,17 @@ O projeto nao substitui o Paraiba Digital e nao publica servicos automaticamente
 
 ## Estado do projeto
 
-Este repositorio esta em fase de organizacao inicial, com desenvolvimento guiado por documentacao antes do codigo. A metodologia sera inspirada no GitHub Spec Kit, mas sem instalar ou usar os comandos oficiais.
+O frontend do MVP esta implementado em grande parte. Home, exploracao por
+etapas, pagina educativa, diagnostico, organizacao, formulario v3, validacao de
+linguagem simples, previa HTML, CSV, tutorial, copia de dados e FAQ ja possuem
+codigo funcional. O atendimento agendado continua bloqueado por decisoes
+institucionais e backend; o suporte por e-mail ainda precisa integrar o botao
+de copia na interface.
+
+O desenvolvimento continua guiado por documentacao, em uma metodologia
+inspirada no GitHub Spec Kit, sem depender dos comandos oficiais. A fotografia
+vigente esta em
+[Estado de implementacao — 04/12/2026](docs/verificacoes/estado-implementacao-2026-12-04.md).
 
 Fluxo de trabalho adotado:
 
@@ -44,8 +54,9 @@ npm run build
 ```
 
 O app frontend fica em `src/` e a fundacao tecnica inicial ja contem rotas
-placeholder, tokens CSS, conteudo versionado, modelo inicial da Carta,
-armazenamento de sessao, validacao obrigatoria e CSV local.
+funcionais, tokens CSS, conteudo versionado, modelo v3 da Carta, armazenamento
+de sessao, validacao obrigatoria, revisao de linguagem simples, previa, CSV e
+tutorial. A rota de atendimento agendado permanece placeholder.
 
 ## Documentacao principal
 

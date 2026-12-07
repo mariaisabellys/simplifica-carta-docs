@@ -2,10 +2,12 @@
 
 ## Estado atual
 
-Implementacao parcial: mapa/tipos compartilhados em
-src/content/support/canais.ts. A pagina /ajuda permanece placeholder.
-Nao ha FAQ, ancora duvidas-frequentes ou encaminhamento integrado entregue.
-Consultar verification.md antes de avaliar os criterios de aceite.
+Implementação funcional: mapa/tipos compartilhados em
+`src/content/support/canais.ts`, FAQ com quatro itens, âncoras e CTA em
+`/ajuda`. O atendimento 014 continua indisponível e a página 015 ainda não
+integra o botão de cópia. Consultar `verification.md` e o
+[estado vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md)
+antes de avaliar os critérios de aceite.
 
 ## Checks disponiveis
 

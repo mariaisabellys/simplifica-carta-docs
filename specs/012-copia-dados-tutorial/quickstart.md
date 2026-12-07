@@ -2,14 +2,15 @@
 
 T010 documental — 19/10/2026.
 [Anterior](historico/2026-10-19-pre-t010-quickstart.md).
-Roteiro futuro; não constitui teste executado.
+Roteiro de verificação; sua existência não substitui os resultados registrados.
 
 ## Estado e checks locais
 
-Utilitário src/lib/clipboard.ts existe; projeção/controlador/UI v3 não comprovados
-entregues. Conteúdo da etapa 4 foi sincronizado na T011; sua composição com a
-012 ainda não foi implementada. Em Node compatível com import de
-TypeScript dos testes (histórico usa Node 24), com dependências instaladas:
+Utilitário `src/lib/clipboard.ts`, projeção/controlador e UI v3 estão integrados
+à etapa 4. A suíte automatizada cobre projeção, ausências, paginação, navegação
+e clipboard; ainda são necessários testes manuais com clipboard real e
+tecnologia assistiva. Em Node compatível com import de TypeScript, com
+dependências instaladas:
 
 ```sh
 node --test tests/clipboard.test.mjs tests/csv.test.mjs

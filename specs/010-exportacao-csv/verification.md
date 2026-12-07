@@ -1,5 +1,10 @@
 # Verificação: Exportação CSV
 
+> **Estado de código — 04/12/2026:** exportação integrada à prévia e testes
+> automatizados implementados. Os resultados documentais abaixo permanecem
+> válidos; homologação em planilhas reais continua pendente. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 ## Implementação de 24/11/2026
 
 Implementados snapshot profundo por gesto, validação estrutural da 007, matriz

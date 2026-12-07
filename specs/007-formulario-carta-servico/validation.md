@@ -1,8 +1,9 @@
 # Validacao: Formulario da Carta de Servicos
 
-> **Estado de código atualizado em 18/11/2026:** existe formulário parcial em
-> cinco partes. A validação documental abaixo continua vigente; lacunas atuais
-> estão no [inventário reconciliado](../../docs/verificacoes/estado-implementacao-2026-11-18.md).
+> **Estado de código atualizado em 04/12/2026:** formulário v3, provider,
+> sessão, cinco partes, validação estrutural, revisão de linguagem e prévia
+> integrada estão implementados. Aceites funcionais/visuais completos continuam
+> pendentes. Ver o [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
 
 > **Revalidação vigente — 27/10/2026:** `/spec:validar` reexecutado sobre a
 > matriz/modelo central atuais. Resultado: pronta documentalmente, com 25 campos
@@ -34,7 +35,7 @@ com pendencias, e nao uma aprovacao sem bloqueios.
 - 008: obrigatoriedade geral e condicional, targets e revisao; 009: previa;
   010: contrato CSV; 011/012: tutorial e copia de campos ativos;
   013: ajuda sem perda da Carta; 016: acessibilidade e responsividade.
-- Codigo existente: pagina placeholder, tipos/schema/storage/validacao/CSV
+- Linha de base original: página placeholder, tipos/schema/storage/validação/CSV
   da Carta, navegacao e componentes compartilhados; scripts de package.json.
 
 O ERS PDF existe, mas nao foi extraido ou inspecionado. A verificacao de
@@ -118,10 +119,10 @@ retirando apresentacao, obrigatoriedade e transferencia ativa.
 
 ## Codigo existente e verificacao futura
 
-O codigo ainda possui formulario placeholder, exigeAgendamento booleano,
-modelo sem os campos novos e storage com recuperacao superficial. O CSV
-existente nao entrega o contrato planejado. Sao implementacoes futuras
-explicitamente previstas; sua ausencia nao prova cumprimento dos criterios.
+Na linha de base desta validação, o código ainda possuía formulário placeholder,
+modelo incompleto, storage superficial e CSV provisório. Em 04/12/2026, modelo
+v3, provider, formulário, recuperação defensiva, prévia e CSV estão
+implementados; aceites manuais permanecem separados.
 
 Nao foram executados build/typecheck como evidencia da funcionalidade nem
 instaladas dependencias. package.json nao possui suite de testes configurada.

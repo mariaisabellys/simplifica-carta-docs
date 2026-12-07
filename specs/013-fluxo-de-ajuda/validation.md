@@ -1,5 +1,10 @@
 # Validacao: Fluxo de ajuda
 
+> **Estado de código — 04/12/2026:** FAQ com quatro itens, CTA e apresentação
+> compartilhada de canais estão implementados. Atendimento segue pendente e a
+> cópia de e-mail ainda não foi integrada à página 015. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 > **Atualização visual — 04/11/2026:** `169:495` foi extraído, conferido e
 > versionado no pacote local da 013. ERS, operação, implementação e testes
 > de navegador/assistivos ainda não foram executados.
@@ -105,9 +110,9 @@ explicita para fechamento conjunto, sem expandir escopo da 013.
 
 ## Verificacoes e arquivos alterados
 
-AjudaPage permanece PageHeader e dois PlaceholderCards sem links/FAQ,
-conforme inventario do plano. Isso nao comprova criterios de navegacao,
-acessibilidade, preservacao ou operacao de canais.
+Na rodada original, AjudaPage ainda usava placeholders. Em 04/12/2026, a FAQ,
+âncoras, CTA e apresentação compartilhada estão implementados. Isso ainda não
+comprova acessibilidade completa nem operação dos canais 014/015.
 
 Nao foram instaladas dependencias nem executados build/typecheck ou testes
 como evidencia de comportamento ainda planejado. Verificacoes futuras devem

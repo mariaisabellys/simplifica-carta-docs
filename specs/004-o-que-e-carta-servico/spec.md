@@ -280,7 +280,8 @@ coordenadas absolutas.
   `002-home-e-navegacao`.
 - Rota `/o-que-e-carta-de-servicos` ja registrada em `src/app/routes.tsx` e
   associada a esta spec.
-- Pagina placeholder existente em `src/pages/OQueECartaPage.tsx`.
+- Página completa implementada em `src/pages/OQueECartaPage.tsx`; aceites
+  editorial/legal, visual e assistivo permanecem separados.
 - Rota `/diagnostico`, relacionada a `005-diagnostico-servico-publico`.
 - Rota `/explorar-por-etapas`, relacionada a `003-explorar-por-etapas`.
 - Tokens e componentes base em `src/styles/` e `src/components/`.

@@ -43,7 +43,7 @@ os nodes permanecem **pendentes de inspeção visual autenticada**.
 | Contexto / dono | Figma identificado | Estados mínimos além do frame | Situação T016 |
 | --- | --- | --- | --- |
 | Home/shell — 002 | `310:175` | menu aberto/fechado, rota ativa, foco/skip, asset/fonte indisponível, texto longo | Contrato local conferido; visual pendente |
-| Explorar — 003 | `575:483` | cards/CTA, foco e destino; texto longo; rota ausente e 404 são lacunas de integração | Contrato local conferido; visual pendente |
+| Explorar — 003 | `575:483` | cards/CTA, foco e destino; texto longo; 404 continua lacuna de integração | Rota implementada; visual pendente |
 | Carta educativa — 004 | `365:265` | leitura longa, links externos/falha de destino, listas e reflow | Contrato local conferido; visual pendente |
 | Diagnóstico — 005 | `387:1020`, `387:1362` | pergunta/seleção/sem resposta, progresso, cinco resultados, sessão inválida, reinício | Conteúdo/rotas conferidos; visual e fluxo pendentes |
 | Organização — 006 | `387:1918` | três tópicos, 13 informações, orientação expandida/recolhida, progresso e conteúdo longo | Contrato atual corrigido; visual pendente |

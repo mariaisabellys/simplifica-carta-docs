@@ -386,7 +386,7 @@ instalar dependencias apenas para um teste isolado sem decisao registrada.
 
 ### Dependencia da feature 002
 
-Risco: implementar a pagina sobre o shell placeholder e duplicar header,
+Risco originalmente identificado: implementar a pagina sobre o shell placeholder e duplicar header,
 footer, breadcrumb ou navegacao.
 
 Mitigacao: implementar somente o conteudo proprio da pagina e reutilizar os

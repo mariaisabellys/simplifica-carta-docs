@@ -64,7 +64,7 @@ e alternativas que o Simplifica Carta oferece precisam ser utilizaveis.
 | Rotas/processo | Responsavel | Estados e operacoes a verificar |
 | --- | --- | --- |
 | `/` | 002 | Navegacao, CTAs, header/footer e acesso ao conteudo. |
-| `/explorar-por-etapas` | 003 | Consulta independente, cards e destinos; conferir rota ainda ausente da tabela atual. |
+| `/explorar-por-etapas` | 003 | Consulta independente, cards e destinos implementados; verificar foco, reflow e estados. |
 | `/o-que-e-carta-de-servicos` | 004 | Leitura, secoes, listas e links. |
 | `/diagnostico` e `/diagnostico/resultado` | 005 | Escolhas, retorno, resultado e continuidade; documentacao propria pendente. |
 | `/organizar-informacoes` | 006 | Consulta, checklist, ancoras e textos extensos. |

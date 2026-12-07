@@ -30,7 +30,8 @@ Condições: **A** = sempre aplicável; **K** = custo `sob-consulta` ou `com-tax
 Textos começam em `""`, seleções unitárias em `null`, listas em `[]`; exceção:
 `ativo` começa em `false`. Coleções não têm item inicial no schema. A T004
 definiu novos documentos com nome vazio e etapas com título/orientação vazios,
-modalidade null, ID estável e ordem seguinte; implementação ainda pendente.
+modalidade null, ID estável e ordem seguinte; operações implementadas e testadas
+no estado de 04/12/2026.
 
 ## Campos, tipos, ativação e destinos editoriais
 
@@ -254,7 +255,7 @@ remover ou reorganizar valores automaticamente.
 
 | ID | Questão | Estado / tarefa de destino |
 | --- | --- | --- |
-| MC-01 | Contagem significativa versus helper de tokens totais | Resolvida documentalmente na T005: [contrato único e fixtures CP01–CP13](../../docs/arquitetura/contrato-contagem-palavras.md). Adaptação do helper e testes funcionais pendentes. |
+| MC-01 | Contagem significativa versus helper de tokens totais | Resolvida e implementada: [contrato único e fixtures CP01–CP13](../../docs/arquitetura/contrato-contagem-palavras.md), função compartilhada e testes funcionais. |
 | MC-02 | Obrigatoriedade editorial dos dez paths gerais | Fechada em 27/10/2026: dez gerais mantidos e justificados; opcionais não foram elevados por analogia. |
 | MC-03 | Prazo numérico, zero, decimal, imediato e ausência de estimativa | Fechada em 27/10/2026: inteiro positivo canônico + unidade; zero/decimal/imediato/sem estimativa não integram v3. |
 | MC-04 | Documentos/etapas: mínimo de itens, texto vazio, modalidade e limites | Fechada em 27/10/2026: zero documentos; item existente exige nome; mínimo uma etapa completa; sem máximo de negócio inventado. |
@@ -263,9 +264,9 @@ remover ou reorganizar valores automaticamente.
 | MC-07 | Agendamento presencial e sistema; condição E incompleta no conteúdo | Fechada em 27/10/2026: sistema somente com ON; presencial exclusivo não inventa sistema; ambos configuram sistema da parcela on-line. |
 | MC-08 | Catálogos, tipos inválidos e duplicatas | Fechada em 27/10/2026: decoder de formato estrito, mas tolerante à incompletude; sem coerção/reparo; seleções e IDs duplicados invalidam recuperação. Revisão separada trata completude. |
 | MC-09 | Orientação ausente ou genérica, tópico como seleção e recorrência | Resolvida documentalmente na T006 pelo [contrato de orientações](../006-organizar-informacoes/contrato-orientacoes-v3.md): 12 orientações → 24 campos; recorrência complementar; ajuda de Ativo segue a semântica encerrada em MC-05. Aplicação editorial em F006-03 pendente. |
-| MC-10 | Identidade do controle de documento e alvo DOM/foco | Contrato técnico definido na T004: filho `document-name`, alvos por ID e fallback de foco no grupo; conteúdo/implementação futuros. |
-| MC-11 | Retenção de custo inativo e subcategoria incompatível | Contrato técnico definido na T004: reter detalhe de custo oculto; limpar subcategoria incompatível com aviso ao trocar categoria. Implementação futura. |
-| MC-12 | Regras editoriais específicas por campo | Resolvida documentalmente na T007; catálogo `ls-pt-BR-v1` e mensagens `msg-pt-BR-v1` aprovados em 27/10/2026. Implementação/testes pendentes. |
+| MC-10 | Identidade do controle de documento e alvo DOM/foco | Contrato implementado: filho `document-name`, alvos por ID e retorno para correção por campo/item. Aceite assistivo manual pendente. |
+| MC-11 | Retenção de custo inativo e subcategoria incompatível | Implementada: detalhe inativo preservado na fonte/projeções e subcategoria incompatível limpa ao trocar categoria. |
+| MC-12 | Regras editoriais específicas por campo | Catálogo `ls-pt-BR-v1`, mensagens `msg-pt-BR-v1`, motor e testes implementados. Homologação editorial/assistiva permanece pendente. |
 
 ## Verificação documental da matriz
 

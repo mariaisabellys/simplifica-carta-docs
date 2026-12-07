@@ -1,6 +1,12 @@
 # Spec — Consolidação documental para implementação do Simplifica Carta
 
-Data: 19 de outubro de 2026. Estado: planejamento criado; correções ainda não executadas.
+Data original: 19 de outubro de 2026.
+
+Atualização de estado em 04 de dezembro de 2026: a consolidação documental foi
+executada e grande parte das features 002–013 foi implementada. Este documento
+preserva o problema e as decisões da rodada original; para o estado executável
+vigente, consultar
+[estado de implementação — 04/12/2026](verificacoes/estado-implementacao-2026-12-04.md).
 
 Documentos relacionados: [plano](plan.md) e [tarefas sequenciais](tasks.md).
 

@@ -1,5 +1,11 @@
 # Validação documental: Tutorial Paraíba Digital
 
+> **Estado de código — 04/12/2026:** seis etapas, navegação por `?etapa=`,
+> progresso, retornos, projeção 25/13/12 e região de cópia estão implementados.
+> Permanecem validação do fluxo administrativo real, assets autorizados e
+> aceites manuais. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 > **Revalidação vigente — 27/10/2026:** `/spec:validar` reexecutado após a
 > sincronização 25/13/12. Contrato e conteúdo local estão coerentes; fontes
 > administrativas, composição, assets e testes permanecem pendentes. Evidência

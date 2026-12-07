@@ -1,7 +1,8 @@
 # Spec — Formulário da Carta de Serviço
 
 Baseline documental: 27/10/2026, com MC-02–MC-08 fechadas. Modelo: v3.
-Implementação integrada e aceite visual/funcional pendentes.
+Implementação integrada concluída no código até 04/12/2026; aceites manuais
+visual, funcional e assistivo permanecem pendentes.
 
 ## Objetivo e escopo
 
@@ -27,7 +28,7 @@ A matriz é o inventário canônico de 25 definições. Partes podem ser visitad
 
 Usar exclusivamente CartaServico com versao: 3 e os grupos sobreServico, publicoRequisitos, etapas, atendimento e informacoesFinais. São dez obrigatórios gerais: nome, descrição, categoria, subcategoria, ao menos um perfil, quem pode utilizar, tipo de custo, prazo máximo, tipo de prazo e resposta sobre agendamento. Eles cobrem identidade, classificação, público, custo, previsibilidade e a condição de atendimento. Não elevar opcionais por analogia.
 
-- Descrição: até 20 palavras significativas no campo inteiro, conforme o [contrato compartilhado](../../docs/arquitetura/contrato-contagem-palavras.md), fechado documentalmente na T005; implementação pendente.
+- Descrição: até 20 palavras significativas no campo inteiro, conforme o [contrato compartilhado](../../docs/arquitetura/contrato-contagem-palavras.md), implementado e compartilhado com a revisão editorial.
 - Categoria/subcategoria: relação válida do catálogo. Ao mudar categoria, limpar subcategoria incompatível com aviso claro; não converter a escolha em outra arbitrariamente.
 - Públicos específicos: até dois; perfis: ao menos um. Seleções de catálogo devem ser válidas e sem duplicatas.
 - Custos: escolha única; detalhe obrigatório em sob-consulta/com-taxa. Ao escolher gratuito, ocultar detalhe e retirar obrigatoriedade; preservar o texto na sessão para restauração, sem transferência enquanto inativo.
@@ -158,7 +159,10 @@ IDs existentes preservados; redação migrada para v3.
 
 ## Dependências, pendências e fora de escopo
 
-T005 fechou o contrato de contagem; MC-02–MC-08 foram fechadas em 27/10/2026; T006 orientações; T007 regras editoriais; T008–T011 projeções; T015 navegação; T016 visual/acessibilidade. Os contratos e o pacote visual local estão prontos para implementação; código, fixtures e aceite continuam pendentes.
+T005 fechou o contrato de contagem; MC-02–MC-08 foram fechadas em 27/10/2026;
+T006 orientações; T007 regras editoriais; T008–T011 projeções; T015 navegação;
+T016 visual/acessibilidade. Código e fixtures automatizadas foram implementados;
+aceites manuais em browser, visual e tecnologia assistiva continuam pendentes.
 
 Fora do escopo: backend da Carta, rascunho permanente, integração/publicação externa, agenda real, IA/reescrita automática e novos campos sem decisão.
 

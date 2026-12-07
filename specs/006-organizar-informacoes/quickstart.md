@@ -8,7 +8,7 @@ não comprova implementação. Usar após entregar a feature 006 e suas dependê
 ## Pré-condições
 
 - contrato de orientações v3 e conteúdo TypeScript sincronizados;
-- rota `/organizar-informacoes` renderizando a página, não placeholder;
+- rota `/organizar-informacoes` renderizando a página implementada;
 - navegação T015 disponível e sessão/progresso conforme contrato 006;
 - dependências instaladas; ambiente e commit registrados.
 

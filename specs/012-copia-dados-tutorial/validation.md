@@ -1,8 +1,13 @@
 # Validação documental: Cópia de dados no tutorial
 
+> **Estado de código — 04/12/2026:** seletor/projeção 25/13/12, UI, paginação
+> interna e clipboard estão integrados à etapa 4 do tutorial. Permanecem
+> validações com clipboard real e tecnologia assistiva. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 > **Revalidação vigente — 27/10/2026:** `/spec:validar` reexecutado após a
-> sincronização da 011. Contrato 25/13/12 coerente; seletor, UI, clipboard
-> integrado e testes permanecem pendentes. Evidência no
+> sincronização da 011. Contrato 25/13/12 coerente; naquela rodada seletor, UI,
+> clipboard integrado e testes permaneciam pendentes. Evidência no
 > [registro seletivo](../../docs/verificacoes/revalidacao-contratos-2026-10-27.md).
 
 ## Parecer concluído em 20/10/2026 — T010 iniciada em 19/10

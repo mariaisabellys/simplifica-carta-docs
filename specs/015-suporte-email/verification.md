@@ -1,5 +1,9 @@
 # Verificação T012 — Suporte por e-mail
 
+> **Estado confirmado — 04/12/2026:** fontes e utilitário permanecem válidos;
+> a interface de cópia continua pendente. Ver o
+> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
 Revisão atual: [verificação T013](../../docs/verificacoes/t013-canais-ajuda.md).
 A seção “Integração compartilhada — T013” ao final registra o contrato vigente.
 
@@ -48,7 +52,7 @@ Não abrir aplicativo, enviar mensagem, modificar estado de canal ou agenda.
 
 | Check executado em 20/10/2026 | Resultado |
 | --- | --- |
-| Leitura dos sete artefatos ativos, fontes e utilitário | Uma ação oficial; conteúdo/estado atuais distinguidos da página placeholder |
+| Leitura dos sete artefatos ativos, fontes e utilitário | Uma ação oficial; conteúdo/estado atuais distinguidos da interface sem botão de cópia |
 | Script Node: IDs e links locais | RF01–RF07, CA01–CA13, EM01–EM12 e T001–T015 completos; 29 destinos de arquivo válidos nos sete documentos |
 | Comparação das mensagens com conteúdo existente | Rótulo, sucesso e falha iguais a emailSupportContent.copyAction; fonte do payload e card conferida |
 | Busca de mailto/subject/criarMailto na 015 ativa | Somente menções delimitando proibição/legado e este registro de busca; nenhuma tarefa ou roteiro exigindo a ação antiga |
