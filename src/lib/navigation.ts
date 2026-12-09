@@ -1,7 +1,9 @@
 import type { MouseEvent } from "react";
 
-export function shouldHandleInternalLink(event: MouseEvent<HTMLAnchorElement>) {
-  const anchor = event.currentTarget;
+export function shouldHandleInternalLink(
+  event: MouseEvent<HTMLElement>,
+  anchor = event.currentTarget as HTMLAnchorElement,
+) {
   if (
     event.defaultPrevented || event.button !== 0 || event.metaKey ||
     event.ctrlKey || event.shiftKey || event.altKey ||

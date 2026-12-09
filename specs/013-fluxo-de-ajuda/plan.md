@@ -1,5 +1,11 @@
 # Plan: Fluxo de ajuda
 
+> **Estado — 09/12/2026:** T007–T011 implementadas parcialmente no código:
+> AjudaPage usa FAQ extraída, breadcrumb, encaminhamento compartilhado,
+> retorno fixo, âncora com foco/rolagem e navegação interna sem recarregar a
+> aplicação. A seção de canal continua sendo apenas um CTA; cards são das
+> features 014/015. Aceite e checks pendentes estão em `verification.md`.
+
 > **Integracao atualizada em 16 de outubro de 2026:** a FAQ `169:495` encaminha
 > para a escolha de canais `425:201`, compartilhada por 014 e 015.
 
@@ -10,9 +16,8 @@ escolha de atendimento agendado ou suporte por e-mail e retorno ao formulario.
 Reutilizar shell/navegacao, preservar Carta e manter consulta independente
 de preenchimento, backend ou leitura de dados da sessao.
 
-Este plano prepara `/spec:tarefas`. Antes de codigo/estilos, criar tarefas e
-implementation-plan, validar copy e destinos e usar o pacote visual local.
-Nao implementa agenda, coleta de solicitacoes ou envio de e-mail.
+Este plano orienta a implementação da entrada de ajuda. Ela não implementa
+agenda, coleta de solicitações ou envio de e-mail.
 
 > Atualizacao editorial de 2026-10-07: a fonte oficial e
 > `src/content/pages/ajuda.ts`, com quatro perguntas e uma secao de apoio para
@@ -25,24 +30,25 @@ Nao implementa agenda, coleta de solicitacoes ou envio de e-mail.
 - Plano de implementacao da 002, especialmente `/ajuda#duvidas-frequentes`.
 - Documentos locais de produto, arquitetura, processo e referencias visuais
   consultados durante a criacao da spec.
-- AjudaPage implementada, páginas dos canais (014 placeholder e 015 parcial),
+- AjudaPage implementada; páginas dos canais (014 placeholder e 015 parcial),
   rotas, AppShell, App e ButtonLink
   e estilos atuais.
 
-Nao houve consulta direta ao Figma, leitura do PDF do ERS ou verificacao de
-canal operacional. As propostas editoriais e visuais requerem conciliacao
-antes de implementar. Nenhuma mensagem/solicitacao foi enviada nesta etapa.
+Não houve consulta remota ao Figma, leitura do PDF do ERS ou verificação de
+canal operacional. A composição usa a referência visual local; a copy ainda
+requer validação institucional. Nenhuma mensagem/solicitação foi enviada.
 
 ## Estado atual
 
 - Rota `/ajuda` existe, specId 013, layout support e node `169:495`.
-- AjudaPage contem PageHeader e dois PlaceholderCards sem links de acao.
-- FAQ com quatro itens já é renderizada por AjudaPage; conferir destino compartilhado
-  `/ajuda#duvidas-frequentes`, que esta feature precisa efetivar.
+- AjudaPage usa FAQ de quatro itens em `FaqSection`, chamada de apoio e retorno
+  explícito ao formulário.
+- `/ajuda#duvidas-frequentes` foca e posiciona a FAQ; verificar direto, recarga
+  e histórico em navegador ainda está pendente.
 - Rotas `/ajuda/atendimento-agendado` e `/ajuda/suporte-email` sao placeholders.
-- Shell possui navegacao e aria-current por caminho; contratos de hash/foco
-  planejados na 002 ainda devem ser conferidos na implementacao real.
-- Nao ha componente Breadcrumb/FAQ pronto nem framework de testes configurado.
+- Shell possui navegação SPA para links internos, Breadcrumb e FAQ reutilizados;
+  sua integração foi ampliada nesta implementação e aguarda verificação manual.
+- Não há framework de testes de interface configurado.
 - Specs 014–016 agora existem; nota de ausencia na spec 013 e historica e nao
   comprova implementacao dos canais.
 
@@ -67,8 +73,8 @@ handler global concorrente para hash se ja existir no shell.
 
 Consumir helpPageContent em src/content/pages/ajuda.ts, preservando as quatro
 perguntas existentes e as âncoras da FAQ/apoio. Não recriar perguntas candidatas
-ou dois cards na FAQ. O título/CTA de apoio precisa da migração por estado
-prevista no [contrato compartilhado de canais](../../docs/arquitetura/contrato-canais-ajuda.md); TypeScript não alterado nesta rodada.
+ou dois cards na FAQ. O título/CTA/aviso de apoio usa o resolvedor do
+[contrato compartilhado de canais](../../docs/arquitetura/contrato-canais-ajuda.md).
 
 FAQ expansiva pode usar details/summary com múltiplas respostas abertas,
 operação por teclado e foco previsível. Abrir resposta não exige Carta/login.
@@ -112,12 +118,14 @@ fonte compartilhada validada da 015 sem dependencia da UI de suporte.
 
 | Arquivo | Intervencao |
 | --- | --- |
-| `src/pages/AjudaPage.tsx` | Substituir placeholders por introducao, FAQ, canais e retorno |
-| `src/content/pages/ajuda.ts` | Criar conteudo e destinos tipados |
-| `src/components/ajuda/FaqSection.tsx` | FAQ e ancora, se extracao justificada |
-| `src/components/ajuda/HelpChannelCard.tsx` | Apresentacao repetida de canal |
-| Estilos de ajuda/globais e tokens existentes | Layout, foco, expansao e responsividade |
-| `src/app/routes.tsx` | Manter rota/node e adaptar somente referencia confirmada |
+| `src/pages/AjudaPage.tsx` | Compor introdução, FAQ, CTA e retorno |
+| `src/content/pages/ajuda.ts` | Conteúdo versionado e destino de retorno |
+| `src/components/ajuda/FaqSection.tsx` | FAQ semântica e âncora |
+| `src/components/ui/CtaBanner.tsx` | Exibir aviso editorial separado quando presente |
+| `src/app/breadcrumbs.ts` | Registrar trilha de ajuda e canais |
+| `src/app/App.tsx`, `src/components/layout/AppShell.tsx`, `src/lib/navigation.ts` | Navegação interna, foco de hash e preservação de estado SPA |
+| `src/styles/globals.css` | Layout, foco, expansão e responsividade |
+| `src/app/routes.tsx` | Rota/node existentes preservados |
 | `docs/design-system/mapa-figma-telas.md` | Confirmar associacao FAQ/ajuda no plano detalhado |
 
 Breadcrumb, links e navegacao/hash/foco podem exigir ajustes minimos se 002
@@ -177,8 +185,8 @@ Nao enviar e-mails ou criar solicitacoes reais para verificar a pagina de entrad
 
 ## Riscos e mitigacoes
 
-- Âncora `duvidas-frequentes` já possui ID de conteúdo; implementar no shell a
-  resolução, rolagem e transferência de foco em acesso direto e mudança de hash.
+- A âncora `duvidas-frequentes` usa foco após renderização, rolagem e offset
+  medido do header; acesso direto/histórico ainda requer verificação manual.
 - FAQ vira requisito para canal: ambos links independentes, sem progresso/gate.
 - Card promete canal inexistente: validar entrega de 014/015 e registrar pendencias.
 - Indisponibilidade confundida com agenda vazia: aviso confirmado sem consulta
@@ -189,9 +197,9 @@ Nao enviar e-mails ou criar solicitacoes reais para verificar a pagina de entrad
 
 ## Proximo passo
 
-Executar `/spec:tarefas 013-fluxo-de-ajuda`. Depois, consolidar FAQ/copy,
-referencias visuais, ancora e estado dos canais em `/spec:plano-implementacao`,
-seguido de `/spec:validar` antes de implementar.
+Executar revisão manual da interface e dos cenários T012–T015. A validação do
+ERS, da copy com a equipe e da operação dos canais continua aberta; essas
+dependências não alteram a composição implementada da página de entrada.
 
 ## Integração compartilhada — T013, 20/10/2026
 

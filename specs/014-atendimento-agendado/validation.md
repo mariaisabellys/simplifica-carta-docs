@@ -1,5 +1,11 @@
 # Validação documental: Atendimento agendado
 
+> **Implementação frontend — 09/12/2026:** a jornada interativa foi codificada
+> contra `contrato-agenda.md`; endpoints, persistência e notificações seguem
+> ausentes. O canal editorial permanece pendente. Esta entrega não fecha
+> IN01–IN08/ADR-004 nem comprova integração ou aceite funcional. Ver
+> [verificação atual](verification.md).
+
 > **Estado confirmado — 04/12/2026:** a rota continua placeholder; não existem
 > API, banco, worker ou SMTP. Tipos e criação de chave de tentativa estão
 > implementados isoladamente. IN01–IN08 e ADR-004 continuam bloqueando a

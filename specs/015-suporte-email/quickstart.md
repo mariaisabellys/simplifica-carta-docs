@@ -1,17 +1,16 @@
 # Quickstart: Suporte por e-mail
 
-20/10/2026 — roteiro futuro do contrato de cópia, não teste executado.
+09/12/2026 — interface implementada; roteiro abaixo segue como validação futura.
 [Spec](spec.md), [matriz EM01–EM12](implementation-plan.md),
 [verificação](verification.md).
 
 ## Estado atual e pré-condições
 
-Fontes de contato/canais/copy e utilitário copiarTexto existem. Página
-SuporteEmailPage ainda é placeholder e não renderiza copyAction; não afirmar
-que este roteiro já pode aprovar a interface. Canal ativo editorialmente,
-sem prova de recebimento institucional.
-Antes do aceite: implementar controlador/composição, consultar 425:201/Make,
-confrontar ERS e aplicar a política de estados compartilhados do contrato T013.
+Página SuporteEmailPage e controle de cópia compartilhado com a 014 estão
+implementados e consomem as fontes existentes. A implementação não foi validada
+por testes de interface, browser ou clipboard real. Canal ativo editorialmente,
+sem prova de recebimento institucional. A captura local 425:201 foi usada como
+referência; ERS e validação institucional continuam pendentes.
 
 ## Conferência de fonte e conteúdo
 

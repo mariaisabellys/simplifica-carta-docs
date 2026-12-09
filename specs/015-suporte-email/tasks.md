@@ -1,5 +1,10 @@
 # Tarefas: Suporte por e-mail
 
+> **Atualização 09/12/2026:** as tarefas de interface T008–T012 foram
+> implementadas no código. Não foram marcadas como aceitas: faltam EM01–EM12,
+> typecheck/build, validação de navegador/acessibilidade e revisão institucional.
+> Ver [verification](verification.md).
+
 20/10/2026 — limpeza documental T012 global. IDs locais T001–T015 preservados;
 não confundir T012 local (layout) com a tarefa global.
 Nenhuma tarefa funcional marcada concluída por esta revisão.

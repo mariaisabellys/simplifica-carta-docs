@@ -1,5 +1,10 @@
 # Plano de implementação: Suporte por e-mail
 
+> **Estado em 09/12/2026:** página, controle neutro de clipboard, coordenação
+> de tentativas e estilos estão implementados. A matriz EM01–EM12 ainda não foi
+> executada. Os itens abaixo que descrevem arquivos futuros são plano original,
+> não estado atual; consultar [verification](verification.md).
+
 > **Atualização 04/11/2026:** a 015 reutiliza a captura compartilhada `425:201`,
 > documentada em `docs/design-system/referencias-locais/015-suporte-email/`.
 > Usar o pacote local e `src/assets/ajuda/mail.svg`; não depender de Figma Make

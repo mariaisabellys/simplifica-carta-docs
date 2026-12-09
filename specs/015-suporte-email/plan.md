@@ -1,5 +1,9 @@
 # Plano: Suporte por e-mail
 
+> **Estado em 09/12/2026:** interface da página e cópia implementadas em
+> `SuporteEmailPage`/`EmailCopyControl`; a cópia é compartilhada com o card da
+> 014. Ver [verification](verification.md) para os limites de validação.
+
 20/10/2026 — T012 documental. Base: [spec RF01–RF07/CA01–CA13](spec.md),
 [plano detalhado](implementation-plan.md), [tarefas](tasks.md).
 Contrato único: exibir endereço da GESED e oferecer Copie o e-mail.

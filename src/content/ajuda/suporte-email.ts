@@ -23,6 +23,6 @@ export const emailSupportContent = {
     failureMessage: "Não foi possível copiar. Selecione o endereço e copie manualmente.",
   } : null,
   unavailableNotice: presentation.unavailableNotice,
+  appointment: presentation.appointment,
   returns: presentation.returns,
-  action: null as { label: string; href: string } | null,
 } as const;

@@ -18,6 +18,9 @@ export function createAttempt(payload: AttendancePayload): Attempt {
     telefone: payload.telefone,
     assunto: payload.assunto,
     horarioId: payload.horarioId,
+    ...(Object.hasOwn(payload, "descricaoDuvida")
+      ? { descricaoDuvida: payload.descricaoDuvida ?? "" }
+      : {}),
   };
 
   return Object.freeze({

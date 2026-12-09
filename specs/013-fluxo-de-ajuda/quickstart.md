@@ -2,10 +2,11 @@
 
 ## Estado atual
 
-Implementação funcional: mapa/tipos compartilhados em
-`src/content/support/canais.ts`, FAQ com quatro itens, âncoras e CTA em
-`/ajuda`. O atendimento 014 continua indisponível e a página 015 ainda não
-integra o botão de cópia. Consultar `verification.md` e o
+Implementação da página: FAQ com quatro itens, Breadcrumb, CTA compartilhada,
+retorno fixo ao formulário, foco na âncora e navegação interna SPA. O atendimento
+014 continua placeholder e a página 015 ainda não integra o botão de cópia.
+O `typecheck` não pôde rodar nesta máquina porque `tsc` não está instalado no
+workspace. Consultar `verification.md` e o
 [estado vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md)
 antes de avaliar os critérios de aceite.
 

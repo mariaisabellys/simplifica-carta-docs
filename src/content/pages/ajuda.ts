@@ -23,6 +23,10 @@ export const helpPageContent = {
     label: "Ainda preciso de ajuda",
     href: "/ajuda#precisa-de-apoio",
   },
+  returnAction: {
+    label: "Ir para o formulário da Carta",
+    href: "/formulario-carta",
+  },
   faq: {
     id: "duvidas-frequentes",
     title: "Perguntas frequentes",

@@ -22,6 +22,16 @@ export function App() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!location.hash) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    window.requestAnimationFrame(() => {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start" });
+    });
+  }, [location.hash, location.pathname]);
+
   const route = useMemo(() => findRoute(location.pathname), [location.pathname]);
 
   function navigate(nextPath: string) {
@@ -30,12 +40,9 @@ export function App() {
       return;
     }
 
-    window.history.pushState(null, "", `${next.pathname}${next.search}${next.hash}`);
+    window.history.pushState(window.history.state, "", `${next.pathname}${next.search}${next.hash}`);
     setLocation({ pathname: normalizePath(next.pathname), hash: next.hash });
-    window.scrollTo({ top: 0 });
-    if (next.hash) {
-      window.requestAnimationFrame(() => document.getElementById(next.hash.slice(1))?.scrollIntoView());
-    }
+    if (!next.hash) window.scrollTo({ top: 0 });
   }
 
   const CurrentPage = route.Component;

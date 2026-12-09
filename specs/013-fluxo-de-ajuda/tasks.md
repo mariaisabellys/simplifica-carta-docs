@@ -6,8 +6,10 @@
 ## Convencoes e status
 
 - Base: spec.md e plan.md da 013; navegacao da 002 e contratos de 006–016.
-- Todas as tarefas estao pendentes. Esta lista nao comprova validacao editorial,
-  consulta Figma, implementacao ou operacao dos canais de atendimento.
+- T004 esta concluida pela referencia local; T007–T011 foram implementadas
+  nesta rodada. A implementação não comprova aceite editorial, de navegador,
+  acessibilidade assistiva ou operação dos canais. T001–T003/T006 e
+  T012–T015 permanecem pendentes conforme as dependências documentadas.
 - Codigo somente em `/spec:implementar`, depois de implementation-plan e
   `/spec:validar` sem bloqueios relevantes.
 - Entrada de consulta em /ajuda, sem login, coleta, leitura da Carta,
@@ -35,8 +37,9 @@
     adicionais: titulo/tagline/subtitulo, CTA interno, quatro itens e secao de apoio.
   - Conferir literalmente as respostas sobre publico, outro orgao, modalidades
     digital/presencial e responsabilidade pela atualizacao da Carta.
-  - Manter somente o encaminhamento versionado para a 014; nao reinserir card da
-    015, retorno ao formulario ou os sete assuntos candidatos do plano anterior.
+  - Manter somente o encaminhamento versionado para a 014; não adicionar card
+    da 015 nem os sete assuntos candidatos. Preservar o retorno ao formulário
+    exigido por RF04.
   - Validar redacao com equipe responsavel e registrar fontes/responsavel/data;
     sem promessa de recuperacao futura, importacao CSV, prazo, aprovacao ou
     suporte tecnico externo nao verificado. Nao anunciar placeholders como entrega.
@@ -73,7 +76,7 @@
   - Dependencias: T002–T003. Evidencia: consultas, composicao e estrategia unica
     no plano detalhado; CA08–CA10/CA14.
 
-- [ ] **T005 — Criar plano detalhado de implementacao**
+- [x] **T005 — Criar plano detalhado de implementacao**
   - Executar `/spec:plano-implementacao 013-fluxo-de-ajuda` consolidando T001–T004.
   - Definir conteudo tipado em src/content/pages/ajuda.ts, IDs/destinos,
     arquivos e codigo base de pagina/FAQ/cards/estilos, extraindo so o necessario.
@@ -93,18 +96,23 @@
   - Resolver divergencias de FAQ/copy, ancora, layout e estados editoriais;
     registrar integracoes futuras sem declarar operacao dos canais.
   - Dependencia: T005. Evidencia: validacao RF01–RF05/CA01–CA14 registrada.
+  - Estado atual: revisão parcial registrada em `validation.md`. A página/FAQ
+    e navegação interna não alteram copy institucional aprovada, configuração
+    dos canais nem contratos de sessão; T006 continua aberta para validar o ERS,
+    a redação com a equipe e os comportamentos integrados de 014/015.
 
 ## Fase 2 — Consulta e encaminhamento
 
-- [ ] **T007 — Implementar conteudo tipado e destinos estaveis**
-  - Criar ajuda.ts com titulo, introducao, escopo, FAQ, canais, retorno e
-    avisos validados; IDs estaveis, links estruturados e associacao ID/href fechada.
+- [x] **T007 — Implementar conteudo tipado e destinos estaveis**
+  - Manter ajuda.ts como fonte de título, introdução, FAQ, apoio e destinos;
+    acrescentar retorno explícito ao formulário. Copy segue versionada, mas
+    não foi validada pela equipe nesta rodada.
   - Sem HTML concatenado/Markdown interpretado, contatos duplicados, dados
     de sessao ou promessas nao validadas. Conteudo separado da apresentacao.
   - Dependencia: T006 e comando `/spec:implementar`.
   - Evidencia: RF02/RF05, CA02/CA12/CA14.
 
-- [ ] **T008 — Implementar FAQ e destino de ancora**
+- [x] **T008 — Implementar FAQ e destino de ancora**
   - Renderizar estrategia unica de T004/T005 com perguntas/respostas integrais,
     links por assunto e secao id duvidas-frequentes, sem busca/chat/progresso.
   - FAQ expansiva usa controles/estados semanticos, teclado e foco coerentes;
@@ -114,34 +122,32 @@
   - Dependencia: T007/T005 e contrato de navegacao real da 002.
   - Evidencia: RF02, CA02/CA08–CA09 e ancora funcional de CA01.
 
-- [ ] **T009 — Implementar cards dos canais e estados verdadeiros**
-  - Renderizar dois canais com descricao e link de destino de T003, sem
-    handlers de envio, mailto na entrada, formulario ou consulta a backend.
-  - Aplicar aviso editorial validado em pendente/pausado e alternativa somente
-    com outro canal ativo e entregue, mantendo FAQ e retorno. Com ambos nao
-    ativos, nao inventar alternativa; nao exibir horarios/prazos ficticios.
-  - Consumir contato/estado compartilhado da 015 somente se exigido pelo
-    contrato visual; nao acoplar entrada a UI de suporte ou carregar Carta.
-  - Dependencias: T007/T003. Evidencia: RF03/RF05, CA03–CA04/CA11–CA12;
-    aceite operacional dos destinos permanece em T013.
+- [x] **T009 — Implementar encaminhamento compartilhado e estado verdadeiro**
+  - A FAQ apresenta apenas a chamada versionada para a entrada compartilhada
+    da 014. Os cards de atendimento/e-mail pertencem às páginas 014/015, não
+    são duplicados nesta página.
+  - A chamada usa o resolvedor de apresentação existente; aviso pendente é
+    separado visualmente. Não há envio, mailto, formulário ou consulta a API.
+  - A implementação de links não comprova operação dos destinos; aceite real
+    continua dependente de T013.
 
-- [ ] **T010 — Integrar pagina, shell e continuidade**
-  - Substituir placeholders de AjudaPage por composicao de T005, reutilizando
-    shell/PageHeader/breadcrumb Inicio > Preciso de ajuda, sem main/header/footer duplicados.
+- [x] **T010 — Integrar pagina, shell e continuidade**
+  - Compor AjudaPage com shell, breadcrumb Início > Preciso de ajuda e heading
+    semântico, sem main/header/footer duplicados.
   - Reusar links internos da 002 com href real, modificadores, nova aba e
     preservacao da memoria; conferir pagina atual e titulo de documento pelo shell.
   - Oferecer retorno fixo /formulario-carta para acesso direto/inicio/retomada,
     sem history.back como unico destino ou leitura de sessao para decidir texto.
-  - Confirmar /ajuda e /ajuda#duvidas-frequentes por entrada compartilhada,
-    URL direta, recarga e voltar/avancar; ajustar so integracao necessaria.
+  - Deixar /ajuda e /ajuda#duvidas-frequentes utilizáveis por URL direta,
+    recarga e histórico; confirmar esses cenários manualmente em T012.
   - Dependencias: T008–T009 e shell/navegacao reais da 002.
   - Evidencia: RF01/RF04, CA01/CA05–CA07/CA14, sem reinicializar providers.
 
-- [ ] **T011 — Aplicar responsividade e acessibilidade**
+- [x] **T011 — Aplicar responsividade e acessibilidade**
   - Usar tokens/Inter e assets confirmados, unico h1 e hierarquia de regioes,
     links com destinos claros e icones decorativos ocultos.
-  - Garantir foco/contraste, paineis por teclado e ancora fora do header sticky;
-    cards viram uma coluna antes de comprimir leitura/acoes.
+  - Aplicar estilos de foco, paineis por teclado e ancora fora do header sticky;
+    banner e conteúdo empilham antes de comprimir leitura/acoes.
   - Textos/respostas crescem sem corte/ellipsis, com ordem DOM/visual coerente
     e ampliacao conforme 016; estados nao dependem so de cor/icone.
   - Dependencia: T010/T004. Evidencia: CA08–CA10/CA14 e comparacao com Figma.
@@ -215,10 +221,10 @@
 
 ## Proximo passo
 
-Executar `/spec:plano-implementacao 013-fluxo-de-ajuda`, consolidando FAQ/copy,
-referencias Figma, ancora da 002, disponibilidade editorial e destinos de
-014/015. Depois executar `/spec:validar` antes de `/spec:implementar`.
-Esta etapa criou somente tarefas.
+Completar T001–T003/T005–T006 e a validação executável T012–T015. A
+implementação de T007–T011 está registrada em `verification.md`; não declarar
+aceite integral enquanto revisão editorial, ambientes assistivos e canais reais
+continuarem pendentes.
 
 ## Integração compartilhada — T013, 20/10/2026
 

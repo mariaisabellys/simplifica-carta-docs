@@ -1,5 +1,10 @@
 # Tasks: Atendimento agendado
 
+> **Estado em 09/12/2026:** entregues apenas as partes frontend da jornada,
+> cliente HTTP, estado de tentativa sem PII e estilos. As tarefas que envolvem
+> backend, integração real, aceite, segurança operacional e produção permanecem
+> abertas. Consulte [verification](verification.md).
+
 > **Referencia atualizada em 16 de outubro de 2026:** ao consultar `425:201`,
 > validar os dois cards e delegar o card de e-mail ao contrato da 015.
 

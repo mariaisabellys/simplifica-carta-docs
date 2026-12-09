@@ -1,9 +1,9 @@
 # Implementation Plan: Fluxo de ajuda
 
-> **Estado de código — 04/12/2026:** FAQ, âncoras, CTA, Breadcrumb, provider v3
-> e apresentação compartilhada estão implementados. A 014 permanece placeholder
-> e a 015 ainda não integra o botão de cópia. O inventário abaixo foi atualizado
-> para refletir esse estado.
+> **Estado de código — 09/12/2026:** a página usa FAQ nativa, Breadcrumb,
+> CTA compartilhada, retorno ao formulário, âncora com foco/rolagem e navegação
+> interna que preserva o provider v3. A 014 permanece placeholder e a 015 ainda
+> não integra o botão de cópia. Ver `verification.md` para limites e checks.
 
 > **Atualização 04/11/2026:** a referência visual da FAQ foi extraída para
 > `docs/design-system/referencias-locais/013-fluxo-de-ajuda/` (node `169:495`).
@@ -23,12 +23,10 @@ Substituir o placeholder de `/ajuda` por consulta orientativa com FAQ,
 encaminhamento aos dois canais e retorno explicito ao formulario. A pagina
 funciona independentemente de Carta, diagnostico, CSV, login ou backend.
 
-**Plano tecnico documental pendente de conferencia do PDF do ERS, validacao
-editorial e confirmacao dos canais reais 014/015.** A referência visual local
-da 013 está concluída; não
-declara canais ativos, layout confirmado ou criterios de aceite aprovados.
-Esta etapa cria somente este documento; nao altera src, instala bibliotecas,
-marca tarefas, envia mensagens ou registra solicitacoes.
+**Limites ainda abertos:** PDF do ERS e copy não foram validados pela equipe;
+os canais reais 014/015 e o aceite em navegadores/leitores de tela continuam
+pendentes. O pacote visual local orientou a composição; isso não declara
+homologação visual nem operação dos canais.
 
 Atualizacao em 2026-10-05 por `/spec:implementar`: entregue apenas o mapa de
 destinos e tipos compartilhados em src/content/support/canais.ts. O inventario
@@ -63,14 +61,14 @@ pela equipe e nenhum teste de interface/build executado.
 | Area | Estado atual | Pre-condicao futura |
 | --- | --- | --- |
 | Rota /ajuda | specId 013, node 169:495, layout support | Preservar identidade; confirmar associacao visual |
-| AjudaPage | FAQ com quatro itens, CTA e apoio por estado implementados | Aceite visual/assistivo e integração final dos canais |
-| FAQ/hash | Âncoras versionadas e renderizadas | Fechar foco global/alias pelo contrato 002 |
+| AjudaPage | FAQ, banner de apoio, retorno fixo, breadcrumb e CTA implementados | Aceite visual/assistivo e integração final dos canais |
+| FAQ/hash | `/ajuda#duvidas-frequentes`, foco programático e offset do header medido | Verificar acesso direto, histórico e tecnologias assistivas |
 | Canais | 014 placeholder; 015 exibe endereço sem ação de cópia | Entrega 014/015 e evidência separada dos links |
 | Contato | Fonte única em `supportContacts`; e-mail ativo editorialmente | Validar operação institucional sem duplicar na ajuda |
-| Navegação | History API e links internos implementados parcialmente | Centralizar foco/histórico e entregar 404 |
+| Navegação | AppShell intercepta links internos primários e preserva estado do histórico | Verificar histórico/continuidade em navegador; 404 continua transversal |
 | Sessão | `CartaSessionProvider` v3 montado acima das páginas | Verificar continuidade manual pelas rotas de ajuda |
 | Breadcrumb | Componente compartilhado implementado | Validar foco, semântica e reflow |
-| Testes | Suítes Node cobrem navegação, canais, clipboard e Carta | Acrescentar browser e tecnologia assistiva |
+| Testes | Suítes Node existentes cobrem contratos compartilhados | Não executadas nesta implementação; browser e tecnologia assistiva pendentes |
 
 Specs 014–016 existem; notas historicas de ausencia nao significam ausencia
 documental atual. Placeholder, URL ou tipo de atendimento nao provam operacao.
@@ -96,10 +94,10 @@ as acoes, mesmo sem icone. Inter/fallbacks seguem decisao local do projeto.
 
 ## FAQ, conteúdo e fontes
 
-Usar src/content/pages/ajuda.ts: quatro perguntas, tagline, introdução e CTA
-superior para #precisa-de-apoio. Não acrescentar cards ou perguntas.
-Título/CTA da seção de apoio migram conforme estado do atendimento; conteúdo
-atual ainda tem Agendar visita fixo. A revisão é documental, não implementação.
+Usar src/content/pages/ajuda.ts: quatro perguntas, tagline, introdução, CTA
+superior para #precisa-de-apoio e retorno fixo ao formulário. Não acrescentar
+cards ou perguntas. Título, aviso e CTA de apoio migram conforme o estado
+resolvido do atendimento.
 
 ## Estados e composição compartilhada
 
@@ -184,23 +182,23 @@ ordem DOM/visual e reflow conforme 016. Nenhum asset novo presumido.
 
 | Arquivo | Intervencao / tarefa |
 | --- | --- |
-| src/content/pages/ajuda.ts | FAQ/copy/apoio por estado e destino canônico; T007 |
+| src/content/pages/ajuda.ts | FAQ/copy/apoio por estado, destino canônico e retorno; T007 |
 | src/content/support/canais.ts | Fonte neutra de estado editorial; T003/T009 |
 | src/content/support/contatos.ts da 015 | Referenciar fonte compartilhada quando criada; endereco so na 015 |
 | src/components/ajuda/FaqSection.tsx | details/summary/ancora; T008 |
-| src/components/ajuda/HelpChannelCard.tsx | Cards/aviso/alternativa; T009 |
+| src/components/ui/CtaBanner.tsx | CTA e aviso editorial separado; T009 |
 | src/pages/AjudaPage.tsx | Composicao/retorno fixo; T010 |
-| src/styles/globals.css | Expansao/reflow/foco confirmados; T011 |
-| Navegacao/breadcrumb 002/003 | Integracao minima de href/hash/foco, se ausente; T010 |
+| src/styles/globals.css | Layout, reflow e foco; T011 |
+| src/app/App.tsx, AppShell.tsx, breadcrumbs.ts, Brand.tsx, src/lib/navigation.ts | Links internos, hash/foco e trilha; T010 |
 | src/app/routes.tsx | Manter rota/node; alterar node so com evidencia |
 | docs/design-system/mapa-figma-telas.md | Confirmar associacao apos consulta; T004 |
 | specs/013-fluxo-de-ajuda/verification.md | Evidencias e validacao editorial; T012–T015 |
 | specs/013-fluxo-de-ajuda/quickstart.md | Entradas/FAQ/canais/retorno apos entrega; T015 |
 
-T001 possui inventario; T002/T003 possuem proposta, sem validacao da equipe
-ou operacao confirmada. T004 visual concluído no pacote local. T005 possui este artefato, sem
-dependencias encerradas. Executar T006 validar documentos; implementar
-conteudo/FAQ/cards/entrada/estilos; verificar T012–T015. Nao alterar backend,
+T001–T003 e T006 mantêm pendências de fonte/revisão institucional e operação;
+T004 visual foi concluída pelo pacote local. T005–T011 estão documentados e a
+implementação de T007–T011 foi registrada. Executar T012–T015 antes do aceite.
+Nao alterar backend,
 solicitação 014, mecanismo de cópia 015 ou schema/provider para renderizar entrada de ajuda.
 
 ## Verificacao futura e matriz de ambientes
@@ -272,11 +270,9 @@ nao consulta agenda/backend para FAQ e nao promete reserva/aprovacao/publicacao.
 
 ## Proximo passo
 
-Continuar `/spec:implementar` apos resolver V013-01 e consultar ERS/canais e
-validar copy, ancora/navegacao 002 e configuracao dos canais 014/015. V013-02
-teve vocabulario/cenarios sincronizados em plan/tasks; isso nao aprova estados
-operacionais. T003 possui contrato tipado parcial; nenhuma tarefa marcada
-concluida. Resultados de checks e limites atuais em verification.md.
+Executar revisão manual da interface e cenários T012–T015. A validação do ERS,
+da copy com a equipe e da operação dos canais continua aberta; esses itens
+limitam o aceite completo, não a composição da FAQ/entrada.
 
 ## Integração compartilhada — T013, 20/10/2026
 

@@ -1,5 +1,37 @@
 # Verificacao: Fluxo de ajuda
 
+## Implementação de entrada — 09/12/2026
+
+### Escopo entregue
+
+- Extraída a FAQ para `src/components/ajuda/FaqSection.tsx`, mantendo os quatro
+  itens do conteúdo versionado, `details/summary` nativos e a âncora focável.
+- Composta a página com Breadcrumb, CTA para a entrada compartilhada, banner
+  de apoio com aviso de estado separado e retorno fixo ao formulário.
+- Registradas as trilhas de ajuda no Breadcrumb. A navegação SPA intercepta
+  links internos primários, preserva os modificadores/novas abas e mantém o
+  estado do histórico; links com hash recebem foco e rolagem após renderização.
+- Ajustado o link de marca para não disparar navegação duplicada quando a
+  captura compartilhada do shell já tratou o clique.
+- Medido o tamanho do header compartilhado para o offset da âncora. Adicionados
+  estilos responsivos, foco e expansão sem truncar respostas.
+- Atualizados plan/tasks/implementation-plan/quickstart/validation para refletir
+  o escopo e separar implementação de aceite.
+
+### Checks e limites observados
+
+| Procedimento | Resultado |
+| --- | --- |
+| `npm run typecheck` | Não executou: `tsc: command not found`; dependências não estão instaladas no workspace. |
+| Testes automatizados | Não executados nesta rodada. |
+| Navegador/leitor de tela/reflow | Não executados; T012–T014 continuam pendentes. |
+
+Os canais 014/015 não foram acionados. Atendimento continua placeholder e o
+botão de cópia da página 015 segue pendente. A implementação não comprova CA01–
+CA14 integralmente, validação editorial, operação nem fidelidade visual.
+
+## Registro anterior — histórico
+
 > **Estado de código — 04/12/2026:** a FAQ e o resolvedor compartilhado estão
 > implementados. O corpo abaixo preserva verificações documentais anteriores;
 > consultar o [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).

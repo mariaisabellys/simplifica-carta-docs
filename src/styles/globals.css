@@ -729,6 +729,203 @@ textarea {
   background: var(--color-feedback-warning);
 }
 
+.help-page {
+  --help-ink: var(--color-home-navy);
+  --help-accent: #00758a;
+  --help-action: #a94300;
+  min-width: 0;
+  padding-bottom: var(--space-12);
+}
+
+.help-page .page-breadcrumb {
+  margin-bottom: var(--space-8);
+}
+
+.help-page__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(var(--space-8), 6vw, var(--space-16));
+}
+
+.help-page__intro {
+  min-width: 0;
+  padding-top: var(--space-8);
+}
+
+.help-page__intro h1 {
+  color: var(--help-ink);
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  letter-spacing: -0.035em;
+}
+
+.help-page__intro > p:not(.eyebrow) {
+  max-width: 34rem;
+  color: var(--color-home-muted);
+  line-height: 1.6;
+}
+
+.help-page__intro .eyebrow {
+  color: var(--help-accent);
+}
+
+.help-page__intro .eyebrow,
+.help-page__support .cta-banner__label {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.help-page__support-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  color: var(--help-action);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.help-page__support-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.help-faq {
+  min-width: 0;
+  scroll-margin-block-start: calc(var(--sticky-header-offset, 4.25rem) + var(--space-4));
+}
+
+.help-faq:focus {
+  outline: 3px solid var(--help-action);
+  outline-offset: var(--space-2);
+}
+
+.help-page__support .cta-banner__notice {
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-brand-navy);
+  background: var(--color-warning-background);
+  border-left: 3px solid var(--color-warning-border);
+  border-radius: var(--radius-sm);
+}
+
+.help-page__support .cta-banner__icon {
+  background: var(--help-action);
+}
+
+.help-page__support .button-link--primary {
+  background: var(--help-action);
+}
+
+.help-page__support .button-link--primary:hover,
+.help-page__support .button-link--primary:active {
+  background: #873600;
+}
+
+.help-faq h2 {
+  margin: 0 0 var(--space-4);
+  font-size: 1.25rem;
+}
+
+.help-faq__items {
+  border-top: 1px solid var(--color-border-default);
+}
+
+.help-faq__item {
+  min-width: 0;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.help-faq__item summary {
+  position: relative;
+  padding: var(--space-6) var(--space-8) var(--space-6) 0;
+  color: var(--help-ink);
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  list-style: none;
+}
+
+.help-faq__item summary::-webkit-details-marker {
+  display: none;
+}
+
+.help-faq__item summary::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: var(--space-1);
+  color: var(--help-accent);
+  font-size: 1.5rem;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.help-faq__item[open] summary::after {
+  content: "−";
+}
+
+.help-faq__item summary:focus-visible {
+  border-radius: var(--radius-sm);
+  outline-color: var(--help-action);
+}
+
+.help-faq__item p {
+  margin: 0;
+  padding: 0 0 var(--space-6);
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.help-page__support.cta-banner {
+  margin-top: var(--space-12);
+  background: var(--color-home-cta-background);
+}
+
+.help-page__support .cta-banner__icon span {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.help-page__return {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 760px) {
+  .help-page__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .help-page__intro {
+    padding-top: 0;
+  }
+
+  .help-page__support.cta-banner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+    padding: var(--space-5);
+  }
+
+  .help-page__support.cta-banner .button-link {
+    grid-column: 1;
+    justify-self: stretch;
+  }
+
+  .help-page__return {
+    justify-content: flex-start;
+  }
+
+  .help-page__return .button-link {
+    width: 100%;
+  }
+}
+
 @media (max-width: 860px) {
 
   .explore-step-card {

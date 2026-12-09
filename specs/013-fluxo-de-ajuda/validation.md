@@ -1,9 +1,29 @@
 # Validacao: Fluxo de ajuda
 
+> **Revisão de implementação — 09/12/2026:** os contratos locais autorizam a
+> composição de FAQ/apoio já versionada, o retorno explícito e a navegação SPA
+> sem depender de operação 014/015. T007–T011 foram implementadas; esta revisão
+> não valida o ERS PDF, a copy com a equipe, os canais reais ou o aceite em
+> navegadores/tecnologias assistivas. T006 permanece aberta para esses itens.
+
 > **Estado de código — 04/12/2026:** FAQ com quatro itens, CTA e apresentação
 > compartilhada de canais estão implementados. Atendimento segue pendente e a
 > cópia de e-mail ainda não foi integrada à página 015. Ver o
 > [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+
+Fontes consultadas nesta revisão: spec/plan/tasks/implementation-plan 013,
+constituição, pacote visual local (`visual-spec.md`, manifesto e captura),
+`src/content/pages/ajuda.ts`, resolvedor/contrato de canais, rotas, App,
+AppShell, Breadcrumb, estilos e provider Carta no entrypoint. A referência
+local define FAQ/CTA, enquanto estados e links de apoio vêm do conteúdo
+compartilhado. O código mantém atendimento pendente e e-mail editorialmente
+ativo; isso não comprova operação.
+
+Pendências que continuam abertas: extrair/conferir o PDF do ERS, validar a
+redação com a equipe responsável, testar entrada direta/hash/histórico e
+preservação da Carta em navegador, avaliar leitores de tela/reflow e verificar
+os fluxos operacionais 014/015 quando entregues. A implementação atual não
+coleta dados nem altera API, estado de canal ou payload da Carta.
 
 > **Atualização visual — 04/11/2026:** `169:495` foi extraído, conferido e
 > versionado no pacote local da 013. ERS, operação, implementação e testes

@@ -8,7 +8,7 @@ export function Brand({ onNavigate }: BrandProps) {
       className="brand"
       href="/"
       onClick={(event) => {
-        if (!onNavigate || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!onNavigate || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         onNavigate("/");
       }}

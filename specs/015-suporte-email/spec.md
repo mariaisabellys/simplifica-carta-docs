@@ -117,9 +117,10 @@ botões por teclado, status local e endereço integral sem corte ou caracteres
 inseridos por quebra visual. Verificar seleção por teclado/toque, reflow e zoom.
 
 Dependências: 001/002 navegação/shell, 007 preservação de sessão, 013 entrada
-e estados, 014 alternativa, 016 acessibilidade. Reuso apenas de utilitário
-neutro de clipboard; não exigir página 012 montada. ERS, revisão institucional,
-implementação e ambientes reais permanecem pendentes.
+e estados, 014 alternativa, 016 acessibilidade. Reuso do utilitário neutro de
+clipboard e componente compartilhado; não exigir página 012 montada. A
+implementação frontend existe; ERS, revisão institucional e aceite em ambientes
+reais permanecem pendentes.
 
 ## Critérios de aceite
 
@@ -139,7 +140,7 @@ implementação e ambientes reais permanecem pendentes.
 | CA12 | Estado ativo/pendente/pausado | Estado compartilhado, sem promessa operacional; política não ativa conforme contrato de canais |
 | CA13 | Arquitetura e layout | Conteúdo único, node 425:201, sem backend de envio/coleta/rascunho |
 
-Critérios são futuros; nenhum aceite funcional é inferido desta limpeza documental.
+Os critérios continuam sendo a base de aceite; ainda não foram executados nesta implementação.
 
 ## Integração compartilhada — T013, 20/10/2026
 
@@ -156,9 +157,9 @@ As decisões de apresentação antes abertas em V013-01/V015-02 estão definidas
 no contrato; efeitos de pausa na API/recuperação seguem contrato-agenda.md da 014;
 as decisões institucionais IN01–IN08 permanecem pendentes.
 Migração de conteúdo concluída em 21/10/2026; resolvedor compartilhado e
-consumidores conferidos em tests/support.presentation.test.mjs. Isso não entrega
-calendário/API/clipboard ou composição visual completa. Não há aceite
-funcional nesta revisão; testar CJ01–CJ12 e critérios locais após implementar.
+consumidores conferidos em tests/support.presentation.test.mjs. A interface
+de cópia foi implementada em 09/12/2026; não há aceite funcional nesta revisão.
+Executar CJ01–CJ12 e critérios locais descritos em verification.md.
 
 ### Encerramento T013 — 21/10/2026
 

@@ -33,6 +33,9 @@ export const breadcrumbMap: Partial<Record<RoutePath, BreadcrumbEntry>> = {
   "/previa": { label: "Prévia", parent: "/formulario-carta" },
   "/tutorial-paraiba-digital": { label: "Tutorial de publicação", parent: "/explorar-por-etapas" },
   "/linguagem-simples": { label: "Linguagem simples", parent: "/" },
+  "/ajuda": { label: "Preciso de ajuda", parent: "/" },
+  "/ajuda/atendimento-agendado": { label: "Atendimento agendado", parent: "/ajuda" },
+  "/ajuda/suporte-email": { label: "Suporte por e-mail", parent: "/ajuda" },
 };
 
 export type BreadcrumbTrailItem = { label: string; href: RoutePath };

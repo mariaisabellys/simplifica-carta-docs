@@ -1,15 +1,17 @@
 # Quickstart: Atendimento agendado
 
-21/10/2026 — roteiro futuro, não execução funcional.
+09/12/2026 — interface web implementada contra o contrato; serviço não entregue.
 [Contrato](contrato-agenda.md), [spec CA01–CA22](spec.md),
 [ADR-004 proposta](../../docs/decisoes/adr-004-stack-atendimento.md).
 
 ## Estado atual e bloqueios
 
-Types/helper existem, com seis campos; descrição opcional requer migração.
-Página placeholder, API/banco/worker não entregues. Não é possível solicitar
-atendimento real neste estado. IN01–IN08 exigem confirmação, nomeação e evidência.
-Não executar migrations/oferta/envio/deploy por este roteiro documental.
+Página da jornada e cliente HTTP estão implementados. A API, banco, worker e
+SMTP seguem ausentes; a configuração editorial mantém o canal de atendimento
+pendente, então não há consulta real nem envio de dados. Os endpoints descritos
+abaixo são contratos esperados pelo frontend, não serviços já disponíveis.
+IN01–IN08 exigem confirmação, nomeação e evidência. Não executar
+migrations/oferta/envio/deploy por este roteiro documental.
 
 ## Preparação autorizada futura
 

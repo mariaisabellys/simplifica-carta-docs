@@ -1,9 +1,9 @@
 # Validação documental: Suporte por e-mail
 
-> **Estado confirmado — 04/12/2026:** contato, estado e `copyAction` existem,
-> mas `SuporteEmailPage` ainda não renderiza o botão nem o feedback de cópia.
-> Esta é a pendência funcional principal da 015. Ver o
-> [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).
+> **Implementação frontend — 09/12/2026:** página e controle de cópia estão
+> implementados, com controle compartilhado pela 014. O bloco de 04/12 abaixo
+> é histórico e não descreve o estado atual. Integração real de clipboard,
+> acessibilidade visual e EM01–EM12 ainda não foram verificadas.
 
 Revisão atual: [verificação T013](../../docs/verificacoes/t013-canais-ajuda.md).
 A seção “Integração compartilhada — T013” ao final registra o contrato vigente.

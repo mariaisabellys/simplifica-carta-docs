@@ -261,10 +261,10 @@ canais. Testes de encaminhamento completo ficam dependentes dessas features.
 
 ## Proximo passo
 
-Executar `/spec:planejar 013-fluxo-de-ajuda` para definir conteudo, composicao,
-FAQ, contratos de navegacao e verificacoes. Depois, criar tarefas e
-`implementation-plan.md`, conciliar pendencias e executar `/spec:validar`
-antes de `/spec:implementar`.
+FAQ, CTA, Breadcrumb, retorno ao formulário e navegação SPA estão implementados
+na entrada de ajuda. O próximo passo é revisar visualmente e executar T012–T015;
+validar o ERS, a redação com a equipe e os canais reais continua necessário
+antes do aceite completo. Ver `verification.md` para checks e limitações atuais.
 
 ## Integração compartilhada — T013, 20/10/2026
 

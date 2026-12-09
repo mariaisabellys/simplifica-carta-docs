@@ -1,5 +1,21 @@
 # Verificação T014 — Agenda e contratos
 
+## Implementação de interface — 09/12/2026
+
+A página placeholder foi substituída por uma jornada de entrada, calendário,
+formulário, revisão, recibo e recuperação. O cliente usa os quatro endpoints do
+contrato da agenda; slots não são simulados, o fuso vem do serviço e o estado
+de tentativa no navegador contém apenas chave e data, sem dados pessoais.
+Foi mantido o estado editorial pendente, portanto o usuário não inicia consulta
+ou envio enquanto o canal não estiver liberado. O card de e-mail continua
+auxiliar e apenas copia o endereço; não envia mensagem.
+
+Implementação limitada ao frontend. API/DB/worker/SMTP não existem neste
+repositório; a conexão não foi exercitada contra backend, browser ou ambiente
+operacional. Nenhum teste ou build foi executado nesta rodada. IN01–IN08,
+ADR-004 e os critérios de operação/produção continuam pendentes. Ver
+[quickstart](quickstart.md) e [contrato](contrato-agenda.md).
+
 21/10/2026. Escopo documental. T014 concluída documentalmente: contratos
 consolidados e decisões externas registradas como bloqueios, não aprovadas.
 

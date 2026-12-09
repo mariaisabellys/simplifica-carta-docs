@@ -1,5 +1,18 @@
 # Verificação T012 — Suporte por e-mail
 
+## Implementação frontend — 09/12/2026
+
+`SuporteEmailPage` substitui o placeholder por uma página com breadcrumb,
+endereço selecionável, instruções e retornos. `EmailCopyControl` usa a fonte
+única de contato e `copiarTexto`, com feedback de sucesso/falha, demora e trava
+compartilhada com o card de e-mail da 014. A página não cria `mailto`, assunto,
+corpo, formulário ou envio. Estado não ativo remove ação e instrução de contato.
+
+`git diff --check` é o único check executado nesta rodada. Não foram executados
+testes, typecheck, build, browser ou escrita real no clipboard. Portanto CA01–13
+e EM01–12 não estão aprovados por esta implementação. ERS e validação
+institucional permanecem pendentes.
+
 > **Estado confirmado — 04/12/2026:** fontes e utilitário permanecem válidos;
 > a interface de cópia continua pendente. Ver o
 > [inventário vigente](../../docs/verificacoes/estado-implementacao-2026-12-04.md).

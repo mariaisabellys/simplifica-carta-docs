@@ -1,24 +1,59 @@
-import { PageHeader } from "../components/ui/PageHeader";
-import { PlaceholderCard } from "../components/ui/PlaceholderCard";
+import { ArrowRight, Mail } from "lucide-react";
+import { ButtonLink } from "../components/ui/ButtonLink";
+import { Breadcrumb } from "../components/ui/Breadcrumb";
+import { EmailCopyControl } from "../components/ajuda/EmailCopyControl";
 import { emailSupportContent } from "../content/ajuda/suporte-email";
+import "../styles/email-support.css";
 
 export function SuporteEmailPage() {
   const content = emailSupportContent;
+  const active = content.channelState.status === "ativo";
 
   return (
-    <>
-      <PageHeader
-        eyebrow="E-mail"
-        title={content.title}
-        description={content.description}
-      />
-      <PlaceholderCard title={content.contact.addressLabel}>
-        <p>{content.contact.address}</p>
-        {content.channelState.status !== "ativo" ? (
-          <p>{content.channelState.notice}</p>
-        ) : null}
-        {content.action ? <a href={content.action.href}>{content.action.label}</a> : null}
-      </PlaceholderCard>
-    </>
+    <div className="email-support-page">
+      <div className="page-breadcrumb"><Breadcrumb path="/ajuda/suporte-email" /></div>
+      <header className="email-support-page__intro">
+        <p className="eyebrow">Canais de apoio</p>
+        <h1>{content.title}</h1>
+        <p>{content.description}</p>
+      </header>
+
+      {content.unavailableNotice ? <p className="email-support-page__notice" role="status">{content.unavailableNotice}</p> : null}
+
+      <section className="email-support-card" aria-labelledby="email-support-card-title">
+        <Mail size={32} aria-hidden="true" />
+        <div className="email-support-card__body">
+          <h2 id="email-support-card-title">{content.contact.team}</h2>
+          <p>{active ? content.copyInstruction : content.channelState.notice}</p>
+          <div className="email-support-card__address">
+            <span>{content.contact.addressLabel}</span>
+            <p>{content.contact.address}</p>
+          </div>
+          {active && content.copyAction ? <EmailCopyControl
+            address={content.copyAction.value}
+            enabled
+            label={content.copyAction.label}
+            successMessage={content.copyAction.successMessage}
+            failureMessage={content.copyAction.failureMessage}
+          /> : null}
+          {content.appointment.action?.kind === "navigate" ? <ButtonLink href={content.appointment.action.href} variant="secondary">
+            {content.appointment.action.label}<ArrowRight size={16} aria-hidden="true" />
+          </ButtonLink> : null}
+        </div>
+      </section>
+
+      {active ? <section className="email-support-guidance" aria-labelledby="email-support-guidance-title">
+        <h2 id="email-support-guidance-title">Como preparar sua mensagem</h2>
+        <p>Use o endereço acima como destinatário no serviço de e-mail que preferir. Explique sua dúvida, informe seu órgão e setor e diga em que etapa da Carta está trabalhando. Você escolhe o assunto e escreve a mensagem.</p>
+        <p>Não envie senhas nem dados pessoais de cidadãos. Não é necessário anexar a Carta ou um arquivo CSV.</p>
+      </section> : <section className="email-support-guidance">
+        <h2>Precisa de orientação?</h2>
+        <p>Consulte as dúvidas frequentes ou volte à página de ajuda para ver as orientações disponíveis.</p>
+      </section>}
+
+      <nav className="email-support-returns" aria-label="Outros caminhos">
+        {content.returns.map((item) => <ButtonLink key={item.href} href={item.href} variant="secondary">{item.label}</ButtonLink>)}
+      </nav>
+    </div>
   );
 }
