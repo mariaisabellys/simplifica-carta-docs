@@ -9,11 +9,9 @@
 .tutorial-sidebar { padding: 24px; }
 .tutorial-sidebar > p { text-transform: uppercase; font-size: .7rem; font-weight: 800; color: var(--tutorial-muted); margin-bottom: 6px; }
 .tutorial-sidebar > strong { color: var(--color-brand-navy); font-size: 1.125rem; }
-.tutorial-sidebar ol { list-style: none; padding: 20px 0 0; margin: 18px 0 0; border-top: 1px solid var(--color-border-default); display: grid; gap: 8px; }
-.tutorial-sidebar button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 10px 12px; border: 0; background: transparent; text-align: left; color: var(--color-text-primary); border-radius: 8px; font-size: .875rem; cursor: pointer; }
-.tutorial-sidebar button:hover { background: var(--color-neutral-100); }
-.tutorial-sidebar button[aria-current] { background: var(--color-explore-step-2-soft); color: var(--color-brand-orange); font-weight: 700; }
-.tutorial-step-number { width: 24px; height: 24px; min-width: 24px; min-height: 24px; flex: 0 0 24px; flex-shrink: 0; border-radius: 50%; background: var(--color-neutral-200); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: var(--tutorial-muted); }
+/* Step list: .step-list / .step-list__item (globals.css), shared with the "Tópicos" of Organizar informações. */
+.tutorial-sidebar ol { padding: 20px 0 0; margin: 18px 0 0; border-top: 1px solid var(--color-border-default); }
+.tutorial-step-number { border-radius: 50%; background: var(--color-neutral-200); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: var(--tutorial-muted); }
 .tutorial-step-number--past { background: var(--color-brand-navy); color: white; }
 .tutorial-sidebar [aria-current="step"] .tutorial-step-number { background: var(--color-brand-orange); color: var(--color-white); }
 /* .tutorial-panel is a .content-card (globals.css): background, border, corners, shadow and padding come from there. */
@@ -46,7 +44,6 @@
 .tutorial-button:not(.tutorial-button--secondary):not(:disabled):hover { background: var(--color-action-forward-hover); color: var(--color-white); filter: none; }
 .tutorial-button:not(.tutorial-button--secondary):not(:disabled):active { background: var(--color-action-forward-hover); color: var(--color-white); }
 .tutorial-button:not(.tutorial-button--secondary):focus-visible { outline: 3px solid var(--color-brand-orange); outline-offset: 3px; }
-.tutorial-sidebar button[aria-current]:focus-visible { outline: 3px solid var(--color-brand-navy); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .tutorial-button:not(.tutorial-button--secondary) { transition: none; } }
 .tutorial-button:disabled { opacity: .65; cursor: default; }
 .tutorial-button--secondary { background: white; color: var(--tutorial-muted); border-color: var(--color-border-default); }

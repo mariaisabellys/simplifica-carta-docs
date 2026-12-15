@@ -78,6 +78,10 @@
   /* "Ver orientação" panel (Organizar informações, Elaborar a Carta). */
   --color-guidance-background: #f6fffd;
   --color-guidance-border: #9ed8e0;
+
+  /* Tip block ("Dica importante"): tints of the project cyan; dark cyan for the icon and label (contrast). */
+  --color-tip-accent: var(--color-explore-step-1);
+  --color-tip-background: color-mix(in srgb, var(--color-charter-cyan) 15%, var(--color-white));
   --shadow-sm: 0 1px 2px rgba(11, 42, 74, 0.08);
 
   --color-home-navy: #00395b;

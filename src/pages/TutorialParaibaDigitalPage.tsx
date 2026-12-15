@@ -81,12 +81,12 @@ export function TutorialParaibaDigitalPage() {
         <nav className="tutorial-sidebar" aria-label={content.progress.title}>
           <p>{content.progress.title}</p>
           <strong>{stepLabel}</strong>
-          <ol>
+          <ol className="step-list">
             {content.progress.navigation.map((item, index) => (
               <li key={item.id}>
-                <button type="button" aria-current={index + 1 === number ? "step" : undefined} onClick={() => navigate(index + 1)}>
-                  <span className={index + 1 < number ? "tutorial-step-number tutorial-step-number--past" : "tutorial-step-number"} aria-hidden="true">{index + 1 < number ? "✓" : index + 1}</span>
-                  {item.label}
+                <button type="button" className="step-list__item" aria-current={index + 1 === number ? "step" : undefined} onClick={() => navigate(index + 1)}>
+                  <span className={index + 1 < number ? "step-list__marker tutorial-step-number tutorial-step-number--past" : "step-list__marker tutorial-step-number"} aria-hidden="true">{index + 1 < number ? "✓" : index + 1}</span>
+                  <span className="step-list__label">{item.label}</span>
                 </button>
               </li>
             ))}

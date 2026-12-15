@@ -64,6 +64,12 @@ export const organizeInformationPageContent = {
     marked: "Informação reunida",
     exampleLabel: "Exemplo:",
   },
+  /* Tip at the end of the page. */
+  tip: {
+    label: "Dica importante",
+    title: "Não se preocupe em escrever os textos agora.",
+    text: "Na próxima etapa, vamos ajudar você a elaborar e melhorar cada informação com orientações em tempo real.",
+  },
   topicsLabel: "Tópicos",
   /* Navigation between topics at the bottom of the topic card (the last topic has no "Próximo tópico"). */
   topicNavigation: {

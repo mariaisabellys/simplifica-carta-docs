@@ -1230,6 +1230,16 @@ h3 {
 @media (max-width: 900px) { .content-card { padding: var(--space-6); } }
 @media (max-width: 480px) { .content-card { padding: var(--space-5); } }
 
+/* Step list of a side panel ("Progresso do tutorial", "Tópicos" of Organizar informações): one button per step,
+   24px marker on the left (number or icon), current step in light orange with orange bold text. */
+.step-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.step-list__item { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 44px; padding: 10px var(--space-3); color: var(--color-text-primary); font-size: .875rem; text-align: left; background: transparent; border: 0; border-radius: var(--radius-md); cursor: pointer; }
+.step-list__item:hover { background: var(--color-neutral-100); }
+.step-list__item[aria-current] { color: var(--color-charter-orange); font-weight: 700; background: var(--color-explore-step-2-soft); }
+.step-list__item:focus-visible { outline: 3px solid var(--color-brand-navy); outline-offset: 3px; }
+.step-list__marker { display: inline-flex; flex: 0 0 24px; align-items: center; justify-content: center; width: 24px; height: 24px; font-weight: 700; }
+.step-list__label { min-width: 0; }
+
 .hero p {
   max-width: 720px;
   color: var(--color-text-secondary);
@@ -1525,16 +1535,12 @@ h3 {
 /* "Tópicos": thin grey line above, small uppercase label, one row per topic (icon | name | status). */
 .organize-topics { margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--color-border-default); }
 .organize-topics h2 { margin: 0 0 var(--space-3); color: var(--color-neutral-500); font-size: .8125rem; font-weight: 700; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
-.organize-topics ul { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
-.organize-topic { display: grid; grid-template-columns: 1.125rem minmax(0, 1fr) 1.125rem; align-items: center; gap: var(--space-3); width: 100%; min-height: 2.5rem; padding: var(--space-2) var(--space-3); color: var(--color-neutral-700); font: inherit; font-size: .9375rem; line-height: 1.35; text-align: left; background: transparent; border: 0; border-radius: var(--radius-md); cursor: pointer; }
-.organize-topic:hover { background: var(--color-neutral-100); }
-.organize-topic.is-active { color: var(--color-home-navy); font-weight: 700; background: var(--color-explore-step-2-soft); }
-.organize-topic:focus-visible { outline: 2px solid var(--color-home-orange); outline-offset: 2px; }
+/* Topics use the tutorial's step list (.step-list): icon in the number's place, status on the right. */
+.organize-topic__status { flex-shrink: 0; margin-left: auto; }
 .organize-topic__icon { flex-shrink: 0; }
 .organize-topic--about-service .organize-topic__icon { color: var(--color-brand-teal); }
-.organize-topic--requirements .organize-topic__icon { color: var(--color-explore-step-2); }
+.organize-topic--requirements .organize-topic__icon { color: var(--color-charter-cyan); }
 .organize-topic--service-flow .organize-topic__icon { color: var(--color-explore-step-4); }
-.organize-topic__status { justify-self: center; }
 .organize-topic__status--pending { width: 1rem; height: 1rem; border: 1.5px solid var(--color-neutral-300); border-radius: 50%; }
 .organize-topic__status--done { color: var(--color-brand-teal); }
 /* Topic heading, then one card per information (copy on the left; status pill and "Ver orientação" on the right; panel below). */
@@ -1568,7 +1574,15 @@ h3 {
 .organize-status__circle { width: 1rem; height: 1rem; flex-shrink: 0; border: 1.5px solid var(--color-border-strong); border-radius: 50%; }
 .organize-status__icon { flex-shrink: 0; }
 .organize-information-card .field-guidance__content { margin-top: var(--space-4); }
-.organize-notice { margin-top: 2rem; padding: 1.25rem 1.5rem; background: #fff8ef; border-radius: 1rem; color: var(--color-home-muted); line-height: 1.5; }.organize-notice strong { display: block; color: var(--color-home-navy); margin-bottom: .35rem; }.organize-notice p { margin: 0; }
+/* "Dica importante" at the end of the page: teal icon on the left, label + title + text on the right. */
+.organize-tip { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: center; gap: var(--space-4); margin-top: var(--space-8); padding: var(--space-5) var(--space-6); background: var(--color-tip-background); border-radius: var(--radius-card); }
+.organize-tip__icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; color: var(--color-white); background: var(--color-tip-accent); border-radius: 50%; }
+.organize-tip__copy { display: grid; gap: var(--space-1); min-width: 0; }
+.organize-tip__copy p { margin: 0; }
+.organize-tip__label { color: var(--color-tip-accent); font-size: .75rem; font-weight: 700; letter-spacing: .08em; line-height: 1.3; text-transform: uppercase; }
+.organize-tip__title { color: var(--color-home-navy); font-size: 1rem; font-weight: 700; line-height: 1.4; }
+.organize-tip__text { color: var(--color-neutral-700); font-size: .9375rem; line-height: 1.55; }
+@media (max-width: 480px) { .organize-tip { align-items: start; padding: var(--space-5); } }
 @media (max-width: 900px) { .organize-layout { grid-template-columns: 1fr; }.organize-sidebar { position: static; } }
 @media (max-width: 620px) { .organize-information-card { padding: var(--space-5); }.organize-information-card__top { grid-template-columns: 1fr; }.organize-information-card__actions { justify-items: start; }}
 
