@@ -1,16 +1,23 @@
-import { ArrowLeft, CircleCheck } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 import { useEffect, useReducer, useRef } from "react";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
+import { PageHeader } from "../components/ui/PageHeader";
 import { GuideStepper } from "../components/diagnostico/GuideStepper";
 import { GuideFooter } from "../components/fluxo/GuideFooter";
+import { diagnosticoNextHints } from "../content/diagnostico/acoes";
 import { FlowStepBadge } from "../components/fluxo/StepBadge";
 import type { OpcaoDiagnostico } from "../content/diagnostico/condicoes";
 import { diagnosticoContent, opcoesDiagnostico, perguntasDiagnostico, type PerguntaDiagnostico } from "../content/diagnostico/perguntas";
-import { diagnosticoReducer, loadDiagnosticoSession, navigateDiagnostico, saveDiagnosticoSession } from "../features/diagnostico/diagnostico.state";
+import { clearDiagnosticoSession, diagnosticoReducer, initialDiagnosticoState, navigateDiagnostico, saveDiagnosticoSession } from "../features/diagnostico/diagnostico.state";
+import { BackArrow } from "../components/ui/NavArrow";
 
 export function DiagnosticoPage() {
-  const [state, dispatch] = useReducer(diagnosticoReducer, undefined, loadDiagnosticoSession);
-  useEffect(() => saveDiagnosticoSession(state), [state]);
+  /* Every visit (link, "Voltar", reload) starts from question 1 with nothing marked: answers live only
+     in this component while the quiz runs ("Voltar" still shows the answer given). They are stored only
+     when the quiz is finished, for the result page (/diagnostico/resultado), never to pre-fill the card. */
+  /* Always a fresh start: the previous result is dropped too, so the guide's next step stays locked
+     (footer and stepper) until this diagnostic ends with a positive result. */
+  const [state, dispatch] = useReducer(diagnosticoReducer, initialDiagnosticoState, (initial) => { clearDiagnosticoSession(); return initial; });
 
   const index = Math.max(0, perguntasDiagnostico.findIndex(({ id }) => id === state.currentQuestionId));
   const question = perguntasDiagnostico[index];
@@ -40,16 +47,13 @@ export function DiagnosticoPage() {
 
   return (
     <div className="diagnostic-page">
-      <div className="diagnostic-container">
+      <div className="diagnostic-container page-container">
         <Breadcrumb path="/diagnostico" />
-        <GuideStepper current="identificar" />
+        <GuideStepper current="identificar" /><FlowStepBadge step="identificar" />
 
         <div className="diagnostic-layout">
           <section className="diagnostic-intro" aria-labelledby="diagnostic-title">
-            <FlowStepBadge step="identificar" />
-            <p className="eyebrow">{diagnosticoContent.sectionLabel}</p>
-            <h1 id="diagnostic-title">Isso é mesmo um <span>serviço?</span></h1>
-            <p>{diagnosticoContent.description}</p>
+            <PageHeader titleId="diagnostic-title" eyebrow={diagnosticoContent.sectionLabel} title={<>Isso é mesmo um <span>serviço?</span></>} description={diagnosticoContent.description} />
             <ul className="diagnostic-highlights">
               {diagnosticoContent.highlights.map((item) => (
                 <li key={item}><CircleCheck size={20} aria-hidden="true" />{item}</li>
@@ -61,7 +65,7 @@ export function DiagnosticoPage() {
             <div className="diagnostic-progress">
               <span>Pergunta {index + 1} de {total}</span>
               <div aria-hidden="true">
-                {perguntasDiagnostico.map((item, itemIndex) => <i className={itemIndex <= index ? "is-active" : ""} key={item.id} />)}
+                {perguntasDiagnostico.map((item, itemIndex) => <i className={itemIndex < index ? "is-active" : ""} key={item.id} />)}
               </div>
             </div>
 
@@ -84,15 +88,16 @@ export function DiagnosticoPage() {
 
             {index > 0 ? (
               <div className="diagnostic-card__controls">
-                <button type="button" className="diagnostic-back" onClick={() => dispatch({ type: "previous" })}>
-                  <ArrowLeft size={16} aria-hidden="true" />Voltar
+                <button type="button" className="button-link button-link--subtopic-back" onClick={() => dispatch({ type: "previous" })}>
+                  <BackArrow />Voltar
                 </button>
               </div>
             ) : null}
           </section>
         </div>
 
-        <GuideFooter current="identificar" />
+        {/* Guide: the next step starts locked; it opens only from a positive result. "Explorar por etapas": never locked. */}
+        <GuideFooter current="identificar" lockedHint={diagnosticoNextHints.notFinished} />
       </div>
     </div>
   );

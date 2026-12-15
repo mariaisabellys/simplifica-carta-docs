@@ -18,6 +18,12 @@ export type PreparationInformationId =
   | "costs"
   | "additional-information";
 
+export type PreparationExampleItem = {
+  /* Name of the part, e.g. "Categoria:" (absent for a line of plain text). */
+  label?: string;
+  value: string;
+};
+
 export type PreparationInformation = {
   id: PreparationInformationId;
   topicId: PreparationTopicId;
@@ -26,7 +32,8 @@ export type PreparationInformation = {
   howToIdentify: readonly string[];
   avoid?: string;
   prefer?: string;
-  example?: string;
+  /* One part: a string. Several parts (e.g. "Categoria: … / Subcategoria: …"): one item per line. */
+  example?: string | readonly PreparationExampleItem[];
   additionalGuidance?: {
     title: string;
     paragraphs: readonly string[];
@@ -37,13 +44,32 @@ export type PreparationInformation = {
 
 export const organizeInformationPageContent = {
   title: "Organize as informações do seu serviço",
+  /* Part of the title shown in the accent color. */
+  titleHighlight: "informações",
   description:
     "Antes de elaborar sua Carta de Serviço, reúna as principais informações sobre o serviço. Use esta etapa como um guia para verificar o que você já sabe e o que ainda precisa descobrir",
   preparation: {
     title: "Preparação da carta",
     progressExample: "2 de 13 informadas",
+    /* Counter after the number: "{n} de {total} informadas". */
+    progressOf: "de",
+    progressSuffix: "informadas",
+    remainingOne: "Falta 1 informação para revisar",
+    remainingMany: "Faltam {count} informações para revisar",
+    remainingNone: "Todas as informações foram revisadas",
+  },
+  /* Information card: status pill (unmarked / marked) and the example line. */
+  card: {
+    pending: "Já tenho essa informação",
+    marked: "Informação reunida",
+    exampleLabel: "Exemplo:",
   },
   topicsLabel: "Tópicos",
+  /* Navigation between topics at the bottom of the topic card (the last topic has no "Próximo tópico"). */
+  topicNavigation: {
+    back: "Voltar",
+    next: "Próximo tópico",
+  },
   topics: [
     { id: "about-service", title: "Sobre o serviço" },
     { id: "requirements", title: "O que é necessário" },
@@ -91,8 +117,10 @@ export const organizeInformationPageContent = {
       ],
       avoid: "repetir o mesmo nome do serviço;",
       prefer: "informar um termo realmente utilizado pelo público.",
-      example:
-        "Nome do serviço: Emitir Carteira de Identidade Nacional (CIN)\nNome popular: Nova identidade",
+      example: [
+        { label: "Nome do serviço:", value: "Emitir Carteira de Identidade Nacional (CIN)" },
+        { label: "Nome popular:", value: "Nova identidade" },
+      ],
       tips: [
         "Use apenas quando houver outro nome conhecido;",
         "Pode incluir uma sigla conhecida pelo público;",
@@ -151,8 +179,11 @@ export const organizeInformationPageContent = {
       ],
       avoid: "escolher uma categoria apenas porque ela está relacionada ao órgão responsável;",
       prefer: "classificar o serviço de acordo com o assunto e a necessidade atendida.",
-      example:
-        "Categoria: Educação e Pesquisa\nSubcategoria: Ensino Superior\nTópico: escreva o assunto específico, se houver.",
+      example: [
+        { label: "Categoria:", value: "Educação e Pesquisa" },
+        { label: "Subcategoria:", value: "Ensino Superior" },
+        { label: "Tópico:", value: "escreva o assunto específico, se houver." },
+      ],
       tips: [
         "Escolha a categoria mais próxima da finalidade principal;",
         "Evite categorias muito amplas quando houver uma opção mais adequada.",
@@ -171,8 +202,10 @@ export const organizeInformationPageContent = {
       avoid: "expressões excessivamente amplas, como “atendimento”, “papel” ou “requerimento”;",
       prefer:
         "termos diretamente vinculados ao atendimento, como “diploma”, “supletivo”, “2ª via” e “ensino médio”.",
-      example:
-        "Nome do serviço: Solicitar 2ª via do certificado do Supletivo\nPalavras-chave: diploma, supletivo, 2ª via, finalização, ensino médio",
+      example: [
+        { label: "Nome do serviço:", value: "Solicitar 2ª via do certificado do Supletivo" },
+        { label: "Palavras-chave:", value: "diploma, supletivo, 2ª via, finalização, ensino médio" },
+      ],
       tips: [
         "Empregue expressões habitualmente utilizadas pela população em buscas;",
         "Insira equivalentes ou nomes conhecidos, se for pertinente;",
@@ -249,8 +282,11 @@ export const organizeInformationPageContent = {
       ],
       avoid: "incluir atividades internas, como “servidor analisa o processo”;",
       prefer: "“Envie os documentos e aguarde o resultado da análise.”",
-      example:
-        "1. Preencha a solicitação — Online\nAcesse o sistema, informe os dados solicitados e envie o pedido.\n2. Efetue o pagamento da taxa — Híbrida\nRealize o pagamento pela forma disponível, que pode ser online ou presencial.\n3. Compareça à unidade de atendimento — Presencial\nVá até a unidade indicada e apresente os documentos necessários para concluir o serviço.",
+      example: [
+        { label: "1. Preencha a solicitação — Online", value: "Acesse o sistema, informe os dados solicitados e envie o pedido." },
+        { label: "2. Efetue o pagamento da taxa — Híbrida", value: "Realize o pagamento pela forma disponível, que pode ser online ou presencial." },
+        { label: "3. Compareça à unidade de atendimento — Presencial", value: "Vá até a unidade indicada e apresente os documentos necessários para concluir o serviço." },
+      ],
       tips: [
         "Comece cada etapa com um verbo no imperativo;",
         "Informe se cada etapa é online, presencial ou híbrida;",
@@ -311,8 +347,11 @@ export const organizeInformationPageContent = {
         "Quantidade: número correspondente ao intervalo entre uma realização e outra.",
         "Esta informação é complementar: não há campo de recorrência no formulário da Carta deste manual.",
       ],
-      example:
-        "Se o serviço precisa ser realizado a cada 6 meses:\nTipo de recorrência: Mês\nQuantidade: 6",
+      example: [
+        { value: "Se o serviço precisa ser realizado a cada 6 meses:" },
+        { label: "Tipo de recorrência:", value: "Mês" },
+        { label: "Quantidade:", value: "6" },
+      ],
       tips: [
         "Confirme se o serviço precisa ser realizado novamente após um período definido;",
         "Informe o intervalo real entre uma realização e outra;",
