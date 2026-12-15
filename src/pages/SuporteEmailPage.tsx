@@ -1,9 +1,12 @@
-import { ArrowRight, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { ButtonLink } from "../components/ui/ButtonLink";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
 import { EmailCopyControl } from "../components/ajuda/EmailCopyControl";
 import { emailSupportContent } from "../content/ajuda/suporte-email";
 import "../styles/email-support.css";
+import { ForwardArrow } from "../components/ui/NavArrow";
+import { FooterNav } from "../components/ui/FooterNav";
+import { pageBackLink } from "../features/fluxo/fluxo";
 
 export function SuporteEmailPage() {
   const content = emailSupportContent;
@@ -37,7 +40,7 @@ export function SuporteEmailPage() {
             failureMessage={content.copyAction.failureMessage}
           /> : null}
           {content.appointment.action?.kind === "navigate" ? <ButtonLink href={content.appointment.action.href} variant="secondary">
-            {content.appointment.action.label}<ArrowRight size={16} aria-hidden="true" />
+            {content.appointment.action.label}<ForwardArrow />
           </ButtonLink> : null}
         </div>
       </section>
@@ -51,9 +54,7 @@ export function SuporteEmailPage() {
         <p>Consulte as dúvidas frequentes ou volte à página de ajuda para ver as orientações disponíveis.</p>
       </section>}
 
-      <nav className="email-support-returns" aria-label="Outros caminhos">
-        {content.returns.map((item) => <ButtonLink key={item.href} href={item.href} variant="secondary">{item.label}</ButtonLink>)}
-      </nav>
+      <FooterNav className="footer-nav--flush" label="Outros caminhos" back={pageBackLink("/ajuda/suporte-email")} next={{ href: content.returns[1].href, label: content.returns[1].label }} />
     </div>
   );
 }

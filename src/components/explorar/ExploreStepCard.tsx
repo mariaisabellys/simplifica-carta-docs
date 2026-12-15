@@ -1,7 +1,7 @@
-import { ArrowRight } from "lucide-react";
 import type { ExploreStep } from "../../content/pages/explorar-por-etapas";
 import { ButtonLink } from "../ui/ButtonLink";
 import { StepBadge } from "../fluxo/StepBadge";
+import { ForwardArrow } from "../ui/NavArrow";
 
 type ExploreStepCardProps = {
   step: ExploreStep;
@@ -19,7 +19,7 @@ export function ExploreStepCard({ step, icon }: ExploreStepCardProps) {
         <h2>{step.title}</h2>
         <p>{step.description}</p>
       </div>
-      <ButtonLink href={step.href} variant="step" iconRight={<ArrowRight size={16} aria-hidden="true" />}>
+      <ButtonLink href={step.href} variant="step" iconRight={<ForwardArrow />}>
         {step.actionLabel}
       </ButtonLink>
     </article>

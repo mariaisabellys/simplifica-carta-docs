@@ -1,8 +1,8 @@
-import { ArrowLeft, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
-import { ButtonLink } from "../components/ui/ButtonLink";
 import { plainLanguagePageContent as content } from "../content/pages/linguagem-simples";
-import { withFluxo } from "../features/fluxo/fluxo";
+import { backLinkTo } from "../features/fluxo/fluxo";
+import { FooterNav } from "../components/ui/FooterNav";
 
 export function LinguagemSimplesPage() {
   return (
@@ -55,8 +55,9 @@ export function LinguagemSimplesPage() {
           <h2 id="plain-language-help">{content.help.title}</h2>
           <p>{content.help.description}</p>
         </div>
-        <ButtonLink href={withFluxo(content.help.actionHref)} variant="outline-navy" iconLeft={<ArrowLeft size={16} aria-hidden="true" />}>{content.help.actionLabel}</ButtonLink>
       </section>
+
+      <FooterNav className="footer-nav--flush" back={backLinkTo(content.help.actionHref)} />
     </div>
   );
 }

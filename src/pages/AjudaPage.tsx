@@ -1,9 +1,9 @@
-import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "../components/ui/ButtonLink";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
 import { CtaBanner } from "../components/ui/CtaBanner";
 import { FaqSection } from "../components/ajuda/FaqSection";
 import { helpPageContent } from "../content/pages/ajuda";
+import { ForwardArrow } from "../components/ui/NavArrow";
 
 export function AjudaPage() {
   const content = helpPageContent;
@@ -19,7 +19,7 @@ export function AjudaPage() {
           <p>{content.description}</p>
           <a className="help-page__support-link" href={content.primaryAction.href}>
             {content.primaryAction.label}
-            <ArrowRight size={16} aria-hidden="true" />
+            <ForwardArrow />
           </a>
         </header>
 

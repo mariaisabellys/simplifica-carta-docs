@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Mail } from "lucide-react";
+import { CalendarDays, CheckCircle2, Clock3, Mail } from "lucide-react";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
 import { ButtonLink } from "../components/ui/ButtonLink";
 import { EmailCopyControl } from "../components/ajuda/EmailCopyControl";
@@ -10,6 +10,9 @@ import { lerMarcadorTentativa, removerMarcadorTentativa, salvarMarcadorTentativa
 import { AttendanceApiError, consultarContexto, consultarHorarios, consultarOperacao, registrarSolicitacao } from "../features/atendimento/atendimento.api";
 import type { AttendanceContext, AttendanceFields, AttendanceReceipt, AttendanceSlot } from "../features/atendimento/atendimento.types";
 import "../styles/appointment.css";
+import { BackArrow, ForwardArrow } from "../components/ui/NavArrow";
+import { FooterNav } from "../components/ui/FooterNav";
+import { pageBackLink } from "../features/fluxo/fluxo";
 
 type Stage = "entry" | "calendar" | "form" | "review" | "result" | "recovery";
 type FieldErrors = Partial<Record<AppointmentFieldId, string>>;
@@ -139,7 +142,7 @@ function errorMessage(error: unknown) {
 function AppointmentHero() {
   return (
     <section className="appointment-hero">
-      <div className="appointment-hero__inner">
+      <div className="appointment-hero__inner page-container">
         <Breadcrumb path="/ajuda/atendimento-agendado" variant="on-dark" />
         <div className="appointment-hero__content">
           <div>
@@ -426,9 +429,9 @@ export function AtendimentoAgendadoPage() {
             <h3>{appointmentChannel.title}</h3>
             <p>{appointmentChannel.description}</p>
             {appointmentChannel.state.status === "ativo" && appointmentChannel.action?.kind === "open-calendar" ? (
-              <button className="appointment-button appointment-button--primary" type="button" onClick={beginAppointment} disabled={loadingContext || marker !== null || stage !== "entry"}>
+              <button className="appointment-button appointment-button--primary appointment-button--forward" type="button" onClick={beginAppointment} disabled={loadingContext || marker !== null || stage !== "entry"}>
                 {loadingContext ? "Verificando agenda…" : appointmentChannel.action.label}
-                {!loadingContext ? <ArrowRight size={16} aria-hidden="true" /> : null}
+                {!loadingContext ? <ForwardArrow /> : null}
               </button>
             ) : (
               <div className="appointment-channel-card__unavailable">
@@ -459,9 +462,7 @@ export function AtendimentoAgendadoPage() {
             ) : <p className="appointment-channel-card__unavailable">{emailChannel.state.status === "ativo" ? "O canal de e-mail está temporariamente indisponível." : emailChannel.state.notice}</p>}
           </article>
         </div>
-        <div className="appointment-entry-returns">
-          {content.entry.returns.map((item) => <ButtonLink key={item.href} href={item.href} variant="secondary">{item.label}</ButtonLink>)}
-        </div>
+        <FooterNav label="Outros caminhos" back={pageBackLink("/ajuda/atendimento-agendado")} next={{ href: content.entry.returns[1].href, label: content.entry.returns[1].label }} />
       </section>
     );
   }
@@ -475,7 +476,7 @@ export function AtendimentoAgendadoPage() {
             <h2 id="appointment-stage-title" ref={appointmentHeadingRef} tabIndex={-1}>Escolha uma data e um horário</h2>
             {context ? <p>Horários apresentados no fuso {context.timezone}.</p> : null}
           </div>
-          <button type="button" className="appointment-text-button" onClick={() => setStage("entry")}><ArrowLeft size={16} aria-hidden="true" /> Voltar aos canais</button>
+          <button type="button" className="appointment-text-button" onClick={() => setStage("entry")}><BackArrow /> Voltar aos canais</button>
         </div>
         {apiMessage ? <p className="appointment-alert" role="status">{apiMessage}</p> : null}
         {!loadingSlots && availabilityState === "failed" ? (
@@ -489,9 +490,9 @@ export function AtendimentoAgendadoPage() {
           <div className="appointment-calendar-layout">
             <div className="appointment-calendar">
               <div className="appointment-calendar__heading">
-                <button type="button" aria-label="Mês anterior" onClick={() => setMonth((value) => addMonth(value, -1))} disabled={month <= monthStart}><ChevronLeft size={20} /></button>
+                <button type="button" aria-label="Mês anterior" onClick={() => setMonth((value) => addMonth(value, -1))} disabled={month <= monthStart}><BackArrow /></button>
                 <h3>{monthLabel(month)}</h3>
-                <button type="button" aria-label="Próximo mês" onClick={() => setMonth((value) => addMonth(value, 1))} disabled={month >= monthEnd}><ChevronRight size={20} /></button>
+                <button type="button" aria-label="Próximo mês" onClick={() => setMonth((value) => addMonth(value, 1))} disabled={month >= monthEnd}><ForwardArrow /></button>
               </div>
               <div className="appointment-calendar__grid" role="group" aria-label={`Datas disponíveis em ${monthLabel(month)}`}>
                 {["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"].map((day) => <span className="appointment-calendar__weekday" key={day}>{day}</span>)}
@@ -525,8 +526,8 @@ export function AtendimentoAgendadoPage() {
                 </div>
               ) : <p>{selectedDate ? "Não há mais horários disponíveis nesta data." : "Selecione no calendário uma data retornada pela agenda."}</p>}
               {selectedSlot ? <p className="appointment-selected-slot">Selecionado: {selectedSlotDate}, às {slotTime(selectedSlot)} ({selectedSlot.timezone}).</p> : null}
-              <button className="appointment-button appointment-button--primary" type="button" onClick={continueToForm} disabled={!selectedSlot}>
-                Continuar para seus dados <ArrowRight size={16} aria-hidden="true" />
+              <button className="appointment-button appointment-button--primary appointment-button--forward" type="button" onClick={continueToForm} disabled={!selectedSlot}>
+                Continuar para seus dados <ForwardArrow />
               </button>
             </div>
           </div>
@@ -540,7 +541,7 @@ export function AtendimentoAgendadoPage() {
       <section className="appointment-stage-card" aria-labelledby="appointment-stage-title">
         <div className="appointment-stage-card__heading">
           <div><p className="eyebrow">Etapa 2 de 3</p><h2 id="appointment-stage-title" ref={appointmentHeadingRef} tabIndex={-1}>Informe seus dados</h2></div>
-          <button type="button" className="appointment-text-button" onClick={() => setStage("calendar")}><ArrowLeft size={16} aria-hidden="true" /> Alterar data e horário</button>
+          <button type="button" className="appointment-text-button" onClick={() => setStage("calendar")}><BackArrow /> Alterar data e horário</button>
         </div>
         {selectedSlot ? <p className="appointment-selected-slot"><CalendarDays size={18} aria-hidden="true" /> {formatDate(selectedSlot.inicio, selectedSlot.timezone, { weekday: "long" })}, às {slotTime(selectedSlot)} ({selectedSlot.timezone})</p> : null}
         {apiMessage ? <p className="appointment-alert" role="alert">{apiMessage}</p> : null}
@@ -579,8 +580,8 @@ export function AtendimentoAgendadoPage() {
             })}
           </div>
           <div className="appointment-form__actions">
-            <button type="button" className="appointment-button appointment-button--secondary" onClick={() => setStage("calendar")}><ArrowLeft size={16} aria-hidden="true" /> Voltar aos horários</button>
-            <button type="submit" className="appointment-button appointment-button--primary">Revisar solicitação <ArrowRight size={16} aria-hidden="true" /></button>
+            <button type="button" className="appointment-button appointment-button--secondary" onClick={() => setStage("calendar")}><BackArrow /> Voltar aos horários</button>
+            <button type="submit" className="appointment-button appointment-button--primary appointment-button--forward">Revisar solicitação <ForwardArrow /></button>
           </div>
         </form>
       </section>
@@ -606,7 +607,7 @@ export function AtendimentoAgendadoPage() {
         {apiMessage ? <p className="appointment-alert" role="alert">{apiMessage}</p> : null}
         {notice ? <p className="appointment-alert" role="status">{notice}</p> : null}
         <div className="appointment-form__actions">
-          <button type="button" className="appointment-button appointment-button--secondary" onClick={() => setStage("form")}><ArrowLeft size={16} aria-hidden="true" /> Corrigir dados</button>
+          <button type="button" className="appointment-button appointment-button--secondary" onClick={() => setStage("form")}><BackArrow /> Corrigir dados</button>
           {attempt ? (
             <button type="button" className="appointment-button appointment-button--primary" disabled={submitting} onClick={() => submitAttempt(attempt)}>
               {submitting ? "Verificando solicitação…" : "Tentar novamente com os mesmos dados"}
@@ -636,7 +637,7 @@ export function AtendimentoAgendadoPage() {
           <p><strong>Fuso:</strong> {receipt.timezone}</p>
           <p><strong>Status:</strong> Solicitação registrada; aguardando confirmação da equipe.</p>
         </div>
-        <ButtonLink href="/ajuda" variant="primary">Voltar para ajuda</ButtonLink>
+        <ButtonLink href={pageBackLink("/ajuda/atendimento-agendado").href} variant="outline-navy" iconLeft={<BackArrow />}>{pageBackLink("/ajuda/atendimento-agendado").label}</ButtonLink>
       </section>
     );
   }
@@ -662,7 +663,7 @@ export function AtendimentoAgendadoPage() {
   return (
     <div className="appointment-page">
       <AppointmentHero />
-      <div className="appointment-content">
+      <div className="appointment-content page-container">
         {marker && stage === "entry" ? (
           <section className="appointment-stage-card appointment-recovery" aria-labelledby="appointment-recovery-title">
             <h2 id="appointment-recovery-title">Há uma solicitação que precisa ser verificada</h2>

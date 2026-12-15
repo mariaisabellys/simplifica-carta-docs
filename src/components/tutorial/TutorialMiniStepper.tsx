@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { BackArrow, ForwardArrow } from "../ui/NavArrow";
 
 type Step = { id: string; title: string; content: ReactNode };
 
@@ -29,12 +29,12 @@ export function TutorialMiniStepper({ title, steps, emptyText }: {
           <button type="button" className="tutorial-internal-arrow" disabled={current === 0}
             aria-label="Voltar item anterior" aria-controls={`${id}-panel-${steps[current].id}`}
             onClick={() => setCurrent(value => value - 1)}>
-            <ArrowLeft size={16} aria-hidden="true" />
+            <BackArrow />
           </button>
           <button type="button" className="tutorial-internal-arrow" disabled={current === steps.length - 1}
             aria-label="Avançar para o próximo item" aria-controls={`${id}-panel-${steps[current].id}`}
             onClick={() => setCurrent(value => value + 1)}>
-            <ArrowRight size={16} aria-hidden="true" />
+            <ForwardArrow />
           </button>
         </div>
       </div>}
