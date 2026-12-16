@@ -27,6 +27,10 @@
   --color-badge-required-background: #fff3d1;
   --color-badge-required-text: #a05e03;
   --color-brand-orange-light: #FFF3E0;
+  /* Forward buttons ("Próxima etapa", "Continuar"…): the project orange #F97304 (--color-charter-orange);
+     hover a little darker. */
+  --color-action-forward: var(--color-charter-orange);
+  --color-action-forward-hover: color-mix(in srgb, var(--color-charter-orange) 85%, #000);
   --color-feedback-warning: #D97706;
   --color-warning-background: var(--color-brand-orange-light);
   --color-warning-border: var(--color-brand-orange);
@@ -47,8 +51,37 @@
   --space-16: 4rem;
   --space-20: 5rem;
 
+  /* Step page header (eyebrow + H1 + lead), the same on every step page (<PageHeader>).
+     Reference: "Elabore sua Carta de Serviço". */
+  --page-eyebrow-size: 0.875rem;
+  --page-eyebrow-weight: 700;
+  --page-eyebrow-gap: var(--space-3);
+  --page-title-size: clamp(2rem, 4vw, 2.75rem);
+  --page-title-weight: 700;
+  --page-title-leading: 1.12;
+  --page-title-gap: var(--space-3);
+  --page-lead-size: 1.05rem;
+  --page-lead-leading: 1.6;
+  --page-lead-max: 52rem;
+
+  /* Top of the step pages: breadcrumb → step indicator → content. Same on both flows: the guide stepper
+     ("Iniciar guia") and the "ETAPA X" badge ("Explorar por etapas") sit in a box of the same height. */
+  --guide-top-gap: var(--space-10);
+  --guide-content-gap: var(--space-12);
+  --guide-indicator-height: 3.75rem; /* stepper: 2rem circle + 0.75rem gap + 1rem label line */
+
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
+  --radius-panel: 1rem;
+  --radius-card: 0.75rem;
+
+  /* "Ver orientação" panel (Organizar informações, Elaborar a Carta). */
+  --color-guidance-background: #f6fffd;
+  --color-guidance-border: #9ed8e0;
+
+  /* Tip block ("Dica importante"): tints of the project cyan; dark cyan for the icon and label (contrast). */
+  --color-tip-accent: var(--color-explore-step-1);
+  --color-tip-background: color-mix(in srgb, var(--color-charter-cyan) 15%, var(--color-white));
   --shadow-sm: 0 1px 2px rgba(11, 42, 74, 0.08);
 
   --color-home-navy: #00395b;
@@ -63,6 +96,8 @@
   --color-home-footer-muted: #8fbce5;
   --gradient-home-hero: linear-gradient(108deg, #033a5d 21%, #0f3e66 48%, #0388af 99%);
   --container-home: 1216px;
+  /* Minimum side gutter of every page (the home page is the reference). */
+  --page-gutter: 1rem;
   --radius-xl: 1.25rem;
 
   --color-explore-hero-start: #022b45;
@@ -102,4 +137,12 @@
   --color-diagnostic-option-border: #bcc3ce;
   --shadow-diagnostic-card: 0 4px 4px rgba(0, 0, 0, 0.25);
   --radius-diagnostic-card: 1.25rem;
+}
+
+/* Mobile (same breakpoint as the step pages' single-column layout): proportionally tighter top of page. */
+@media (max-width: 900px) {
+  :root {
+    --guide-top-gap: var(--space-6);
+    --guide-content-gap: var(--space-8);
+  }
 }

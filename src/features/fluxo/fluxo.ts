@@ -59,6 +59,26 @@ export function guideSteps(fluxo: Fluxo = readFluxo()): readonly GuideStep[] {
   return fluxo === "guia" ? allSteps.filter((item) => item.id !== "organizar") : allSteps;
 }
 
+/* A "Voltar" to another page: where it goes and the text that names it ("Voltar para Elaborar a Carta"),
+   always taken from the same breadcrumb name as the destination, so the text follows the real target. */
+export type BackLink = { href: string; label: string; pageName: string };
+
+export function backLinkTo(target: RoutePath, fluxo: Fluxo = readFluxo()): BackLink {
+  const pageName = breadcrumbMap[target]?.label ?? "Início";
+  return { href: withFluxo(target, fluxo), label: `Voltar para ${pageName}`, pageName };
+}
+
+/* The page a "Voltar" of `path` returns to, following the user's journey:
+   - "guia": the previous step of the guide (the home page before the first step), when `step` is given;
+   - "etapas" (and pages outside the steps): the page one level up in the breadcrumb, where the user came from. */
+export function pageBackLink(path: RoutePath, step?: GuideStepId, fluxo: Fluxo = readFluxo()): BackLink {
+  if (fluxo === "guia" && step) {
+    const { previous } = adjacentSteps(step, fluxo);
+    return backLinkTo(previous?.path ?? "/", fluxo);
+  }
+  return backLinkTo(breadcrumbMap[path]?.parent ?? "/", fluxo);
+}
+
 /* Previous and next steps of `id` in the given flow, with links that keep the flow. */
 export function adjacentSteps(id: GuideStepId, fluxo: Fluxo = readFluxo()) {
   const steps = guideSteps(fluxo);

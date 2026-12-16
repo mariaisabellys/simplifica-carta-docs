@@ -53,6 +53,7 @@ export const tutorialParaibaDigitalContent = {
     platformLabel: "Acessar plataforma oficial",
   },
   officialPlatformUrl: "https://gestor.paraibadigital.pb.gov.br/",
+  eyebrow: "Passo a passo",
   title: "Publique sua Carta de Serviço",
   description:
     "Consulte as seis etapas para preparar e transferir manualmente as informações da Carta. Os passos da plataforma precisam ser confirmados com a equipe responsável.",
@@ -84,6 +85,7 @@ export const tutorialParaibaDigitalContent = {
       instructions: ["A equipe responsável deve confirmar o endereço e o perfil de acesso do seu órgão.", "Não compartilhe suas credenciais neste tutorial nem em canais não oficiais."],
       platformPreview,
       actions: [
+        { label: "Voltar", kind: "previous" },
         { label: "Próxima etapa", kind: "next" },
       ] satisfies readonly TutorialAction[],
     },
@@ -95,7 +97,7 @@ export const tutorialParaibaDigitalContent = {
       description: "Os nomes dos menus podem variar conforme o perfil e a versão da plataforma. Peça à equipe responsável o caminho atualizado para iniciar ou localizar o cadastro da Carta.",
       platformPreview,
       actions: [
-        { label: "Etapa anterior", kind: "previous" },
+        { label: "Voltar", kind: "previous" },
         { label: "Próxima etapa", kind: "next" },
       ] satisfies readonly TutorialAction[],
     },
@@ -108,7 +110,7 @@ export const tutorialParaibaDigitalContent = {
       editPrompt: "Precisa alterar alguma informação?",
       editAction: { label: "Editar na minha Carta", href: "/formulario-carta" },
       actions: [
-        { label: "Etapa anterior", kind: "previous" },
+        { label: "Voltar", kind: "previous" },
         { label: "Próxima etapa", kind: "next" },
       ] satisfies readonly TutorialAction[],
     },
@@ -120,7 +122,7 @@ export const tutorialParaibaDigitalContent = {
       description: "Compare os dados transferidos com a Carta e confirme manualmente as opções e listas na interface oficial. Procure a equipe responsável se encontrar divergências.",
       platformPreview,
       actions: [
-        { label: "Etapa anterior", kind: "previous" },
+        { label: "Voltar", kind: "previous" },
         { label: "Próxima etapa", kind: "next" },
       ] satisfies readonly TutorialAction[],
     },
@@ -138,7 +140,7 @@ export const tutorialParaibaDigitalContent = {
       ],
       platformPreview,
       actions: [
-        { label: "Etapa anterior", kind: "previous" },
+        { label: "Voltar", kind: "previous" },
         { label: "Concluir Guia", kind: "finish" },
       ] satisfies readonly TutorialAction[],
     },

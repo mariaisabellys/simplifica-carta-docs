@@ -1,5 +1,5 @@
-import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "./ButtonLink";
+import { ForwardArrow } from "./NavArrow";
 
 type CtaBannerProps = {
   id: string;
@@ -25,7 +25,7 @@ export function CtaBanner({ id, icon, label, title, description, notice, actionL
         <p>{description}</p>
         {notice ? <p className="cta-banner__notice">{notice}</p> : null}
       </div>
-      <ButtonLink href={actionHref} variant="primary" iconRight={<ArrowRight size={16} aria-hidden="true" />}>
+      <ButtonLink href={actionHref} variant="primary" iconRight={<ForwardArrow />}>
         {actionLabel}
       </ButtonLink>
     </section>

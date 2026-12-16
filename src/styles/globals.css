@@ -7,7 +7,7 @@
 html {
   color: var(--color-text-primary);
   font-family: var(--font-body);
-  background: var(--color-background-secondary);
+  background: var(--color-background-default);
 }
 
 body {
@@ -53,7 +53,7 @@ textarea {
 
 .site-header {
   min-height: 4.1875rem;
-  padding-inline: max(1rem, calc((100% - var(--container-home)) / 2));
+  padding-inline: max(var(--page-gutter), calc((100% - var(--container-home)) / 2));
 }
 
 .brand {
@@ -154,7 +154,7 @@ textarea {
 }
 
 .site-main {
-  width: min(1120px, calc(100% - 2rem));
+  width: min(var(--container-home), calc(100% - 2 * var(--page-gutter)));
   margin: 0 auto;
   padding: var(--space-10) 0 var(--space-16);
   flex: 1;
@@ -192,8 +192,10 @@ textarea {
   padding: 0;
 }
 
-.charter-container {
-  width: min(1356px, calc(100% - 2rem));
+/* Shared page container: the side gutter of every page, taken from the home page.
+   Full-width backgrounds (hero, navbar, footer) stay 100% wide; their content goes in here. */
+.page-container {
+  width: min(var(--container-home), calc(100% - 2 * var(--page-gutter)));
   margin-inline: auto;
 }
 
@@ -290,7 +292,7 @@ textarea {
   background: var(--gradient-charter-foundations);
 }
 
-.foundations-section .charter-container {
+.foundations-section .page-container {
   padding-block: clamp(3rem, 7vw, 5.5rem);
 }
 
@@ -401,7 +403,7 @@ textarea {
 
 .legislation-section {
   padding-block: clamp(3.5rem, 8vw, 6rem);
-  background: var(--color-neutral-50);
+  background: var(--color-background-default);
 }
 
 .legislation-section__heading {
@@ -489,11 +491,6 @@ textarea {
 
 .explore-page {
   background: var(--color-white);
-}
-
-.explore-container {
-  width: min(var(--container-home), calc(100% - 2 * var(--space-8)));
-  margin-inline: auto;
 }
 
 /* Breadcrumb — one standard for every page: 32px below the header (page top padding),
@@ -942,11 +939,6 @@ textarea {
   }
 }
 
-.home-container {
-  width: min(var(--container-home), calc(100% - 2rem));
-  margin-inline: auto;
-}
-
 .home-hero {
   color: var(--color-white);
   background: var(--gradient-home-hero);
@@ -1130,7 +1122,7 @@ textarea {
 }
 
 .site-footer--expanded {
-  padding: 3rem max(1rem, calc((100% - var(--container-home)) / 2)) 1.25rem;
+  padding: 3rem max(var(--page-gutter), calc((100% - var(--container-home)) / 2)) 1.25rem;
   color: var(--color-home-footer-muted);
   background: var(--color-home-footer);
   border-top: 0;
@@ -1185,8 +1177,7 @@ textarea {
   text-align: center;
 }
 
-.hero,
-.page-header {
+.hero {
   padding: clamp(var(--space-10), 8vw, var(--space-20)) 0 var(--space-10);
 }
 
@@ -1233,12 +1224,51 @@ h3 {
   font-size: 1.125rem;
 }
 
-.hero p,
-.page-header p {
+/* Main content card of a step page (tutorial step panel, "Organizar informações" topic): white, 1px light border,
+   rounded corners, soft shadow. */
+.content-card { min-width: 0; padding: var(--space-10); background: var(--color-white); border: 1px solid var(--color-border-default); border-radius: var(--radius-panel); box-shadow: var(--shadow-explore-card); }
+@media (max-width: 900px) { .content-card { padding: var(--space-6); } }
+@media (max-width: 480px) { .content-card { padding: var(--space-5); } }
+
+/* Step list of a side panel ("Progresso do tutorial", "Tópicos" of Organizar informações): one button per step,
+   24px marker on the left (number or icon), current step in light orange with orange bold text. */
+.step-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.step-list__item { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 44px; padding: 10px var(--space-3); color: var(--color-text-primary); font-size: .875rem; text-align: left; background: transparent; border: 0; border-radius: var(--radius-md); cursor: pointer; }
+.step-list__item:hover { background: var(--color-neutral-100); }
+.step-list__item[aria-current] { color: var(--color-charter-orange); font-weight: 700; background: var(--color-explore-step-2-soft); }
+.step-list__item:focus-visible { outline: 3px solid var(--color-brand-navy); outline-offset: 3px; }
+.step-list__marker { display: inline-flex; flex: 0 0 24px; align-items: center; justify-content: center; width: 24px; height: 24px; font-weight: 700; }
+.step-list__label { min-width: 0; }
+
+.hero p {
   max-width: 720px;
   color: var(--color-text-secondary);
   font-size: 1.125rem;
   line-height: 1.7;
+}
+
+/* Step page header (<PageHeader>): eyebrow + H1 + lead, the same size and spacing on every step page.
+   Values in tokens.css (--page-*). Each page keeps only its accent colours (eyebrow, highlighted word). */
+.page-heading .page-heading__eyebrow {
+  margin: 0 0 var(--page-eyebrow-gap);
+  font-size: var(--page-eyebrow-size);
+  font-weight: var(--page-eyebrow-weight);
+}
+
+.page-heading .page-heading__title {
+  margin: 0 0 var(--page-title-gap);
+  color: var(--color-home-navy);
+  font-size: var(--page-title-size);
+  font-weight: var(--page-title-weight);
+  line-height: var(--page-title-leading);
+}
+
+.page-heading .page-heading__lead {
+  max-width: var(--page-lead-max);
+  margin: 0;
+  color: var(--color-home-muted);
+  font-size: var(--page-lead-size);
+  line-height: var(--page-lead-leading);
 }
 
 .hero-actions {
@@ -1439,10 +1469,6 @@ h3 {
     display: none;
   }
 
-  .home-container {
-    width: min(var(--container-home), calc(100% - 2rem));
-  }
-
   .home-hero h1 {
     font-size: clamp(2.5rem, 13vw, 3.5rem);
   }
@@ -1492,16 +1518,75 @@ h3 {
 
 }
 
+/* Full-width page: the side gutter comes only from .page-container (vertical spacing unchanged). */
+.site-main:has(.organize-page), .site-main:has(.preview-page) { width: 100%; max-width: none; }
 .organize-page { background: var(--color-white); min-height: 100%; padding: 2rem 0 5rem; }
-.organize-container { width: min(1200px, calc(100% - 2rem)); margin: 0 auto; }
-.organize-header { max-width: 760px; margin-bottom: 3rem; }.organize-header h1 { color: var(--color-home-navy); font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.08; margin: .5rem 0 1rem; }.organize-header > p:last-child { color: var(--color-home-muted); font-size: 1.1rem; line-height: 1.6; }
-.organize-layout { display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }.organize-sidebar { position: sticky; top: 6rem; }.organize-progress { background: #fff8ef; border-radius: 1rem; padding: 1.25rem; display: grid; gap: .65rem; }.organize-progress span { color: var(--color-home-navy); font-size: .85rem; font-weight: 700; }.organize-progress strong { color: var(--color-home-orange); font-size: 1.35rem; }.organize-progress small { color: var(--color-home-muted); line-height: 1.45; }.organize-progress__bar { height: .5rem; background: #ffe3c1; border-radius: 99px; overflow: hidden; }.organize-progress__bar i { display: block; height: 100%; background: var(--color-home-orange); border-radius: inherit; transition: width .2s ease; }
-.organize-topics { margin-top: 1.5rem; }.organize-topics h2 { color: var(--color-home-navy); font-size: 1rem; margin: 0 0 .6rem; }.organize-topics button { width: 100%; display: flex; justify-content: space-between; align-items: center; text-align: left; padding: .8rem .75rem; border: 0; border-left: 3px solid transparent; background: transparent; color: var(--color-home-muted); cursor: pointer; }.organize-topics button span { font-size: .8rem; color: var(--color-neutral-500); }.organize-topics button:hover, .organize-topics button.is-active { border-left-color: var(--color-home-cyan); color: var(--color-home-navy); background: #eefcff; font-weight: 700; }
-.organize-topic-heading { border-bottom: 1px solid var(--color-neutral-200); margin-bottom: 1rem; padding-bottom: 1.2rem; }.organize-topic-heading h2 { color: var(--color-home-navy); font-size: 2rem; margin: .35rem 0 .5rem; }.organize-topic-heading > p:last-child { color: var(--color-home-muted); margin: 0; }.organize-information-list { display: grid; gap: .75rem; }.organize-information-card { border: 1px solid var(--color-neutral-200); border-radius: 1rem; overflow: hidden; background: #fff; }.organize-information-card.is-marked { border-color: #9bdde7; }.organize-information-card__top { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 1.15rem 1.25rem; }.organize-information-card__number { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: #e8faff; color: var(--color-home-navy); font-weight: 700; }.organize-information-card__copy h3 { color: var(--color-home-navy); margin: 0 0 .3rem; font-size: 1.05rem; }.organize-information-card__copy p { color: var(--color-home-muted); line-height: 1.45; margin: 0; }.organize-check { grid-column: 3; display: flex; align-items: center; gap: .4rem; color: var(--color-home-muted); font-size: .75rem; text-align: right; }.organize-check input { accent-color: var(--color-home-cyan); width: 1.1rem; height: 1.1rem; }.organize-expand { grid-column: 2 / 4; justify-self: start; border: 0; padding: .3rem 0; color: var(--color-home-navy); background: transparent; cursor: pointer; font-weight: 700; }.organize-expand:hover { color: var(--color-home-orange); }.organize-guidance { border-top: 1px solid var(--color-neutral-200); background: #f8fbfd; padding: 1.25rem 1.5rem 1.5rem 4.5rem; color: var(--color-neutral-700); line-height: 1.55; }.organize-guidance p { margin: 0 0 .85rem; }.organize-guidance__compare { border-left: 3px solid var(--color-home-cyan); padding-left: 1rem; }.organize-guidance h4 { color: var(--color-home-navy); margin: 1rem 0 .5rem; }.organize-tips { margin: .5rem 0 0; padding-left: 1.2rem; }.organize-notice { margin-top: 2rem; padding: 1.25rem 1.5rem; background: #fff8ef; border-radius: 1rem; color: var(--color-home-muted); line-height: 1.5; }.organize-notice strong { display: block; color: var(--color-home-navy); margin-bottom: .35rem; }.organize-notice p { margin: 0; }.organize-actions { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
-@media (max-width: 900px) { .organize-layout { grid-template-columns: 1fr; }.organize-sidebar { position: static; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }.organize-topics { margin-top: 0; } }
-@media (max-width: 620px) { .organize-sidebar { grid-template-columns: 1fr; }.organize-topics { margin-top: 0; }.organize-information-card__top { grid-template-columns: 2rem minmax(0, 1fr); }.organize-check { grid-column: 2; justify-self: start; text-align: left; }.organize-expand { grid-column: 2; }.organize-guidance { padding: 1rem 1.25rem; }.organize-actions { flex-direction: column; }.organize-actions .button-link { width: 100%; text-align: center; } }
+.organize-header { max-width: 760px; margin-bottom: 3rem; }.organize-header .eyebrow { color: var(--color-diagnostic-orange); }.organize-header h1 span { color: var(--color-diagnostic-cyan); }
+.organize-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+/* Progress panel: one white card (progress, topics); sticky on desktop, on top and full width on mobile. */
+.organize-sidebar { position: sticky; top: calc(4.1875rem + var(--space-4)); padding: var(--space-6); background: var(--color-white); border: 1px solid var(--color-border-default); border-radius: var(--radius-panel); box-shadow: var(--shadow-explore-card); }
+.organize-progress { display: grid; gap: var(--space-3); }
+.organize-progress__label { margin: 0; color: var(--color-home-navy); font-size: .8125rem; font-weight: 700; letter-spacing: .08em; line-height: 1.3; text-transform: uppercase; }
+.organize-progress__count { margin: 0; color: var(--color-neutral-700); font-size: 1.125rem; line-height: 1.2; }
+.organize-progress__count strong { color: var(--color-home-navy); font-size: 1.75rem; font-weight: 700; }
+.organize-progress__bar { height: .5rem; background: var(--color-neutral-200); border-radius: 999px; overflow: hidden; }
+.organize-progress__bar i { display: block; height: 100%; background: var(--color-charter-orange); border-radius: inherit; transition: width .2s ease; }
+.organize-progress__remaining { margin: 0; color: var(--color-home-muted); font-size: .875rem; line-height: 1.45; }
+/* "Tópicos": thin grey line above, small uppercase label, one row per topic (icon | name | status). */
+.organize-topics { margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--color-border-default); }
+.organize-topics h2 { margin: 0 0 var(--space-3); color: var(--color-neutral-500); font-size: .8125rem; font-weight: 700; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
+/* Topics use the tutorial's step list (.step-list): icon in the number's place, status on the right. */
+.organize-topic__status { flex-shrink: 0; margin-left: auto; }
+.organize-topic__icon { flex-shrink: 0; }
+.organize-topic--about-service .organize-topic__icon { color: var(--color-brand-teal); }
+.organize-topic--requirements .organize-topic__icon { color: var(--color-charter-cyan); }
+.organize-topic--service-flow .organize-topic__icon { color: var(--color-explore-step-4); }
+.organize-topic__status--pending { width: 1rem; height: 1rem; border: 1.5px solid var(--color-neutral-300); border-radius: 50%; }
+.organize-topic__status--done { color: var(--color-brand-teal); }
+/* Topic heading, then one card per information (copy on the left; status pill and "Ver orientação" on the right; panel below). */
+.organize-topic-heading { margin-bottom: var(--space-6); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border-default); }
+.organize-topic-heading h2 { margin: 0 0 var(--space-2); color: var(--color-home-navy); font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+.organize-topic-heading > p:last-child { margin: 0; color: var(--color-home-muted); }
+.organize-information-list { display: grid; gap: var(--space-4); }
+.organize-information-card { padding: var(--space-6); background: var(--color-white); border: 1px solid var(--color-border-default); border-radius: var(--radius-card); transition: border-color .15s ease, background-color .15s ease; }
+.organize-information-card.is-marked { background: var(--color-guidance-background); border-color: var(--color-explore-step-1); }
+.organize-information-card__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-6); align-items: start; }
+.organize-information-card__copy { display: grid; gap: var(--space-2); }
+.organize-information-card__copy h3 { margin: 0; color: var(--color-home-navy); font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+.organize-information-card__copy p { margin: 0; color: var(--color-home-muted); font-size: .9375rem; line-height: 1.5; }
+/* Example: its own block under the description, aligned with it. */
+.organize-information-card__copy .organize-information-card__example { margin-top: var(--space-1); color: var(--color-neutral-500); font-size: .875rem; font-style: italic; line-height: 1.6; }
+/* Example with several parts: "Exemplo:" alone on the first line, then one part per line ("Categoria:" upright, value in italics). */
+.organize-information-card__example--list { display: grid; gap: var(--space-1); }
+.organize-information-card__example--list > .organize-information-card__example-label { display: block; margin: 0; }
+.organize-information-card__example--list ul { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.organize-information-card__example-part { color: var(--color-neutral-700); font-style: normal; }
+/* "Exemplo:" — same in every card (also a <p> in multi-part examples, hence the card-scoped selector over ".organize-information-card__copy p"). */
+.organize-information-card__copy .organize-information-card__example-label { color: var(--color-home-navy); font-size: .875rem; font-style: normal; font-weight: 700; line-height: inherit; }
+.organize-topic-card { scroll-margin-top: calc(4.1875rem + var(--space-4)); }
+.organize-topic-heading h2:focus { outline: none; }
+.organize-information-card__actions { display: grid; justify-items: end; gap: var(--space-2); }
+.organize-status { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.5rem; padding: var(--space-2) var(--space-4); color: var(--color-neutral-700); font-size: .875rem; font-weight: 600; white-space: nowrap; background: var(--color-white); border: 1px solid var(--color-border-strong); border-radius: 999px; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+.organize-status:hover { background: var(--color-neutral-50); }
+.organize-status:has(.organize-status__input:checked) { color: var(--color-white); background: var(--color-explore-step-1); border-color: var(--color-explore-step-1); }
+.organize-status:has(.organize-status__input:focus-visible) { outline: 2px solid var(--color-home-orange); outline-offset: 2px; }
+.organize-status__input { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.organize-status__circle { width: 1rem; height: 1rem; flex-shrink: 0; border: 1.5px solid var(--color-border-strong); border-radius: 50%; }
+.organize-status__icon { flex-shrink: 0; }
+.organize-information-card .field-guidance__content { margin-top: var(--space-4); }
+/* "Dica importante" at the end of the page: teal icon on the left, label + title + text on the right. */
+.organize-tip { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: center; gap: var(--space-4); margin-top: var(--space-8); padding: var(--space-5) var(--space-6); background: var(--color-tip-background); border-radius: var(--radius-card); }
+.organize-tip__icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; color: var(--color-white); background: var(--color-tip-accent); border-radius: 50%; }
+.organize-tip__copy { display: grid; gap: var(--space-1); min-width: 0; }
+.organize-tip__copy p { margin: 0; }
+.organize-tip__label { color: var(--color-tip-accent); font-size: .75rem; font-weight: 700; letter-spacing: .08em; line-height: 1.3; text-transform: uppercase; }
+.organize-tip__title { color: var(--color-home-navy); font-size: 1rem; font-weight: 700; line-height: 1.4; }
+.organize-tip__text { color: var(--color-neutral-700); font-size: .9375rem; line-height: 1.55; }
+@media (max-width: 480px) { .organize-tip { align-items: start; padding: var(--space-5); } }
+@media (max-width: 900px) { .organize-layout { grid-template-columns: 1fr; }.organize-sidebar { position: static; } }
+@media (max-width: 620px) { .organize-information-card { padding: var(--space-5); }.organize-information-card__top { grid-template-columns: 1fr; }.organize-information-card__actions { justify-items: start; }}
 
-.charter-form-page { background: var(--color-neutral-50); min-height: 100%; padding: 2rem 0 5rem; }.charter-form-container { width: min(1200px, calc(100% - 2rem)); margin: 0 auto; }.charter-form-header { max-width: 760px; margin-bottom: 2.5rem; }.charter-form-header h1 { color: var(--color-home-navy); font-size: clamp(2.25rem, 5vw, 3.6rem); margin: .5rem 0 1rem; }.charter-form-header p:last-child { color: var(--color-home-muted); font-size: 1.1rem; line-height: 1.6; }.charter-form-layout { display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 3rem; align-items: start; }.charter-form-sidebar { position: sticky; top: 6rem; background: white; border-radius: 1rem; padding: 1rem; box-shadow: var(--shadow-sm); }.charter-form-sidebar h2 { color: var(--color-home-navy); font-size: 1rem; margin: .25rem .5rem .75rem; }.charter-form-sidebar > button { display: flex; align-items: center; gap: .65rem; width: 100%; border: 0; border-left: 3px solid transparent; background: transparent; color: var(--color-home-muted); text-align: left; padding: .8rem .5rem; cursor: pointer; }.charter-form-sidebar > button span { width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; background: var(--color-neutral-100); font-weight: 700; }.charter-form-sidebar > button.is-active { border-left-color: var(--color-home-cyan); color: var(--color-home-navy); font-weight: 700; background: #effcff; }.charter-form-progress { border-top: 1px solid var(--color-neutral-200); margin-top: .75rem; padding: 1rem .5rem .25rem; display: grid; gap: .3rem; }.charter-form-progress strong { color: var(--color-home-orange); }.charter-form-progress small { color: var(--color-home-muted); }.charter-part-heading { margin-bottom: 1.25rem; }.charter-part-heading h2 { color: var(--color-home-navy); font-size: 2rem; margin: .35rem 0 .5rem; }.charter-part-heading p:last-child { color: var(--color-home-muted); }.charter-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }.charter-field, .charter-fieldset { display: grid; gap: .4rem; background: #fff; border: 1px solid var(--color-neutral-200); border-radius: .85rem; padding: 1rem; }.charter-field > span, .charter-fieldset legend { color: var(--color-home-navy); font-weight: 700; font-size: .92rem; }.charter-field input, .charter-field textarea, .charter-field select { width: 100%; border: 1px solid var(--color-neutral-300); border-radius: .45rem; padding: .7rem .75rem; color: var(--color-neutral-900); background: #fff; }.charter-field textarea { resize: vertical; }.charter-field small, .charter-fieldset legend small { color: var(--color-home-muted); font-weight: 400; line-height: 1.4; }.charter-fieldset { min-width: 0; }.charter-fieldset--wide { grid-column: 1 / -1; }.charter-options { display: flex; flex-wrap: wrap; gap: .7rem 1rem; }.charter-options label { display: flex; align-items: center; gap: .4rem; color: var(--color-neutral-700); }.charter-options--many { display: grid; grid-template-columns: repeat(3, 1fr); }.charter-check { display: flex; align-items: center; grid-column: 1 / -1; }.charter-check input { width: 1.2rem; height: 1.2rem; accent-color: var(--color-home-cyan); }.charter-inline-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }.charter-collection-row { display: grid; grid-template-columns: 1fr auto; gap: .75rem; align-items: end; margin-bottom: .75rem; }.charter-remove { border: 0; background: transparent; color: #9b2c2c; cursor: pointer; padding: .7rem 0; }.charter-step { border: 1px solid var(--color-neutral-200); border-radius: .75rem; padding: 1rem; margin-bottom: 1rem; display: grid; gap: 1rem; }.charter-step__heading { display: flex; justify-content: space-between; align-items: center; color: var(--color-home-navy); }.charter-hint { color: var(--color-home-muted); line-height: 1.5; }.charter-part-navigation, .charter-review { margin-top: 1.5rem; }.charter-part-navigation { display: flex; justify-content: space-between; gap: 1rem; }.charter-part-navigation button:disabled { opacity: .45; cursor: not-allowed; }.charter-review { background: #effcff; border-left: 4px solid var(--color-home-cyan); padding: 1.25rem 1.5rem; border-radius: .5rem; }.charter-review.has-issues { background: #fff8ef; border-left-color: var(--color-home-orange); }.charter-review h3 { color: var(--color-home-navy); margin-top: 0; }.charter-review li { margin: .4rem 0; color: var(--color-neutral-700); }.charter-error { color: #a33; }
+.charter-form-page { background: var(--color-background-default); min-height: 100%; padding: 2rem 0 5rem; }.charter-form-header { max-width: 760px; margin-bottom: 2.5rem; }.charter-form-layout { display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 3rem; align-items: start; }.charter-form-sidebar { position: sticky; top: 6rem; background: white; border-radius: 1rem; padding: 1rem; box-shadow: var(--shadow-sm); }.charter-form-sidebar h2 { color: var(--color-home-navy); font-size: 1rem; margin: .25rem .5rem .75rem; }.charter-form-sidebar > button { display: flex; align-items: center; gap: .65rem; width: 100%; border: 0; border-left: 3px solid transparent; background: transparent; color: var(--color-home-muted); text-align: left; padding: .8rem .5rem; cursor: pointer; }.charter-form-sidebar > button span { width: 1.7rem; height: 1.7rem; display: grid; place-items: center; border-radius: 50%; background: var(--color-neutral-100); font-weight: 700; }.charter-form-sidebar > button.is-active { border-left-color: var(--color-home-cyan); color: var(--color-home-navy); font-weight: 700; background: #effcff; }.charter-form-progress { border-top: 1px solid var(--color-neutral-200); margin-top: .75rem; padding: 1rem .5rem .25rem; display: grid; gap: .3rem; }.charter-form-progress strong { color: var(--color-home-orange); }.charter-form-progress small { color: var(--color-home-muted); }.charter-part-heading { margin-bottom: 1.25rem; }.charter-part-heading h2 { color: var(--color-home-navy); font-size: 2rem; margin: .35rem 0 .5rem; }.charter-part-heading p:last-child { color: var(--color-home-muted); }.charter-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }.charter-field, .charter-fieldset { display: grid; gap: .4rem; background: #fff; border: 1px solid var(--color-neutral-200); border-radius: .85rem; padding: 1rem; }.charter-field > span, .charter-fieldset legend { color: var(--color-home-navy); font-weight: 700; font-size: .92rem; }.charter-field input, .charter-field textarea, .charter-field select { width: 100%; border: 1px solid var(--color-neutral-300); border-radius: .45rem; padding: .7rem .75rem; color: var(--color-neutral-900); background: #fff; }.charter-field textarea { resize: vertical; }.charter-field small, .charter-fieldset legend small { color: var(--color-home-muted); font-weight: 400; line-height: 1.4; }.charter-fieldset { min-width: 0; }.charter-fieldset--wide { grid-column: 1 / -1; }.charter-options { display: flex; flex-wrap: wrap; gap: .7rem 1rem; }.charter-options label { display: flex; align-items: center; gap: .4rem; color: var(--color-neutral-700); }.charter-options--many { display: grid; grid-template-columns: repeat(3, 1fr); }.charter-check { display: flex; align-items: center; grid-column: 1 / -1; }.charter-check input { width: 1.2rem; height: 1.2rem; accent-color: var(--color-home-cyan); }.charter-inline-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }.charter-collection-row { display: grid; grid-template-columns: 1fr auto; gap: .75rem; align-items: end; margin-bottom: .75rem; }.charter-remove { border: 0; background: transparent; color: #9b2c2c; cursor: pointer; padding: .7rem 0; }.charter-step { border: 1px solid var(--color-neutral-200); border-radius: .75rem; padding: 1rem; margin-bottom: 1rem; display: grid; gap: 1rem; }.charter-step__heading { display: flex; justify-content: space-between; align-items: center; color: var(--color-home-navy); }.charter-hint { color: var(--color-home-muted); line-height: 1.5; }.charter-part-navigation, .charter-review { margin-top: 1.5rem; }.charter-part-navigation { display: flex; justify-content: space-between; gap: 1rem; }.charter-part-navigation button:disabled { opacity: .45; cursor: not-allowed; }.charter-review { background: #effcff; border-left: 4px solid var(--color-home-cyan); padding: 1.25rem 1.5rem; border-radius: .5rem; }.charter-review.has-issues { background: #fff8ef; border-left-color: var(--color-home-orange); }.charter-review h3 { color: var(--color-home-navy); margin-top: 0; }.charter-review li { margin: .4rem 0; color: var(--color-neutral-700); }.charter-error { color: #a33; }
 .charter-part-tabs { margin-bottom: 2rem; overflow-x: auto; }
 .charter-part-tabs ol { display: flex; min-width: max-content; gap: .5rem; margin: 0; padding: .35rem; list-style: none; background: #fff; border: 1px solid var(--color-neutral-200); border-radius: .85rem; }
 .charter-part-tabs button { display: flex; align-items: center; gap: .5rem; padding: .7rem .85rem; color: var(--color-home-muted); background: transparent; border: 0; border-radius: .55rem; cursor: pointer; }
@@ -1533,24 +1618,28 @@ h3 {
 .field-guidance { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .25s ease, visibility 0s linear .25s; }
 .field-guidance.is-open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .25s ease, visibility 0s; }
 .field-guidance__inner { min-height: 0; overflow: hidden; }
-.field-guidance__content { display: grid; gap: var(--space-3); margin-top: var(--space-3); padding: var(--space-5) var(--space-6); color: var(--color-neutral-700); font-size: .9rem; font-weight: 400; line-height: 1.6; background: var(--color-neutral-50); border: 1px solid var(--color-neutral-200); border-radius: var(--radius-xl); }
+.field-guidance__content { display: grid; gap: var(--space-3); margin-top: var(--space-3); padding: var(--space-5); color: var(--color-neutral-700); font-size: .9375rem; font-weight: 400; line-height: 1.6; background: var(--color-guidance-background); border: 1px dashed var(--color-guidance-border); border-radius: var(--radius-card); }
+.field-guidance__subtitle { color: var(--color-charter-navy); font-weight: 700; }
+.field-guidance__additional { display: grid; gap: var(--space-2); }
 .field-guidance__content p { margin: 0; }
 .field-guidance__title { display: flex; align-items: center; gap: var(--space-2); color: var(--color-charter-navy); font-size: .95rem; font-weight: 700; }
 .field-guidance__title svg { flex: none; color: var(--color-home-cyan); }
 .field-guidance__title--tips svg { color: var(--color-charter-orange); }
-.field-guidance__tips ul { display: grid; gap: var(--space-1); margin: var(--space-2) 0 0; padding: 0 0 0 var(--space-6); color: var(--color-home-muted); list-style: none; }
+.field-guidance__tips ul { display: grid; gap: var(--space-1); margin: var(--space-2) 0 0; padding: 0 0 0 var(--space-6); color: var(--color-home-muted); font-size: .875rem; list-style: none; }
 .field-guidance__tips li::before { content: "· "; }
 
 /* EVITE / PREFIRA cards (guidance panel and the Linguagem simples page). */
-.compare-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--space-4); }
+.compare-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.compare-cards:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 620px) { .compare-cards { grid-template-columns: minmax(0, 1fr); } }
 .compare-card { display: grid; align-content: start; gap: var(--space-1); padding: var(--space-4); border-radius: var(--radius-md); }
 .compare-card p { margin: 0; }
-.compare-card--avoid { background: var(--color-brand-orange-light); border: 1px solid var(--color-brand-orange); }
-.compare-card--prefer { background: var(--color-explore-step-1-soft); border: 1px solid var(--color-charter-cyan); }
+.compare-card--avoid { background: var(--color-brand-orange-light); }
+.compare-card--prefer { background: var(--color-explore-step-1-soft); }
 .compare-card__label { font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .compare-card--avoid .compare-card__label { color: var(--color-charter-orange); }
 .compare-card--prefer .compare-card__label { color: var(--color-explore-step-1); }
-.compare-card__text { color: var(--color-charter-navy); font-style: italic; font-weight: 600; line-height: 1.5; }
+.compare-card__text { color: var(--color-charter-navy); font-size: .9375rem; font-style: italic; font-weight: 700; line-height: 1.5; }
 
 /* "Sugestão de melhoria" below the service name. */
 .field-suggestion { display: grid; gap: var(--space-2); margin-top: var(--space-3); padding: var(--space-4) var(--space-5); color: var(--color-charter-navy); font-size: .88rem; font-weight: 400; background: color-mix(in srgb, var(--color-home-cyan) 7%, var(--color-white)); border: 1px solid color-mix(in srgb, var(--color-home-cyan) 22%, var(--color-white)); border-radius: var(--radius-md); }
@@ -1615,42 +1704,27 @@ h3 {
 .charter-language-explanation .button-link { justify-self: start; }
 
 .diagnostic-page { background: var(--color-white); min-height: 100%; padding: var(--space-8) 0 var(--space-16); }
-.diagnostic-container { width: min(var(--container-home), calc(100% - 2rem)); margin: 0 auto; }
-/* The link is the step's only child: it spans the step's 4 subgrid rows and
-   centres circle + texts on the column's axis. */
-.process-step__link {
-  display: grid;
-  grid-row: span 4;
-  grid-template-rows: subgrid;
-  row-gap: 0;
-  width: 100%;
-  height: 100%;
-  align-content: start;
-  align-items: start;
-  justify-items: center;
-  color: inherit;
-  text-align: center;
-  text-decoration: none;
-}
-.process-step__link:hover h3, .process-step__link:focus-visible h3 { color: var(--color-home-orange); }
+/* The link fills its column and carries the 4-row subgrid, so the circle and
+   every line of text share the column's centre axis. */
+.process-step__link { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: 0; align-content: start; justify-items: center; width: 100%; height: 100%; color: inherit; text-align: center; text-decoration: none; }
 .diagnostic-layout, .diagnostic-result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
-.diagnostic-intro h1, .diagnostic-result__intro h1 { color: var(--color-diagnostic-heading); font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.05; margin: .6rem 0 1.25rem; }.diagnostic-intro h1 span, .diagnostic-result__intro h1 span { color: var(--color-diagnostic-orange); }.diagnostic-intro > p:not(.eyebrow) { color: var(--color-diagnostic-muted); font-size: 1.15rem; line-height: 1.6; max-width: 34rem; }
+.diagnostic-intro h1 span, .diagnostic-result__intro h1 span { color: var(--color-diagnostic-orange); }
 .diagnostic-highlights { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .9rem; color: var(--color-diagnostic-muted); }.diagnostic-highlights li::before { content: "✓"; color: var(--color-diagnostic-cyan); font-weight: 800; margin-right: .75rem; }
 .diagnostic-card, .diagnostic-result-card { background: var(--color-white); border-radius: var(--radius-diagnostic-card); box-shadow: var(--shadow-diagnostic-card); padding: clamp(1.5rem, 4vw, 2.75rem); }
-.diagnostic-card fieldset { border: 0; padding: 0; margin: 0; }.diagnostic-card__controls, .diagnostic-result-card__actions, .diagnostic-result-navigation { display: flex; gap: .75rem; justify-content: space-between; align-items: center; margin-top: 2rem; }.diagnostic-card__controls button:disabled { opacity: .45; cursor: not-allowed; }.diagnostic-result { align-items: start; }.diagnostic-result__intro h1 { margin-bottom: 1rem; }.diagnostic-illustration { height: 21rem; position: relative; margin-top: 1rem; }.diagnostic-illustration img { position: absolute; max-width: 100%; max-height: 100%; inset: 0; margin: auto; }.diagnostic-result-card__icon { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-diagnostic-cyan); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 1.4rem; }.diagnostic-result-card h2 { color: var(--color-diagnostic-navy); font-size: 1.6rem; margin: 1rem 0 .75rem; }.diagnostic-result-card p { color: var(--color-diagnostic-muted); line-height: 1.6; }.diagnostic-result-card__actions { justify-content: flex-start; flex-wrap: wrap; }.diagnostic-result-navigation { border-top: 1px solid var(--color-neutral-200); padding-top: 1.5rem; }
+.diagnostic-card fieldset { border: 0; padding: 0; margin: 0; }.diagnostic-card__controls { display: flex; gap: .75rem; justify-content: space-between; align-items: center; margin-top: 2rem; }.diagnostic-card__controls button:disabled { opacity: .45; cursor: not-allowed; }.diagnostic-result { align-items: start; }.diagnostic-illustration { height: 21rem; position: relative; margin-top: 1rem; }.diagnostic-illustration img { position: absolute; max-width: 100%; max-height: 100%; inset: 0; margin: auto; }.diagnostic-result-card__icon { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-diagnostic-cyan); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 1.4rem; }.diagnostic-result-card h2 { color: var(--color-diagnostic-navy); font-size: 1.6rem; margin: 1rem 0 .75rem; }.diagnostic-result-card p { color: var(--color-diagnostic-muted); line-height: 1.6; }
 /* Diagnostic page: full-width white main, content on the header's container. */
 .site-main:has(.diagnostic-page) { width: 100%; max-width: none; padding: 0; background: var(--color-white); }
 .diagnostic-layout { align-items: start; gap: clamp(var(--space-8), 5vw, var(--space-16)); }
 
 /* Guide stepper: centred; circles joined by a thin grey line; label below each circle.
    Current step: orange circle with an outer ring and orange label. Others: grey. */
-.guide-stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 40rem); margin: 0 auto var(--space-12); padding: 0; list-style: none; isolation: isolate; }
+.guide-stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 40rem); min-height: var(--guide-indicator-height); margin: var(--guide-top-gap) auto var(--guide-content-gap); padding: 0; list-style: none; isolation: isolate; }
 .guide-stepper__step { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-3); min-width: 0; color: var(--color-neutral-500); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-align: center; text-transform: uppercase; }
 .guide-stepper__step:not(:first-child)::before { content: ""; position: absolute; z-index: -1; top: calc(1rem - 0.5px); right: 50%; width: 100%; height: 1px; background: var(--color-neutral-300); }
 .guide-stepper__marker { display: grid; place-items: center; width: 2rem; height: 2rem; color: var(--color-neutral-500); font-size: .875rem; font-weight: 700; letter-spacing: 0; background: var(--color-white); border: 1px solid var(--color-neutral-300); border-radius: 50%; }
 .guide-stepper__step--current { color: var(--color-diagnostic-orange); }
 .guide-stepper__step--current .guide-stepper__marker { color: var(--color-white); background: var(--color-diagnostic-orange); border-color: var(--color-diagnostic-orange); box-shadow: 0 0 0 3px var(--color-white), 0 0 0 4px var(--color-diagnostic-orange); }
-.guide-stepper__label { overflow-wrap: anywhere; }
+.guide-stepper__label { line-height: 1rem; overflow-wrap: anywhere; }
 /* Quick flow ("Iniciar guia") has 3 steps: 3 columns so the stepper stays centered. */
 .guide-stepper--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 30rem); }
 /* Every marker has an outer ring (white gap + colored line), as in the reference. */
@@ -1664,10 +1738,7 @@ h3 {
 .guide-stepper__step--upcoming .guide-stepper__marker { --ring-color: var(--color-diagnostic-navy); color: var(--color-white); background: var(--color-diagnostic-option-border); border-color: var(--color-diagnostic-option-border); }
 
 /* Left column. */
-.diagnostic-intro .eyebrow { color: var(--color-diagnostic-cyan); }
-.diagnostic-intro h1 { margin: var(--space-2) 0 var(--space-4); font-size: clamp(1.75rem, 2.6vw, 2.25rem); line-height: 1.2; }
-@media (min-width: 1100px) { .diagnostic-intro h1 { white-space: nowrap; } }
-.diagnostic-intro > p:not(.eyebrow) { font-size: 1rem; }
+.diagnostic-intro .eyebrow, .diagnostic-result__intro .eyebrow { color: var(--color-diagnostic-cyan); }
 .diagnostic-highlights { gap: var(--space-3); margin-top: var(--space-6); }
 .diagnostic-highlights li { display: flex; align-items: center; gap: var(--space-3); }
 .diagnostic-highlights li::before { content: none; }
@@ -1678,7 +1749,8 @@ h3 {
 .diagnostic-progress { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-6); color: var(--color-diagnostic-muted); font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .diagnostic-progress > div { display: flex; flex: 1; gap: var(--space-1); }
 .diagnostic-progress i { flex: 1; height: var(--space-1); background: var(--color-neutral-200); border-radius: 999px; }
-.diagnostic-progress i.is-active { background: var(--color-diagnostic-orange); }
+/* Answered dashes: the same green as the check icons of the page (.diagnostic-highlights). */
+.diagnostic-progress i.is-active { background: var(--color-diagnostic-cyan); }
 .diagnostic-question { margin: 0 0 var(--space-2); color: var(--color-diagnostic-navy); font-family: var(--font-display); font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 700; line-height: 1.3; }
 .diagnostic-question:focus { outline: none; }
 .diagnostic-hint { margin: 0; color: var(--color-diagnostic-muted); font-size: .875rem; line-height: 1.5; }
@@ -1689,24 +1761,77 @@ h3 {
 .diagnostic-option:focus-visible { outline: 3px solid var(--color-brand-orange); outline-offset: 2px; }
 .diagnostic-option.is-selected { background: var(--color-brand-orange-light); border-color: var(--color-diagnostic-orange); box-shadow: inset 0 0 0 1px var(--color-diagnostic-orange); }
 .diagnostic-card__controls { margin-top: var(--space-6); }
-.diagnostic-back { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) 0; color: var(--color-diagnostic-navy); font: inherit; font-weight: 700; background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
-.diagnostic-back:hover { text-decoration: underline; text-underline-offset: .2em; }
-.diagnostic-card__footer { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-neutral-200); }
-.diagnostic-restart { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; color: var(--color-diagnostic-muted); font: inherit; font-size: .875rem; text-decoration: underline; text-underline-offset: .2em; background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
-.diagnostic-restart:hover { color: var(--color-diagnostic-navy); }
 
-/* Guide footer (Identificar, Elaborar): divider, previous step / home (left), next step (right). */
-.guide-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-neutral-200); }
-.guide-footer .button-link--primary { background: var(--color-brand-orange); }
-.guide-footer .button-link--primary:hover { background: var(--color-charter-orange); }
+
+/* Result card: icon + short answer badge, title, conclusion then explanation, actions. Fits its content,
+   with the card padding above and below. */
+.diagnostic-result-card { display: flex; flex-direction: column; container-type: inline-size; }
+/* A little more room for the card, so "Recomeçar" and "Continuar para …" fit side by side on desktop. */
+.diagnostic-result { grid-template-columns: minmax(0, 1fr) minmax(420px, 1.3fr); }
+.diagnostic-result-card__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.diagnostic-result-card__icon { flex-shrink: 0; color: var(--color-white); background: var(--result-tone); }
+.diagnostic-result-card__badge { margin: 0; padding: var(--space-1) var(--space-3); color: var(--result-badge-text); font-size: .8125rem; font-weight: 700; line-height: 1.5; background: var(--result-badge-background); border: 1px solid var(--result-badge-border); border-radius: 999px; }
+.diagnostic-result-card .diagnostic-result-card__badge { color: var(--result-badge-text); }
+.diagnostic-result-card p .diagnostic-result-card__conclusion { color: var(--color-diagnostic-navy); }
+/* Tones, all from existing tokens: positive = the check-icon colour, attention = warning, negative = neutral grey. */
+.diagnostic-result-card--positivo { --result-tone: var(--color-diagnostic-cyan); --result-badge-background: var(--color-explore-step-1-soft); --result-badge-border: var(--color-diagnostic-cyan); --result-badge-text: var(--color-diagnostic-navy); }
+.diagnostic-result-card--atencao { --result-tone: var(--color-feedback-warning); --result-badge-background: var(--color-badge-required-background); --result-badge-border: var(--color-feedback-warning); --result-badge-text: var(--color-badge-required-text); }
+.diagnostic-result-card--negativo { --result-tone: var(--color-neutral-500); --result-badge-background: var(--color-neutral-100); --result-badge-border: var(--color-neutral-300); --result-badge-text: var(--color-neutral-700); }
+/* Card actions, the same in every result: no divider (dividers are only for the page footer), 32px below the text,
+   "Recomeçar" (subtopic button) on the left and the main action (orange forward button) on the right. */
+.diagnostic-result-card .footer-nav--card { margin-top: 0; padding-top: 0; border-top: 0; }
+.diagnostic-result-card > p { margin-bottom: var(--space-8); }
+/* Card too narrow for both buttons on one row: stack them, "Continuar" first (as the footer navigation on mobile). */
+@container (max-width: 33.75rem) { .footer-nav--card:has(.footer-nav__next) { flex-direction: column-reverse; align-items: stretch; } .footer-nav--card .footer-nav__end { flex-direction: column; align-items: stretch; width: 100%; margin-left: 0; } .footer-nav--card:has(.footer-nav__next) .button-link { width: 100%; } }
+
+/* Page footer navigation (<FooterNav>), the same on every page: thin divider, then 24px below it
+   "Voltar" on the left and the forward button on the right, both the same height and padding. */
+.footer-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--color-border-default); }
+.footer-nav__end { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-3); margin-left: auto; }
+.footer-nav .button-link { gap: var(--space-2); text-align: center; font-family: inherit; font-size: .875rem; font-weight: 700; line-height: 1.5; border-radius: var(--radius-md); cursor: pointer; }
+/* "Voltar" to the previous subtopic of the same page (footer, tutorial card, diagnostic card): white, thin grey border. */
+.button-link--subtopic-back { gap: var(--space-2); text-align: center; color: var(--color-brand-navy); font-family: inherit; font-size: .875rem; font-weight: 700; line-height: 1.5; background: var(--color-white); border-color: var(--color-border-strong); border-radius: var(--radius-md); cursor: pointer; }
+.button-link--subtopic-back:hover, .footer-nav__page-back:hover { background: var(--color-neutral-100); }
+/* <SubtopicNav>: navigation between subtopics at the bottom of a step page's main card (tutorial, Organizar informações). */
+.subtopic-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-12); }
+.subtopic-nav > :only-child { margin-left: auto; }
+.subtopic-nav > :is(.button-link, .subtopic-nav__next) { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); font-family: var(--font-body); font-size: .875rem; font-weight: 700; line-height: 1.5; }
+.subtopic-nav__next { min-height: 44px; padding: 12px 20px; color: var(--color-white); text-decoration: none; background: var(--color-action-forward); border: 1px solid transparent; border-radius: var(--radius-md); cursor: pointer; transition: background-color .15s ease, outline-color .15s ease; }
+.subtopic-nav__next:hover, .subtopic-nav__next:active { color: var(--color-white); background: var(--color-action-forward-hover); }
+.subtopic-nav__next:focus-visible { outline: 3px solid var(--color-brand-orange); outline-offset: 3px; }
+.subtopic-nav__next > svg { width: 16px; height: 16px; flex-shrink: 0; }
+@media (max-width: 480px) { .subtopic-nav { flex-direction: column; } .subtopic-nav > :only-child { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .subtopic-nav__next { transition: none; } }
+.button-link--subtopic-back:focus-visible { outline: 3px solid var(--color-home-orange); outline-offset: 3px; }
+/* "Voltar" to another page (.button-link--outline-navy): its 2px navy border drawn as 1px border + 1px inset ring,
+   so it stays exactly the height of the other footer buttons at any zoom. */
+.footer-nav__page-back { border-width: 1px; box-shadow: inset 0 0 0 1px var(--color-home-navy); }
+.footer-nav__next { color: var(--color-white); background: var(--color-action-forward); border-color: var(--color-action-forward); }
+.footer-nav__next:hover { background: var(--color-action-forward-hover); border-color: var(--color-action-forward-hover); }
+/* Right-hand action that does not go forward (e.g. "Consultar ajuda"): the diagnostic cyan, a little darker on hover.
+   Same size, padding and corners as the forward button. */
+/* Next step not available yet: grey, no hover, not-allowed cursor; short reason beside it. */
+.footer-nav .footer-nav__next:disabled, .footer-nav .footer-nav__next:disabled:hover { color: var(--color-neutral-500); background: var(--color-neutral-200); border-color: var(--color-neutral-200); cursor: not-allowed; }
+.footer-nav__hint { margin: 0; color: var(--color-diagnostic-muted); font-size: .8125rem; line-height: 1.4; }
+.footer-nav__next--action { background: var(--color-diagnostic-cyan); border-color: var(--color-diagnostic-cyan); }
+.footer-nav__next--action:hover { background: color-mix(in srgb, var(--color-diagnostic-cyan) 85%, #000); border-color: color-mix(in srgb, var(--color-diagnostic-cyan) 85%, #000); }
+.footer-nav .button-link:focus-visible { outline: 3px solid var(--color-home-orange); outline-offset: 3px; }
+/* Each page keeps the space it already had above its navigation. */
+.footer-nav--result { margin-top: 2rem; }
+.footer-nav--preview { margin-top: 1.5rem; }
+.footer-nav--charter { margin-top: var(--space-8); }
+.footer-nav--flush { margin-top: 0; }
 @media (max-width: 560px) {
-  .guide-footer { flex-direction: column; align-items: stretch; }
-  .guide-footer .button-link { width: 100%; }
+  .footer-nav { flex-direction: column-reverse; align-items: stretch; }
+  .footer-nav__end { flex-direction: column; align-items: stretch; margin-left: 0; }
+  .footer-nav .button-link { width: 100%; }
+  .footer-nav__next { order: -1; }
+  .footer-nav__hint { order: -2; text-align: center; }
   .guide-stepper__step { font-size: .6875rem; letter-spacing: .03em; }
 }
 @media (prefers-reduced-motion: reduce) { .diagnostic-option { transition: none; } }
-@media (max-width: 900px) { .diagnostic-layout, .diagnostic-result { grid-template-columns: 1fr; gap: 2rem; }.guide-stepper { margin-bottom: var(--space-8); }.diagnostic-result__intro { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }.diagnostic-result__intro .eyebrow, .diagnostic-result__intro h1 { grid-column: 1; }.diagnostic-illustration { grid-column: 2; grid-row: 1 / span 2; } }
-@media (max-width: 560px) { .diagnostic-card__controls, .diagnostic-result-navigation { align-items: stretch; flex-direction: column; }.diagnostic-card__controls .button-link, .diagnostic-result-navigation .button-link { width: 100%; text-align: center; }.diagnostic-result__intro { display: block; }.diagnostic-illustration { height: 14rem; } }
+@media (max-width: 900px) { .diagnostic-layout, .diagnostic-result { grid-template-columns: 1fr; gap: 2rem; }.diagnostic-result__intro { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }.diagnostic-result__intro .page-heading { grid-column: 1; }.diagnostic-illustration { grid-column: 2; grid-row: 1 / span 2; } }
+@media (max-width: 560px) { .diagnostic-card__controls { align-items: stretch; flex-direction: column; }.diagnostic-card__controls .button-link { width: 100%; text-align: center; }.diagnostic-result__intro { display: block; }.diagnostic-illustration { height: 14rem; } }
 
 /* Shared sizing for navigation icons, without changing button height. */
 .button-link { gap: 8px; }
@@ -1741,7 +1866,6 @@ h3 {
 .explore-step-card:has(:focus-visible)::before { opacity: 1; }
 @media (hover: hover) { .explore-step-card:hover::before { opacity: 1; } }
 @media (max-width: 560px) {
-  .explore-container { width: calc(100% - 2 * var(--space-5)); }
   .explore-carousel__track { grid-auto-columns: calc(100% - var(--space-6)); gap: var(--space-4); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1749,15 +1873,11 @@ h3 {
 }
 
 /* Carta preview — shared by the form and /previa. */
-.preview-page { min-height: 100%; padding: 2rem 0 5rem; background: var(--color-neutral-50); }
-.preview-page__container { width: min(920px, calc(100% - 2rem)); margin: 0 auto; }
+.preview-page { min-height: 100%; padding: 2rem 0 5rem; background: var(--color-background-default); }
 .preview-page__header { max-width: 760px; margin-bottom: 2rem; }
-.preview-page__header h1 { margin: .45rem 0 .8rem; color: var(--color-home-navy); font-size: clamp(2.25rem, 5vw, 3.6rem); line-height: 1.08; }
-.preview-page__header > p:last-child { color: var(--color-home-muted); font-size: 1.08rem; line-height: 1.6; }
 .preview-page__notice { margin: 0 0 1rem; padding: 1rem 1.25rem; color: var(--color-neutral-700); background: #effcff; border-left: 4px solid var(--color-home-cyan); border-radius: .6rem; }
 .preview-page__notice--warning { background: #fff8ef; border-left-color: var(--color-home-orange); }
 .preview-page__notice p { margin: .25rem 0 0; line-height: 1.5; }
-.preview-page__actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 .carta-preview-card { overflow: hidden; color: var(--color-neutral-800); background: #fff; border: 1px solid var(--color-neutral-200); border-radius: 1.1rem; box-shadow: 0 1rem 2.5rem rgba(0, 43, 69, .12); }
 .carta-preview-card__header { display: flex; align-items: center; gap: .75rem; padding: 1.25rem 1.5rem; color: #fff; background: var(--color-home-navy); }
 .carta-preview-card__header h2, .carta-preview-card__header h3 { margin: 0; color: inherit; font-size: 1.15rem; }
@@ -1793,7 +1913,7 @@ h3 {
 .carta-preview-empty p { max-width: 38rem; margin: 0 auto; color: var(--color-home-muted); line-height: 1.55; }
 .charter-live-preview { position: sticky; top: 1rem; min-width: 0; }
 .charter-live-preview .carta-preview-card { box-shadow: var(--shadow-sm); }
-@media (min-width: 1181px) { .charter-form-container { width: min(1380px, calc(100% - 2rem)); }.charter-form-layout { grid-template-columns: 210px minmax(0, 1.15fr) minmax(340px, .85fr); gap: 1.5rem; } }
+@media (min-width: 1181px) { .charter-form-layout { grid-template-columns: 210px minmax(0, 1.15fr) minmax(340px, .85fr); gap: 1.5rem; } }
 @media (min-width: 901px) and (max-width: 1180px) { .charter-live-preview { grid-column: 2; position: static; } }
 @media (max-width: 900px) { .charter-live-preview { grid-column: 1; position: static; } }
 .charter-inline-preview__heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.25rem; }
@@ -1804,13 +1924,9 @@ h3 {
 /* ===== Elaborar a Carta: two columns (progress + form card | sticky live preview with its own scroll) ===== */
 .site-main:has(.charter-form-page) { width: 100%; max-width: none; padding: 0; background: var(--color-white); }
 .charter-form-page { padding: var(--space-8) 0 var(--space-16); background: var(--color-white); }
-.charter-form-container { width: min(1200px, calc(100% - 2rem)); }
-.charter-form-page .guide-stepper { margin-top: var(--space-2); }
 .charter-form-header { max-width: none; margin: var(--space-8) 0 var(--space-8); }
 .charter-form-header .eyebrow { color: var(--color-charter-orange); }
-.charter-form-header h1 { margin: var(--space-2) 0 var(--space-3); font-size: clamp(2rem, 4vw, 2.75rem); }
 .charter-form-header h1 span { color: var(--color-explore-step-1); }
-.charter-form-header p:last-child { max-width: 52rem; margin: 0; font-size: 1.05rem; }
 
 .charter-form-layout { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
 .charter-form-main { display: grid; gap: var(--space-4); min-width: 0; }
@@ -1860,9 +1976,6 @@ h3 {
 .charter-form-content .charter-card-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 .charter-form-content .charter-field, .charter-form-content .charter-fieldset { padding: 0; background: transparent; border: 0; border-radius: 0; }
 .charter-form-content .charter-field input:focus, .charter-form-content .charter-field textarea:focus, .charter-form-content .charter-field select:focus { border-color: var(--color-home-cyan); outline: 2px solid color-mix(in srgb, var(--color-home-cyan) 35%, transparent); outline-offset: 0; }
-.charter-form-content .charter-part-navigation { align-items: center; margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--color-border-default); }
-.charter-form-content .charter-part-navigation .button-link--primary { background: var(--color-brand-orange); }
-.charter-form-content .charter-part-navigation .button-link--primary:hover { background: var(--color-charter-orange); }
 
 /* Live preview: sticky beside the form; the card body scrolls so the page does not grow with the preview. */
 .charter-live-preview { position: sticky; top: calc(4.1875rem + var(--space-4)); grid-column: auto; min-width: 0; }
@@ -1885,7 +1998,6 @@ h3 {
   .charter-part-tabs ol { min-width: max-content; }
 }
 @media (max-width: 620px) {
-  .charter-form-content .charter-part-navigation { flex-direction: column-reverse; align-items: stretch; }
   .charter-progress h2 { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .charter-progress__chevron, .charter-progress__bar span { transition: none; } }
@@ -1933,13 +2045,17 @@ h3 {
 }
 
 /* "ETAPA X" badge above the title of a step page (only on "Explorar por etapas"; the guide flow shows the stepper). */
-.step-badge-row { margin: 0 0 var(--space-3); line-height: 1; }
+/* "Explorar por etapas": the "ETAPA X" badge alone, in the guide stepper's place. Same margins and height as the stepper,
+   badge at the bottom of the box, so the page content starts at the same height on both flows. */
+.flow-step-badge { display: flex; align-items: flex-end; min-height: var(--guide-indicator-height); margin: var(--guide-top-gap) 0 var(--guide-content-gap); line-height: 1; }
+/* Guide stepper: steps that can be opened (earlier ones, or later ones already unlocked) are links. */
+.guide-stepper__link { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); color: inherit; text-decoration: none; border-radius: var(--radius-md); }
+.guide-stepper__link:hover .guide-stepper__label { text-decoration: underline; text-underline-offset: 3px; }
+.guide-stepper__link:focus-visible { outline: 3px solid var(--color-home-orange); outline-offset: 4px; }
 /* Result intro is a 2-column grid up to 900px. Flexible rows above and below keep the text block (badge, eyebrow, title) together,
    vertically centered next to the illustration — the same on both flows (the badge row is empty on the guide flow). */
 @media (max-width: 900px) {
-  .diagnostic-result__intro { grid-template-rows: 1fr auto auto auto 1fr; }
-  .diagnostic-result__intro .step-badge-row { grid-column: 1; grid-row: 2; }
-  .diagnostic-result__intro .eyebrow { grid-row: 3; }
-  .diagnostic-result__intro h1 { grid-row: 4; }
+  .diagnostic-result__intro { grid-template-rows: 1fr auto 1fr; }
+  .diagnostic-result__intro .page-heading { grid-row: 2; }
   .diagnostic-result__intro .diagnostic-illustration { grid-row: 1 / -1; }
 }

@@ -11,6 +11,12 @@ export type AcoesResultadoDiagnostico = {
   continueGuide?: true;
 };
 
+/* Why the page's "next step" button is disabled: diagnostic not finished yet, or a result that is not a service. */
+export const diagnosticoNextHints = {
+  notFinished: "Conclua o diagnóstico para continuar",
+  notAService: "Disponível apenas para serviços ao cidadão",
+} as const;
+
 export const acaoRefazerDiagnostico = {
   label: "Recomeçar diagnóstico",
 } as const;

@@ -22,10 +22,10 @@ export function OQueECartaPage() {
   return (
     <div className="charter-page">
       <section className="charter-intro">
-        <div className="charter-container page-breadcrumb">
+        <div className="page-container page-breadcrumb">
           <Breadcrumb path="/o-que-e-carta-de-servicos" />
         </div>
-        <div className="charter-container charter-intro__grid">
+        <div className="page-container charter-intro__grid">
           <div className="charter-intro__copy">
             <p className="eyebrow">Conceito</p>
             <h1>{aboutCharterPageContent.title}</h1>
@@ -46,7 +46,7 @@ export function OQueECartaPage() {
       </section>
 
       <section className="foundations-section" aria-labelledby="foundations-title">
-        <div className="charter-container">
+        <div className="page-container">
           <h2 id="foundations-title">{aboutCharterPageContent.foundations.title}</h2>
           <p className="foundations-section__description">{aboutCharterPageContent.foundations.description}</p>
           <div className="foundations-grid">
@@ -60,7 +60,7 @@ export function OQueECartaPage() {
         </div>
       </section>
 
-      <section className="information-section charter-container" aria-labelledby="information-title">
+      <section className="information-section page-container" aria-labelledby="information-title">
         <div className="information-section__heading">
           <h2 id="information-title">{aboutCharterPageContent.information.title}</h2>
           <p>{aboutCharterPageContent.information.description}</p>
@@ -71,7 +71,7 @@ export function OQueECartaPage() {
       </section>
 
       <section className="legislation-section" aria-labelledby="legislation-title">
-        <div className="charter-container">
+        <div className="page-container">
           <div className="legislation-section__heading">
             <h2 id="legislation-title">{aboutCharterPageContent.legislation.title}</h2>
             <p>{aboutCharterPageContent.legislation.description}</p>

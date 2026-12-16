@@ -1,14 +1,16 @@
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ChevronDown, CircleAlert, CircleHelp, Lightbulb, Plus, Sparkles, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronDown, CircleAlert, Plus, Sparkles, Trash2 } from "lucide-react";
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CartaPreview } from "../components/carta/CartaPreview";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
+import { PageHeader } from "../components/ui/PageHeader";
 import { ButtonLink } from "../components/ui/ButtonLink";
 import { GuideStepper } from "../components/diagnostico/GuideStepper";
 import { FlowStepBadge } from "../components/fluxo/StepBadge";
-import { adjacentSteps, withFluxo } from "../features/fluxo/fluxo";
+import { withFluxo } from "../features/fluxo/fluxo";
 import { criarCartaServicoInicial } from "../features/carta/carta.schema";
 import { charterFormPageContent } from "../content/pages/formulario-carta";
-import { organizeInformationPageContent, type PreparationInformation, type PreparationInformationId } from "../content/pages/organizar-informacoes";
+import { GuidancePanel, GuidanceToggle } from "../components/orientacao/GuidancePanel";
+import { organizeInformationPageContent, type PreparationInformationId } from "../content/pages/organizar-informacoes";
 import { languageMessages } from "../content/validation/linguagem-simples";
 import { sugerirNomeServico } from "../features/carta/carta.suggestions";
 import { categoriasServico, modalidadesEtapa, perfisUsuario, publicosEspecificos, subcategoriasPorCategoria, tiposPrazo } from "../features/carta/carta.catalogs";
@@ -21,6 +23,10 @@ import { medirParagrafosDoControle } from "../features/carta/carta.language.geom
 import { criarAlvosLinguagem } from "../features/carta/carta.language.targets";
 import type { LanguageChecklist, LanguageGeometry, LanguageManualAnswer, LanguageOccurrence, LanguageReview, LanguageTargetReview } from "../features/carta/carta.language.types";
 import type { CartaServico, TipoAgendamento } from "../features/carta/carta.types";
+import { ForwardArrow } from "../components/ui/NavArrow";
+import { FooterNav } from "../components/ui/FooterNav";
+import { GuideFooter } from "../components/fluxo/GuideFooter";
+import { navegacaoEtapasContent } from "../content/fluxo/navegacao";
 
 const parts = charterFormPageContent.parts;
 /* Required items of an empty Carta: the total used by "x de y preenchidos". */
@@ -52,7 +58,6 @@ export function FormularioCartaPage() {
   /* "O que falta para finalizar?" starts open when the list is short; the pendências badge toggles it. */
   const [pendingOpen, setPendingOpen] = useState<boolean | null>(null);
   const showPending = currentIssues.length > 0 && (pendingOpen ?? currentIssues.length <= 3);
-  const previousStep = adjacentSteps("elaborar").previous;
   const previewModel = useMemo(() => criarModeloPreviaCarta(carta), [carta]);
   const reviewIsCurrent = review?.revision === revision;
   const ready = reviewIsCurrent && review.status === "complete";
@@ -249,10 +254,10 @@ export function FormularioCartaPage() {
   }
 
   const [titleLead] = charterFormPageContent.title.split(charterFormPageContent.titleHighlight);
-  return <div className="charter-form-page"><div className="charter-form-container">
+  return <div className="charter-form-page"><div className="charter-form-container page-container">
     <Breadcrumb path="/formulario-carta" />
-    <GuideStepper current="elaborar" />
-    <header className="charter-form-header"><FlowStepBadge step="elaborar" /><p className="eyebrow">{charterFormPageContent.sectionLabel}</p><h1>{titleLead}<span>{charterFormPageContent.titleHighlight}</span></h1><p>{charterFormPageContent.description}</p></header>
+    <GuideStepper current="elaborar" currentComplete={!currentIssues.length} /><FlowStepBadge step="elaborar" />
+    <PageHeader className="charter-form-header" eyebrow={charterFormPageContent.sectionLabel} title={<>{titleLead}<span>{charterFormPageContent.titleHighlight}</span></>} description={charterFormPageContent.description} />
     <p className="sr-only" aria-live="polite">{announcement}</p>
     <StorageNotice mode={storageMode} status={loadStatus} replace={replaceStoredCarta} />
     {review && !reviewIsCurrent ? <div className="charter-session-notice"><strong>A Carta foi alterada após a última revisão.</strong><p>Revise novamente para confirmar o estado atual.</p></div> : null}
@@ -278,20 +283,21 @@ export function FormularioCartaPage() {
         {partId === "service-flow" ? <ServiceFlow carta={carta} update={update} errorFor={errorFor} touch={markTouched} addStep={addStep} removeStep={removeStep} moveStep={moveStep} /> : null}
         {partId === "service-attendance" ? <Attendance carta={carta} update={update} errorFor={errorFor} touch={markTouched} /> : null}
         {partId === "final-information" ? <FinalInfo carta={carta} update={update} touch={markTouched} /> : null}
-          <div className="charter-part-navigation">
-            {partIndex === 0
-              ? previousStep ? <ButtonLink href={previousStep.href} variant="outline-navy" iconLeft={<ArrowLeft size={16} aria-hidden="true" />}>Voltar: {previousStep.shortTitle}</ButtonLink> : <span />
-              : <button type="button" className="button-link button-link--outline-navy" onClick={() => goToPart(parts[partIndex - 1].id)}><ArrowLeft size={16} aria-hidden="true" />Voltar: {parts[partIndex - 1].shortTitle}</button>}
-            {partIndex < parts.length - 1
-              ? <button type="button" className="button-link button-link--primary" onClick={() => goToPart(parts[partIndex + 1].id)}>Continuar<ArrowRight size={16} aria-hidden="true" /></button>
-              : <button type="button" className="button-link button-link--primary" onClick={runReview}>Revisar Carta</button>}
-          </div>
+          <FooterNav className="footer-nav--charter" label="Navegação entre as partes da Carta"
+            back={partIndex === 0
+              ? undefined
+              : { onClick: () => goToPart(parts[partIndex - 1].id), label: <>Voltar: {parts[partIndex - 1].shortTitle}</>, scope: "section" }}
+            next={partIndex < parts.length - 1
+              ? { onClick: () => goToPart(parts[partIndex + 1].id), label: "Continuar" }
+              : { onClick: runReview, label: "Revisar Carta", arrow: false }} />
         {reviewIsCurrent ? <ReviewSummary review={review} ready={ready} focusIssue={focusIssue} /> : null}
         {languageReview ? <LanguageSummary review={languageReview} checklist={languageChecklist} explanationDrafts={explanationDrafts} setExplanationDrafts={setExplanationDrafts} answerChecklist={answerChecklist} focusTarget={focusLanguageTarget} confirmJargon={confirmJargon} /> : null}
         </main></LanguageReviewContext.Provider>
       </div>
       <aside className="charter-live-preview" aria-labelledby={`form-preview-${part.id}-title`}><CartaPreview model={previewModel} idPrefix={`form-preview-${part.id}`} headingLevel={2} scrollable headerAction={<a className="carta-preview-card__action" href={withFluxo("/previa")}>Abrir prévia completa</a>} /></aside>
     </div>
+    {/* Step navigation (below the whole form). Guide: locked until the Carta has no pending issue. */}
+    <GuideFooter current="elaborar" lockedHint={currentIssues.length ? navegacaoEtapasContent.lockedHints.carta : undefined} />
   </div></div>;
 }
 
@@ -331,23 +337,11 @@ function useFieldGuidance(infoId: PreparationInformationId | undefined, fieldId:
   const info = findGuidance(infoId);
   if (!info) return { toggle: null, panel: null };
   const panelId = `${fieldId}-guidance`;
-  const toggle = <button type="button" className="field-guidance-toggle" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((value) => !value)}><CircleHelp size={15} aria-hidden="true" />{open ? "Ocultar orientação" : "Ver orientação"}</button>;
+  const toggle = <GuidanceToggle open={open} controls={panelId} onToggle={() => setOpen((value) => !value)} />;
   const panel = <GuidancePanel id={panelId} info={info} note={note} open={open} />;
   return { toggle, panel };
 }
 
-function GuidancePanel({ id, info, note, open }: { id: string; info: PreparationInformation; note?: string; open: boolean }) {
-  return <div id={id} className={`field-guidance${open ? " is-open" : ""}`} role="region" aria-label={`Orientação: ${info.title}`}><div className="field-guidance__inner"><div className="field-guidance__content">
-    <p className="field-guidance__title"><Sparkles size={18} aria-hidden="true" />Como identificar?</p>
-    {info.howToIdentify.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-    {note ? <p>{note}</p> : null}
-    {info.avoid || info.prefer ? <div className="compare-cards">
-      {info.avoid ? <div className="compare-card compare-card--avoid"><p className="compare-card__label">Evite</p><p className="compare-card__text">{info.avoid}</p></div> : null}
-      {info.prefer ? <div className="compare-card compare-card--prefer"><p className="compare-card__label">Prefira</p><p className="compare-card__text">{info.prefer}</p></div> : null}
-    </div> : null}
-    {info.tips.length ? <div className="field-guidance__tips"><p className="field-guidance__title field-guidance__title--tips"><Lightbulb size={18} aria-hidden="true" />Dicas</p><ul>{info.tips.map((tip) => <li key={tip}>{tip}</li>)}</ul></div> : null}
-  </div></div></div>;
-}
 
 /* "Preenchido" once the field has content; "Necessário" while a required field is empty. */
 function FieldStatus({ required, filled }: { required?: boolean; filled?: boolean }) {
@@ -372,7 +366,7 @@ function NameSuggestion({ value, apply }: { value: string; apply: (suggestion: s
     <p className="field-suggestion__title"><Sparkles size={16} aria-hidden="true" />Sugestão de melhoria</p>
     <p>{languageMessages.serviceNameInfinitive}</p>
     <p className="field-suggestion__value"><span className="sr-only">Sugestão: </span>{suggestion}</p>
-    <div className="field-suggestion__actions"><button type="button" className="field-suggestion__apply" onClick={() => apply(suggestion!)}>Aplicar sugestão</button><a href={withFluxo("/linguagem-simples")}>Ver mais sobre Linguagem simples<ArrowRight size={14} aria-hidden="true" /></a></div>
+    <div className="field-suggestion__actions"><button type="button" className="field-suggestion__apply" onClick={() => apply(suggestion!)}>Aplicar sugestão</button><a href={withFluxo("/linguagem-simples")}>Ver mais sobre Linguagem simples<ForwardArrow /></a></div>
   </div> : null}</div>;
 }
 
@@ -426,7 +420,7 @@ function StorageNotice({ mode, status, replace }: { mode: "session" | "memory-on
 }
 
 function ReviewSummary({ review, ready, focusIssue }: { review: NonNullable<ReturnType<typeof useCartaSession>["review"]>; ready: boolean; focusIssue: (issue: ValidacaoCarta) => void }) {
-  return <section className={`charter-review ${ready ? "is-complete" : "has-issues"}`} aria-live="polite"><h3>{review.status === "failed" ? "Não foi possível concluir a revisão" : ready ? "Informações obrigatórias concluídas" : "Ainda há informações para revisar"}</h3>{review.status === "failed" ? <p>Tente revisar novamente. A Carta continua disponível para edição.</p> : review.issues.length ? <ol>{review.issues.map((item) => <li key={`${item.campo}-${item.mensagem}`}><button type="button" onClick={() => focusIssue(item)}><strong>{item.label}:</strong> {item.mensagem}</button></li>)}</ol> : <p>A estrutura está completa no snapshot atual. Isso não representa aprovação institucional nem publicação automática.</p>}<div className="charter-review__actions"><ButtonLink href={withFluxo("/previa")} variant="outline-navy">Conferir prévia</ButtonLink><ButtonLink href={withFluxo(charterFormPageContent.completion.action.href)} variant={ready ? "primary" : "secondary"} iconRight={<ArrowRight size={16} aria-hidden="true" />}>{ready ? "Ver tutorial de publicação" : "Consultar tutorial com dados parciais"}</ButtonLink></div></section>;
+  return <section className={`charter-review ${ready ? "is-complete" : "has-issues"}`} aria-live="polite"><h3>{review.status === "failed" ? "Não foi possível concluir a revisão" : ready ? "Informações obrigatórias concluídas" : "Ainda há informações para revisar"}</h3>{review.status === "failed" ? <p>Tente revisar novamente. A Carta continua disponível para edição.</p> : review.issues.length ? <ol>{review.issues.map((item) => <li key={`${item.campo}-${item.mensagem}`}><button type="button" onClick={() => focusIssue(item)}><strong>{item.label}:</strong> {item.mensagem}</button></li>)}</ol> : <p>A estrutura está completa no snapshot atual. Isso não representa aprovação institucional nem publicação automática.</p>}<div className="charter-review__actions"><ButtonLink href={withFluxo("/previa")} variant="outline-navy">Conferir prévia</ButtonLink><ButtonLink href={withFluxo(charterFormPageContent.completion.action.href)} variant={ready ? "primary" : "secondary"} iconRight={<ForwardArrow />}>{ready ? "Ver tutorial de publicação" : "Consultar tutorial com dados parciais"}</ButtonLink></div></section>;
 }
 
 type LanguageSummaryProps = {

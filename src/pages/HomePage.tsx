@@ -11,7 +11,7 @@ export function HomePage() {
   return (
     <div className="home-page">
       <section className="home-hero">
-        <div className="home-container home-hero__grid">
+        <div className="page-container home-hero__grid">
           <div className="home-hero__content">
             <p className="eyebrow">Guia para criação de Cartas de Serviços</p>
             <h1>Menos burocracia,<br /><span>mais praticidade.</span></h1>
@@ -28,7 +28,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="home-process home-container" aria-labelledby="process-title">
+      <section className="home-process page-container" aria-labelledby="process-title">
         <div className="home-section-heading">
           <h2 id="process-title">{homeContent.process.title}</h2>
           <p>{homeContent.process.description}</p>
@@ -49,7 +49,7 @@ export function HomePage() {
         </ol>
       </section>
 
-      <div className="home-container home-cta">
+      <div className="page-container home-cta">
         <CtaBanner
           id="intro-cta"
           className="cta-banner--home"

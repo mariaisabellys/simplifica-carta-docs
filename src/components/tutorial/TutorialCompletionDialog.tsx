@@ -1,8 +1,9 @@
-import { ArrowLeft } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { tutorialParaibaDigitalContent as content } from "../../content/tutorial/paraiba-digital";
 import completionIllustration from "../../assets/tutorial/guia-concluido.png";
 import externalLink from "../../assets/tutorial/external-link.svg";
+import { BackArrow } from "../ui/NavArrow";
+import { backLinkTo } from "../../features/fluxo/fluxo";
 
 export function TutorialCompletionDialog({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -42,7 +43,7 @@ export function TutorialCompletionDialog({ onClose }: { onClose: () => void }) {
     <p id="tutorial-completion-description">{content.completion.description}</p>
     <p id="tutorial-completion-guidance">{content.completion.guidance}</p>
     <div className="tutorial-completion-actions">
-      <a className="tutorial-button tutorial-button--secondary" href="/"><ArrowLeft size={16} aria-hidden="true" />{content.completion.homeLabel}</a>
+      <a className="button-link button-link--outline-navy tutorial-completion-home" href={backLinkTo("/").href}><BackArrow />{backLinkTo("/").label}</a>
       <a className="tutorial-button" href={content.officialPlatformUrl} target="_blank" rel="noopener noreferrer">
         {content.completion.platformLabel}<img src={externalLink} width={16} height={16} alt="" />
         <span className="tutorial-sr-only"> (abre em nova aba)</span>

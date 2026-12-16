@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ClipboardCheck, MonitorCog, ScanSearch, FilePlusCorner, Rocket, ListChecks } from "lucide-react";
+import { ClipboardCheck, MonitorCog, ScanSearch, FilePlusCorner, Rocket, ListChecks } from "lucide-react";
 import { tutorialParaibaDigitalContent as content } from "../content/tutorial/paraiba-digital";
 import { TutorialCartaData } from "../components/tutorial/TutorialCartaData";
 import acessarPlataformaIllustration from "../assets/tutorial/acessar-plataforma.png";
 import computer from "../assets/tutorial/computer.svg";
-import { ButtonLink } from "../components/ui/ButtonLink";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
+import { PageHeader } from "../components/ui/PageHeader";
 import { GuideStepper } from "../components/diagnostico/GuideStepper";
 import { withFluxo } from "../features/fluxo/fluxo";
 import { FlowStepBadge } from "../components/fluxo/StepBadge";
 import "../styles/tutorial.css";
+import { GuideFooter } from "../components/fluxo/GuideFooter";
+import { SubtopicNav } from "../components/ui/SubtopicNav";
+import { navegacaoEtapasContent } from "../content/fluxo/navegacao";
 
 const icons = [ListChecks, MonitorCog, ScanSearch, FilePlusCorner, ClipboardCheck, Rocket];
 
@@ -19,14 +22,8 @@ function readStep() {
   return value && /^[1-6]$/.test(value) ? Number(value) : 1;
 }
 
-function readReturnHref() {
-  const origin = new URLSearchParams(window.location.search).get("origem");
-  return origin === "guia" ? "/formulario-carta?origem=guia" : "/explorar-por-etapas";
-}
-
 export function TutorialParaibaDigitalPage() {
   const [number, setNumber] = useState(readStep);
-  const [returnHref, setReturnHref] = useState(readReturnHref);
   const heading = useRef<HTMLHeadingElement>(null);
   const explicitChange = useRef(false);
   const step = content.steps[number - 1];
@@ -38,7 +35,6 @@ export function TutorialParaibaDigitalPage() {
     const onPopState = () => {
       explicitChange.current = true;
       setNumber(readStep());
-      setReturnHref(readReturnHref());
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -75,30 +71,28 @@ export function TutorialParaibaDigitalPage() {
 
   return (
     <div className="tutorial-page">
-      <header className="tutorial-container tutorial-header">
+      <div className="page-container tutorial-header">
         <Breadcrumb path="/tutorial-paraiba-digital" />
-        {/* Same as every step page: stepper on the guide flow, "ETAPA 4" badge above the title on "Explorar por etapas". */}
-        <GuideStepper current="publicar" />
-        <FlowStepBadge step="publicar" />
-        <h1>{content.title}</h1>
-        <p>{content.description}</p>
-      </header>
-      <div className="tutorial-container tutorial-workspace">
+        {/* Same as every step page: stepper on the guide flow, "ETAPA 4" badge on "Explorar por etapas". */}
+        <GuideStepper current="publicar" /><FlowStepBadge step="publicar" />
+        <PageHeader eyebrow={content.eyebrow} title={content.title} description={content.description} />
+      </div>
+      <div className="page-container tutorial-workspace">
         <nav className="tutorial-sidebar" aria-label={content.progress.title}>
           <p>{content.progress.title}</p>
           <strong>{stepLabel}</strong>
-          <ol>
+          <ol className="step-list">
             {content.progress.navigation.map((item, index) => (
               <li key={item.id}>
-                <button type="button" aria-current={index + 1 === number ? "step" : undefined} onClick={() => navigate(index + 1)}>
-                  <span className={index + 1 < number ? "tutorial-step-number tutorial-step-number--past" : "tutorial-step-number"} aria-hidden="true">{index + 1 < number ? "✓" : index + 1}</span>
-                  {item.label}
+                <button type="button" className="step-list__item" aria-current={index + 1 === number ? "step" : undefined} onClick={() => navigate(index + 1)}>
+                  <span className={index + 1 < number ? "step-list__marker tutorial-step-number tutorial-step-number--past" : "step-list__marker tutorial-step-number"} aria-hidden="true">{index + 1 < number ? "✓" : index + 1}</span>
+                  <span className="step-list__label">{item.label}</span>
                 </button>
               </li>
             ))}
           </ol>
         </nav>
-        <section className="tutorial-panel" aria-labelledby="tutorial-step-title">
+        <section className="content-card tutorial-panel" aria-labelledby="tutorial-step-title">
           <div className="tutorial-progress-label"><span>{stepLabel}</span><span>{content.progress.completionLabelTemplate.replace("{percentage}", String(step.percentage))}</span></div>
           <progress max={100} value={step.percentage} aria-label={content.progress.title} />
           <h2 id="tutorial-step-title" ref={heading} tabIndex={-1}>
@@ -120,15 +114,18 @@ export function TutorialParaibaDigitalPage() {
             <div className="tutorial-preview-bar"><span aria-hidden="true">🔴 🟠 🟢</span><span>{step.platformPreview.title}</span></div>
             <div className="tutorial-preview-body"><img src={computer} alt="" /><h3>{step.platformPreview.title}</h3><p>{step.platformPreview.placeholder}</p></div>
           </section>}
-          <div className="tutorial-actions">
-            {number === 1 && <ButtonLink href={returnHref} variant="secondary" iconLeft={<ArrowLeft size={16} aria-hidden="true" />}>Voltar</ButtonLink>}
-            {step.actions.map(action =>
-              <button className={action.kind === "previous" ? "button-link button-link--secondary" : "tutorial-button"} key={action.kind} type="button"
-                onClick={() => action.kind === "finish" ? window.location.assign("/") : navigate(number + (action.kind === "previous" ? -1 : 1))}>
-                {action.kind === "previous" && <ArrowLeft size={16} aria-hidden="true" />}{action.label}{action.kind === "next" && <ArrowRight size={16} aria-hidden="true" />}
-              </button>)}
-          </div>
+          {/* Subtopic navigation: no "Voltar" on the first subtopic, so "Próxima etapa" stays alone on the right. */}
+          <SubtopicNav label={content.progress.title} actions={step.actions.map(action => ({
+            kind: action.kind === "previous" ? "back" : action.kind,
+            label: action.label,
+            onClick: () => action.kind === "finish" ? window.location.assign("/") : navigate(number + (action.kind === "previous" ? -1 : 1)),
+          }))} />
         </section>
+      </div>
+      {/* Below the tutorial: back to the previous page of the flow (not the previous tutorial step). */}
+      <div className="page-container">
+        <GuideFooter current="publicar" onFinish={() => window.location.assign("/")}
+          lockedHint={number < content.steps.length ? navegacaoEtapasContent.lockedHints.tutorial : undefined} />
       </div>
     </div>
   );

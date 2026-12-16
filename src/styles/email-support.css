@@ -1,6 +1,4 @@
 .email-support-page {
-  width: min(100% - 2.5rem, 70rem);
-  margin: 0 auto;
   padding-bottom: var(--space-12, 3rem);
 }
 
@@ -80,10 +78,8 @@
 .email-copy-control__status { min-height: 1.5em; margin: .5rem 0 0; color: var(--color-text-secondary, #495463); line-height: 1.5; }
 
 .email-support-guidance { max-width: 52rem; margin: var(--space-8, 2rem) 0; }
-.email-support-returns { display: flex; flex-wrap: wrap; gap: var(--space-3, .75rem); }
 
 @media (max-width: 38rem) {
-  .email-support-page { width: min(100% - 1.5rem, 70rem); }
   .email-support-card { grid-template-columns: 1fr; }
 }
 

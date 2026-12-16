@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ExploreStepCard } from "./ExploreStepCard";
 import { explorePageContent } from "../../content/pages/explorar-por-etapas";
 import helpCircle from "../../assets/explorar-por-etapas/help-circle.svg";
 import checkSquare from "../../assets/explorar-por-etapas/check-square.svg";
 import fileText from "../../assets/explorar-por-etapas/file-text.svg";
 import bookOpen from "../../assets/explorar-por-etapas/book-open.svg";
+import { BackArrow, ForwardArrow } from "../ui/NavArrow";
 
 const stepIcons = [helpCircle, checkSquare, fileText, bookOpen] as const;
 
@@ -47,8 +47,8 @@ export function ExploreStepsCarousel() {
       <div className="explore-carousel__header">
         <h2 id="explore-carousel-title" className="sr-only">Etapas do manual</h2>
         {!(edges.start && edges.end) && <div className="explore-carousel__controls" aria-label="Navegação das etapas">
-          <button type="button" aria-label="Etapa anterior" aria-controls="explore-carousel-track" disabled={edges.start} onClick={() => move(-1)}><ArrowLeft size={16} aria-hidden="true" /></button>
-          <button type="button" aria-label="Próxima etapa" aria-controls="explore-carousel-track" disabled={edges.end} onClick={() => move(1)}><ArrowRight size={16} aria-hidden="true" /></button>
+          <button type="button" aria-label="Etapa anterior" aria-controls="explore-carousel-track" disabled={edges.start} onClick={() => move(-1)}><BackArrow /></button>
+          <button type="button" aria-label="Próxima etapa" aria-controls="explore-carousel-track" disabled={edges.end} onClick={() => move(1)}><ForwardArrow /></button>
         </div>}
       </div>
       <p id="explore-carousel-help" className="sr-only">Use as setas do teclado ou os controles para explorar as quatro etapas. Em telas sensíveis ao toque, deslize para os lados.</p>

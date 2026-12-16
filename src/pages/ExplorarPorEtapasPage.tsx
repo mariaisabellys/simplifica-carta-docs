@@ -9,13 +9,13 @@ export function ExplorarPorEtapasPage() {
     <div className="explore-page">
       {/* Full-width gradient hero; the step cards below overlap its bottom edge. */}
       <header className="explore-hero">
-        <div className="explore-intro explore-container">
+        <div className="explore-intro page-container">
           <Breadcrumb path="/explorar-por-etapas" variant="on-dark" />
           <h1>{explorePageContent.introTitle}</h1>
           <p>{explorePageContent.description}</p>
         </div>
       </header>
-      <div className="explore-content explore-container">
+      <div className="explore-content page-container">
         <ExploreStepsCarousel />
         <CtaBanner
           id="explore-guide"
