@@ -1,5 +1,5 @@
 .site-main:has(.tutorial-page) { width: 100%; max-width: none; padding: 0 0 var(--space-20); background: var(--color-white); }
-.tutorial-page { --tutorial-muted: #566c88; --tutorial-cyan: #1B9E95; --tutorial-orange: #b94700; }
+.tutorial-page { --tutorial-muted: #566c88; --tutorial-cyan: var(--color-brand-teal); --tutorial-orange: #b94700; }
 /* Page header in the same pattern as the other internal pages ("Identificar um serviço"):
    white background, default breadcrumb, navy title, grey subtitle; guide stepper left-aligned below. */
 .tutorial-page { background: var(--color-white); }
@@ -32,10 +32,10 @@
 .tutorial-progress-label span:first-child { color: var(--tutorial-cyan); }
 .tutorial-panel progress { width: 100%; height: 8px; display: block; appearance: none; border: 0; border-radius: 20px; overflow: hidden; margin: 10px 0 32px; background: var(--color-neutral-200); }
 .tutorial-panel progress::-webkit-progress-bar { background: var(--color-neutral-200); }
-.tutorial-panel progress::-webkit-progress-value { background: #12b5d0; border-radius: 20px; }
-.tutorial-panel progress::-moz-progress-bar { background: #12b5d0; }
+.tutorial-panel progress::-webkit-progress-value { background: var(--color-cyan); border-radius: 20px; }
+.tutorial-panel progress::-moz-progress-bar { background: var(--color-cyan); }
 .tutorial-panel h2 { display: flex; align-items: center; gap: 12px; font-size: 1.8rem; margin-bottom: 24px; scroll-margin-top: 120px; }
-.tutorial-title-icon { display: grid; place-items: center; color: var(--color-brand-orange); background: var(--color-explore-step-2-soft); border-radius: var(--radius-md); padding: var(--space-2); flex: 0 0 40px; width: 40px; height: 40px; }
+.tutorial-title-icon { display: grid; place-items: center; color: var(--color-brand-orange); background: var(--color-orange-soft); border-radius: var(--radius-md); padding: var(--space-2); flex: 0 0 40px; width: 40px; height: 40px; }
 .tutorial-title-icon svg { width: 24px; height: 24px; }
 .tutorial-description { color: var(--tutorial-muted); line-height: 1.6; margin-bottom: 24px; }
 .tutorial-button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 12px 20px; min-height: 44px; background: var(--color-action-forward); border: 1px solid transparent; color: var(--color-white); border-radius: 8px; font-weight: 700; font-size: .875rem; cursor: pointer; text-decoration: none; }

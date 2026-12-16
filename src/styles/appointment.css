@@ -107,7 +107,7 @@
 
 .appointment-channel-entry__intro h2 {
   margin-bottom: var(--space-3);
-  color: var(--color-home-navy);
+  color: var(--color-navy);
   font-size: clamp(1.6rem, 3vw, 2.1rem);
 }
 
@@ -139,7 +139,7 @@
 
 .appointment-channel-card > svg { flex: 0 0 auto; color: #a94300; }
 .appointment-channel-card--email > svg { color: var(--color-brand-navy); }
-.appointment-channel-card h3 { margin: 0; color: var(--color-home-navy); font-size: 1.35rem; }
+.appointment-channel-card h3 { margin: 0; color: var(--color-navy); font-size: 1.35rem; }
 .appointment-channel-card > p { max-width: 30rem; margin: 0; color: var(--color-text-secondary); line-height: 1.55; }
 .appointment-channel-card__unavailable { margin-top: auto; padding: var(--space-3); color: var(--color-brand-navy); background: var(--color-warning-background); border-left: 3px solid var(--color-warning-border); border-radius: var(--radius-sm); text-align: left; }
 .appointment-channel-card__unavailable strong { display: block; margin-bottom: var(--space-1); }
@@ -256,7 +256,7 @@
 }
 
 .appointment-stage-card__heading h2,
-.appointment-recovery h2 { margin: 0 0 var(--space-2); color: var(--color-home-navy); font-size: clamp(1.4rem, 3vw, 1.8rem); }
+.appointment-recovery h2 { margin: 0 0 var(--space-2); color: var(--color-navy); font-size: clamp(1.4rem, 3vw, 1.8rem); }
 .appointment-stage-card__heading p:not(.eyebrow) { margin: 0; color: var(--color-text-secondary); }
 .appointment-stage-card__heading .eyebrow { margin-bottom: var(--space-2); color: #00758a; font-size: .75rem; font-weight: 700; text-transform: uppercase; }
 .appointment-text-button { display: inline-flex; flex: 0 0 auto; align-items: center; gap: var(--space-1); padding: var(--space-2); color: #8b3500; background: transparent; border: 0; cursor: pointer; font: inherit; font-weight: 700; text-align: right; text-decoration: underline; text-underline-offset: .15em; }
@@ -266,7 +266,7 @@
 .appointment-times { min-width: 0; padding: var(--space-5); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg, .75rem); }
 .appointment-calendar__heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
 .appointment-calendar__heading h3,
-.appointment-times h3 { margin: 0; color: var(--color-home-navy); font-size: 1rem; text-align: center; }
+.appointment-times h3 { margin: 0; color: var(--color-navy); font-size: 1rem; text-align: center; }
 .appointment-calendar__heading button { display: grid; width: 2.5rem; aspect-ratio: 1; place-items: center; color: var(--color-brand-navy); background: var(--color-neutral-50); border: 1px solid var(--color-border-default); border-radius: var(--radius-sm); cursor: pointer; }
 .appointment-calendar__heading button:disabled { cursor: not-allowed; opacity: .5; }
 .appointment-calendar__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-2) var(--space-1); }
@@ -314,7 +314,7 @@
 
 .appointment-result { display: grid; justify-items: center; gap: var(--space-4); max-width: 42rem; margin: 0 auto; text-align: center; }
 .appointment-result > svg { color: #00735f; }
-.appointment-result h2 { margin: 0; color: var(--color-home-navy); font-size: clamp(1.6rem, 3vw, 2rem); }
+.appointment-result h2 { margin: 0; color: var(--color-navy); font-size: clamp(1.6rem, 3vw, 2rem); }
 .appointment-result > p { margin: 0; color: var(--color-text-secondary); line-height: 1.6; }
 .appointment-result__reference { color: var(--color-brand-navy) !important; font-size: 1.1rem; }
 .appointment-result__summary { width: min(100%, 34rem); padding: var(--space-5); text-align: left; background: var(--color-neutral-50); border-radius: var(--radius-md); }

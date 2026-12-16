@@ -16,7 +16,6 @@
   --color-text-inverse: var(--color-white);
   --color-background-default: var(--color-white);
   --color-background-secondary: var(--color-neutral-50);
-  --color-background-brand: var(--color-brand-navy);
   --color-background-highlight: #eefaf9;
   --color-border-default: var(--color-neutral-200);
   --color-border-strong: var(--color-neutral-300);
@@ -27,10 +26,10 @@
   --color-badge-required-background: #fff3d1;
   --color-badge-required-text: #a05e03;
   --color-brand-orange-light: #FFF3E0;
-  /* Forward buttons ("Próxima etapa", "Continuar"…): the project orange #F97304 (--color-charter-orange);
+  /* Forward buttons ("Próxima etapa", "Continuar"…): the project orange #F97304 (--color-orange);
      hover a little darker. */
-  --color-action-forward: var(--color-charter-orange);
-  --color-action-forward-hover: color-mix(in srgb, var(--color-charter-orange) 85%, #000);
+  --color-action-forward: var(--color-orange);
+  --color-action-forward-hover: color-mix(in srgb, var(--color-orange) 85%, #000);
   --color-feedback-warning: #D97706;
   --color-warning-background: var(--color-brand-orange-light);
   --color-warning-border: var(--color-brand-orange);
@@ -80,20 +79,30 @@
   --color-guidance-border: #9ed8e0;
 
   /* Tip block ("Dica importante"): tints of the project cyan; dark cyan for the icon and label (contrast). */
-  --color-tip-accent: var(--color-explore-step-1);
-  --color-tip-background: color-mix(in srgb, var(--color-charter-cyan) 15%, var(--color-white));
+  --color-tip-accent: var(--color-cyan-dark);
+  --color-tip-background: color-mix(in srgb, var(--color-cyan) 15%, var(--color-white));
   --shadow-sm: 0 1px 2px rgba(11, 42, 74, 0.08);
 
-  --color-home-navy: #00395b;
+  /* Project palette: shared by every page (home, explore, diagnostic, charter, tutorial). */
+  --color-navy: #00395b;
+  --color-navy-medium: #0f3f67;
+  --color-navy-soft: #e2e8f0;
+  --color-cyan: #12b5d0;
+  --color-cyan-dark: #0088a5;
+  --color-cyan-soft: #e1ffff;
+  --color-orange: #f97304;
+  --color-orange-soft: #fff2e1;
+  --color-wine: #7B2D8B;
+  --color-wine-soft: #F7EDF9;
+  --color-blue-light: #8fbce5;
+  --color-text-muted: #666666;
+
   --color-home-footer: #002b45;
-  --color-home-cyan: #12b5d0;
   --color-home-orange: #ff760f;
   --color-home-secondary-action: #265174;
   --color-home-secondary-border: #3b6282;
-  --color-home-muted: #666666;
   --color-home-nav-muted: #848b96;
   --color-home-cta-background: #ffebd1;
-  --color-home-footer-muted: #8fbce5;
   --gradient-home-hero: linear-gradient(108deg, #033a5d 21%, #0f3e66 48%, #0388af 99%);
   --container-home: 1216px;
   /* Minimum side gutter of every page (the home page is the reference). */
@@ -103,16 +112,7 @@
   --color-explore-hero-start: #022b45;
   --color-explore-hero-middle: #094c6d;
   --color-explore-hero-end: #0e6c91;
-  --color-explore-breadcrumb: #8fbce5;
   --color-explore-muted: #475569;
-  --color-explore-step-1: #0088a5;
-  --color-explore-step-1-soft: #e1ffff;
-  --color-explore-step-2: #f97304;
-  --color-explore-step-2-soft: #fff2e1;
-  --color-explore-step-3: #0f3f67;
-  --color-explore-step-3-soft: #e2e8f0;
-  --color-explore-step-4: #7B2D8B;
-  --color-explore-step-4-soft: #F7EDF9;
   --radius-explore-card: 1.5rem;
   --radius-explore-icon: 1rem;
   --shadow-explore-card: 0 8px 12px rgba(15, 23, 42, 0.03);
@@ -120,20 +120,11 @@
   --container-wide: 1280px;
   --gradient-explore-hero: linear-gradient(90deg, var(--color-explore-hero-start), var(--color-explore-hero-middle) 50%, var(--color-explore-hero-end));
 
-  --color-charter-navy: #00395b;
   --color-charter-navy-alt: #0c326f;
-  --color-charter-cyan: #12b5d0;
-  --color-charter-orange: #f97304;
-  --color-charter-muted: #666666;
   --color-charter-cream-strong: rgba(255, 235, 209, 0.7);
   --color-charter-cream-soft: rgba(255, 235, 209, 0.57);
   --gradient-charter-foundations: linear-gradient(90deg, #033a5d, #0f3e66 50%, #0388af);
   --radius-charter-card: 1.25rem;
-  --color-diagnostic-navy: #0f3f67;
-  --color-diagnostic-heading: #00395b;
-  --color-diagnostic-cyan: #12b5d0;
-  --color-diagnostic-orange: #f97304;
-  --color-diagnostic-muted: #666666;
   --color-diagnostic-option-border: #bcc3ce;
   --shadow-diagnostic-card: 0 4px 4px rgba(0, 0, 0, 0.25);
   --radius-diagnostic-card: 1.25rem;
