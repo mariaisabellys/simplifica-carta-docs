@@ -294,7 +294,7 @@ export function FormularioCartaPage() {
         {languageReview ? <LanguageSummary review={languageReview} checklist={languageChecklist} explanationDrafts={explanationDrafts} setExplanationDrafts={setExplanationDrafts} answerChecklist={answerChecklist} focusTarget={focusLanguageTarget} confirmJargon={confirmJargon} /> : null}
         </main></LanguageReviewContext.Provider>
       </div>
-      <aside className="charter-live-preview" aria-labelledby={`form-preview-${part.id}-title`}><CartaPreview model={previewModel} idPrefix={`form-preview-${part.id}`} headingLevel={2} scrollable headerAction={<a className="carta-preview-card__action" href={withFluxo("/previa")}>Abrir prévia completa</a>} /></aside>
+      <aside className="charter-live-preview" aria-labelledby={`form-preview-${part.id}-title`}><CartaPreview model={previewModel} idPrefix={`form-preview-${part.id}`} headingLevel={2} scrollable headerAction={<a className="carta-preview-card__action" href={withFluxo("/previa")}>Baixar informações</a>} /></aside>
     </div>
     {/* Step navigation (below the whole form). Guide: locked until the Carta has no pending issue. */}
     <GuideFooter current="elaborar" lockedHint={currentIssues.length ? navegacaoEtapasContent.lockedHints.carta : undefined} />
