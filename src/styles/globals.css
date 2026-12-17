@@ -793,9 +793,14 @@ textarea {
 }
 
 .help-faq:focus {
+  outline: none;
+}
+
+.help-faq:focus {
   outline: 3px solid var(--help-action);
   outline-offset: var(--space-2);
 }
+
 
 .help-page__support .cta-banner__notice {
   margin-top: var(--space-2);
