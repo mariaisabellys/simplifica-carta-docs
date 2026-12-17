@@ -85,8 +85,8 @@ Não acrescentar cards/e-mail à FAQ.
 | Estado do atendimento | Título da seção de apoio | CTA e destino |
 | --- | --- | --- |
 | ativo | “Receba orientação da equipe de Serviços Digitais” | “Consultar atendimento ->” → supportDestinations["atendimento-agendado"] |
-| pendente ou pausado | “Consulte os canais de apoio” + aviso do atendimento | “Ver canais de apoio ->” → mesmo destino, que exibe orientações/cards |
-| inválido | “Consulte os canais de apoio” + aviso conservador | “Ver canais de apoio ->” → destino canônico existente |
+| pendente ou pausado | “Consulte os canais de apoio” + aviso do atendimento | “Agendar visita ->” → mesmo destino, que exibe orientações/cards |
+| inválido | “Consulte os canais de apoio” + aviso conservador | “Agendar visita ->” → destino canônico existente |
 
 Descrição geral de orientação pode ser preservada sem promessa de visita.
 CTA continua sendo navegação informativa mesmo com ambos indisponíveis:

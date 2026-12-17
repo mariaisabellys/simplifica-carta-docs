@@ -729,7 +729,7 @@ textarea {
 .help-page {
   --help-ink: var(--color-home-navy);
   --help-accent: #00758a;
-  --help-action: #a94300;
+  --help-action: #ff760f;
   min-width: 0;
   padding-bottom: var(--space-12);
 }
@@ -812,7 +812,9 @@ textarea {
 }
 
 .help-page__support .cta-banner__icon {
-  background: var(--help-action);
+  width: 4.5rem;
+  height: 4.5rem;
+  background: #ffa066;;
 }
 
 .help-page__support .button-link--primary {
@@ -821,7 +823,8 @@ textarea {
 
 .help-page__support .button-link--primary:hover,
 .help-page__support .button-link--primary:active {
-  background: #873600;
+  background: #ff760f;
+  filter: brightness(0.95);
 }
 
 .help-faq h2 {
@@ -883,11 +886,16 @@ textarea {
 
 .help-page__support.cta-banner {
   margin-top: var(--space-12);
+  padding: var(--space-8) var(--space-10);
+  gap: var(--space-8);
   background: var(--color-home-cta-background);
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: none;
 }
 
 .help-page__support .cta-banner__icon span {
-  font-size: 2rem;
+  font-size: 2.25rem;
   font-weight: 800;
 }
 

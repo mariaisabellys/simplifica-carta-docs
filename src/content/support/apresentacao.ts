@@ -55,7 +55,7 @@ export function resolveSupportPresentation(input: {
       title: appointmentActive ? "Receba orientação da equipe de Serviços Digitais" : "Consulte os canais de apoio",
       notice: appointment.status === "ativo" ? null : appointment.notice,
       action: {
-        label: appointmentActive ? "Consultar atendimento ->" : "Ver canais de apoio ->",
+        label: appointmentActive ? "Consultar atendimento ->" : "Agendar visita ->",
         href: input.destinations["atendimento-agendado"],
       },
     },
