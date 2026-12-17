@@ -796,7 +796,7 @@ textarea {
   outline: none;
 }
 
-.help-faq:focus {
+.help-faq:focus-visible {
   outline: 3px solid var(--help-action);
   outline-offset: var(--space-2);
 }
