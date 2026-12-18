@@ -1824,8 +1824,8 @@ h3 {
 /* Every marker has an outer ring (white gap + colored line), as in the reference. */
 .guide-stepper__marker { box-shadow: 0 0 0 3px var(--color-white), 0 0 0 4px var(--ring-color, var(--cinza-borda)); }
 /* Done: cyan circle with a white check, cyan ring and label. */
-.guide-stepper__step--done { color: var(--ciano-texto); }
-.guide-stepper__step--done .guide-stepper__marker { --ring-color: var(--ciano); color: var(--color-white); background: var(--ciano-texto); border-color: var(--ciano-texto); }
+.guide-stepper__step--done { color: var(--ciano); }
+.guide-stepper__step--done .guide-stepper__marker { --ring-color: var(--ciano); color: var(--color-white); background: var(--ciano); border-color: var(--ciano); }
 /* Current: orange (ring follows the same pattern). */
 .guide-stepper__step--current .guide-stepper__marker { --ring-color: var(--laranja); }
 /* Upcoming: grey circle with a white number and a navy ring. */
