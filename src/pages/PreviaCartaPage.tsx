@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { CartaPreview } from "../components/carta/CartaPreview";
 import { ExportCsvAction } from "../components/carta/ExportCsvAction";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
-import { PageHeader } from "../components/ui/PageHeader";
+import { PageHeader, highlightTitle } from "../components/ui/PageHeader";
 import { ButtonLink } from "../components/ui/ButtonLink";
 import { previaCartaContent } from "../content/pages/previa-carta";
 import { criarModeloPreviaCarta } from "../features/carta/carta.preview";
@@ -20,7 +20,7 @@ export function PreviaCartaPage() {
   const issues = useMemo(() => validarCartaObrigatoria(carta), [carta]);
   return <div className="preview-page"><div className="preview-page__container page-container">
     <Breadcrumb path="/previa" />
-    <PageHeader className="preview-page__header" eyebrow={previaCartaContent.eyebrow} title={previaCartaContent.title} description={previaCartaContent.description} />
+    <PageHeader className="preview-page__header" eyebrow={previaCartaContent.eyebrow} title={highlightTitle(previaCartaContent.title, previaCartaContent.titleHighlight)} description={previaCartaContent.description} />
     {model.hasContent && issues.length ? <aside className="preview-page__notice" aria-label="Resumo da revisão"><strong>{issues.length} pendência(s) estrutural(is)</strong><p>A prévia preserva os dados informados. Corrija os campos no formulário antes de exportar ou publicar.</p></aside> : null}
     {model.hasEmptyItems ? <aside className="preview-page__notice preview-page__notice--warning"><p>{previaCartaContent.emptyItemsWarning}</p></aside> : null}
     <CartaPreview model={model} idPrefix="page-preview" headingLevel={2} headerAction={<ExportCsvAction />} />

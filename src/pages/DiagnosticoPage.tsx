@@ -1,4 +1,4 @@
-import { CircleCheck } from "lucide-react";
+import { VerifiedCheck } from "../components/ui/VerifiedCheck";
 import { useEffect, useReducer, useRef } from "react";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
 import { PageHeader } from "../components/ui/PageHeader";
@@ -56,7 +56,7 @@ export function DiagnosticoPage() {
             <PageHeader titleId="diagnostic-title" eyebrow={diagnosticoContent.sectionLabel} title={<>Isso é mesmo um <span>serviço?</span></>} description={diagnosticoContent.description} />
             <ul className="diagnostic-highlights">
               {diagnosticoContent.highlights.map((item) => (
-                <li key={item}><CircleCheck size={20} aria-hidden="true" />{item}</li>
+                <li key={item}><VerifiedCheck size={20} />{item}</li>
               ))}
             </ul>
           </section>

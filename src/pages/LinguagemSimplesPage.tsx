@@ -3,6 +3,7 @@ import { Breadcrumb } from "../components/ui/Breadcrumb";
 import { plainLanguagePageContent as content } from "../content/pages/linguagem-simples";
 import { backLinkTo } from "../features/fluxo/fluxo";
 import { FooterNav } from "../components/ui/FooterNav";
+import { highlightTitle } from "../components/ui/PageHeader";
 
 export function LinguagemSimplesPage() {
   return (
@@ -11,7 +12,7 @@ export function LinguagemSimplesPage() {
 
       <header className="plain-language-header">
         <p className="eyebrow">{content.sectionLabel}</p>
-        <h1>{content.title}</h1>
+        <h1>{highlightTitle(content.title, content.titleHighlight)}</h1>
         <p>{content.description}</p>
       </header>
 

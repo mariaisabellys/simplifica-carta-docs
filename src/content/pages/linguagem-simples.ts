@@ -17,6 +17,8 @@ export type PlainLanguagePrinciple = {
 export const plainLanguagePageContent = {
   sectionLabel: "Escrita da Carta",
   title: "Linguagem simples",
+  /* Part of the title shown in the accent color. */
+  titleHighlight: "simples",
   description:
     "Linguagem simples é um jeito de escrever para que a pessoa encontre, entenda e use a informação já na primeira leitura.",
   why: {

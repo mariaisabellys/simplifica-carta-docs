@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, ChevronDown, CircleAlert, Plus, Sparkles, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, ChevronDown, CircleAlert, Plus, Sparkles, Trash2 } from "lucide-react";
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CartaPreview } from "../components/carta/CartaPreview";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
@@ -31,6 +31,8 @@ import { navegacaoEtapasContent } from "../content/fluxo/navegacao";
 const parts = charterFormPageContent.parts;
 /* Required items of an empty Carta: the total used by "x de y preenchidos". */
 const requiredFields = [...new Set(validarCartaObrigatoria(criarCartaServicoInicial()).map((item) => item.campo))];
+/* Parts with required fields: such a part shows a verde check in the part selector once none of them is pending. */
+const partsWithRequiredFields = new Set(validarCartaObrigatoria(criarCartaServicoInicial()).map((item) => item.partId));
 const REQUIRED_MESSAGE = "Campo obrigatório para concluir a Carta.";
 const LanguageReviewContext = createContext<LanguageReview | null>(null);
 const uid = () => typeof crypto !== "undefined" && "randomUUID" in crypto
@@ -269,13 +271,13 @@ export function FormularioCartaPage() {
             <span className="charter-progress__count">{filledCount} de {requiredFields.length} preenchidos</span>
             {currentIssues.length ? <button type="button" className="charter-progress__badge" aria-expanded={showPending} aria-controls="charter-pending" onClick={() => setPendingOpen(!showPending)}><CircleAlert size={14} aria-hidden="true" />{currentIssues.length} {currentIssues.length === 1 ? "pendência" : "pendências"}<ChevronDown size={14} aria-hidden="true" className="charter-progress__chevron" /></button> : <span className="charter-progress__badge charter-progress__badge--done">Sem pendências detectadas</span>}
           </div>
-          <div className="charter-progress__bar" role="progressbar" aria-label="Campos obrigatórios preenchidos" aria-valuemin={0} aria-valuemax={requiredFields.length} aria-valuenow={filledCount}><span style={{ width: `${(filledCount / requiredFields.length) * 100}%` }} /></div>
+          <div className={`charter-progress__bar${filledCount === requiredFields.length ? " is-complete" : ""}`} role="progressbar" aria-label="Campos obrigatórios preenchidos" aria-valuemin={0} aria-valuemax={requiredFields.length} aria-valuenow={filledCount}><span style={{ width: `${(filledCount / requiredFields.length) * 100}%` }} /></div>
         </section>
         {currentIssues.length ? <section id="charter-pending" className="charter-pending" aria-labelledby="charter-pending-title" hidden={!showPending}>
           <h2 id="charter-pending-title">{charterFormPageContent.progress.question}</h2>
           <ul>{currentIssues.map((item) => <li key={`${item.campo}-${item.targetId}`}><button type="button" onClick={() => focusIssue(item)}><span className="charter-pending__icon" aria-hidden="true">!</span><span><strong>{item.label}</strong><small>{item.mensagem === REQUIRED_MESSAGE ? "Obrigatório" : item.mensagem} · Clique para ir ao campo</small></span></button></li>)}</ul>
         </section> : null}
-        <nav className="charter-part-tabs" aria-label="Partes da Carta"><ol>{parts.map((item, index) => <li key={item.id}><button type="button" aria-current={item.id === partId ? "step" : undefined} className={item.id === partId ? "is-active" : ""} onClick={() => goToPart(item.id)}><span aria-hidden="true">{index + 1}</span>{item.shortTitle}</button></li>)}</ol></nav>
+        <nav className="charter-part-tabs" aria-label="Partes da Carta"><ol>{parts.map((item, index) => { const done = partsWithRequiredFields.has(item.id) && !currentIssues.some((issue) => issue.partId === item.id); return <li key={item.id}><button type="button" aria-current={item.id === partId ? "step" : undefined} className={[item.id === partId ? "is-active" : "", done ? "is-done" : ""].filter(Boolean).join(" ") || undefined} onClick={() => goToPart(item.id)}><span aria-hidden="true">{done ? <Check size={14} strokeWidth={3} /> : index + 1}</span>{item.shortTitle}{done ? <span className="sr-only"> (concluída)</span> : null}</button></li>; })}</ol></nav>
         <LanguageReviewContext.Provider value={languageReview}><main className="charter-form-content" onChangeCapture={handleEditorialChange} onBlurCapture={handleEditorialBlur}>
           <section className="charter-part-heading"><p className="eyebrow">Parte {partIndex + 1} de {parts.length}</p><h2 id="charter-part-title" tabIndex={-1}>{part.title}</h2><p>{part.description}</p></section>
         {partId === "about-service" ? <AboutService carta={carta} update={update} errorFor={errorFor} touch={markTouched} announce={announce} /> : null}
