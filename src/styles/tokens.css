@@ -1,40 +1,57 @@
 :root {
-  --color-brand-navy: #0b2a4a;
-  --color-brand-teal: #1b9e95;
-  --color-brand-orange: #f47920;
+  /* ===== Paleta do projeto =====
+     Regras de uso:
+     - Ciano é a cor protagonista: ícones, destaques, bordas, palavra do H1, barras de progresso.
+     - Laranja: só em botões de avançar para outra página. Fora de botões, só marcações: rótulo do cabeçalho,
+       item/passo atual e o box "Evite".
+     - Verde: positivo / concluído. Roxo: apoio, dicas e referência (e a Etapa 4). Amarelo: aviso. Vermelho: erro.
+     - Texto sobre amarelo (claro ou não) sempre --azul-escuro; o amarelo vai em bordas, barras e ícones.
+     - Nunca roxo, verde ou vermelho em botão de avançar. Roxo não vai em números/steppers, exceto na Etapa 4.
+     - Texto pequeno: --ciano-texto e --verde-texto, nunca --ciano ou --verde (sem contraste para texto).
+       --ciano-texto também é o fundo de elementos ciano com texto branco.
+     - Selos "ETAPA X" (lógica por etapa, proposital): 1 --ciano-texto, 2 --laranja, 3 --azul-escuro, 4 --roxo. */
+  --ciano: #12B5D0;
+  --ciano-texto: #0088A5;
+  --ciano-texto-hover: #007590; /* Hover de botões com fundo --ciano-texto. */
+  --ciano-claro: #F6FFFD;
+  --ciano-clarissimo: color-mix(in srgb, var(--ciano) 6%, #fff); /* Fundo de item concluído/ativo derivado do --ciano. */
+  --ciano-borda-clara: color-mix(in srgb, var(--ciano) 35%, #fff); /* Borda clara derivada do --ciano (box "Prefira"). */
+  --ciano-icone-fundo: #E1FFFF; /* Fundo do ícone do card da Etapa 1 em "Explorar por etapas". */
+  --azul-escuro: #00395B;
+  --azul-claro: #e2e8f0;
+  --laranja: #F97304;
+  --laranja-claro: #FFF2E1;
+  --laranja-clarissimo: color-mix(in srgb, var(--laranja) 6%, #fff); /* Fundo do box "Evite" em Organizar informações. */
+  --laranja-borda-clara: color-mix(in srgb, var(--laranja) 35%, #fff); /* Borda clara derivada do --laranja (box "Evite"). */
+  --verde: #1B9E95;
+  --verde-texto: #137A73;
+  --verde-claro: #E8F6F4;
+  --roxo: #7B2D8B;
+  --roxo-hover: #6A2678; /* Hover de botões com fundo --roxo. */
+  --roxo-claro: #F2EAF3; /* --roxo a 10% sobre branco. */
+  --amarelo: #F2C14E;
+  --amarelo-claro: #FDF6E3;
+  --vermelho: #D93636;
+  --vermelho-claro: #FDECEC;
+  /* Um cinza de texto secundário e um cinza de borda para todo o site. */
+  --cinza-texto: #5b6573;
+  --cinza-borda: #d8dee5;
+  --color-blue-light: #8fbce5;
+  /* Texto claro sobre fundos escuros (degradês). */
+  --color-text-on-dark: #e2f1ff;
+
+  /* Neutros de superfície. */
   --color-white: #ffffff;
   --color-neutral-50: #f8f9fa;
   --color-neutral-100: #edf1f5;
   --color-neutral-200: #e2e8ee;
-  --color-neutral-300: #cbd2d9;
-  --color-neutral-500: #6b7280;
-  --color-neutral-700: #374151;
   --color-neutral-900: #1a202c;
-
   --color-text-primary: var(--color-neutral-900);
-  --color-text-secondary: var(--color-neutral-700);
-  --color-text-inverse: var(--color-white);
   --color-background-default: var(--color-white);
-  --color-background-secondary: var(--color-neutral-50);
-  --color-background-brand: var(--color-brand-navy);
-  --color-background-highlight: #eefaf9;
-  --color-border-default: var(--color-neutral-200);
-  --color-border-strong: var(--color-neutral-300);
-  --color-action-primary: var(--color-brand-teal);
-  --color-action-secondary: var(--color-brand-navy);
-  --color-accent-default: var(--color-brand-orange);
-  --color-form-label: #1e293b;
-  --color-badge-required-background: #fff3d1;
-  --color-badge-required-text: #a05e03;
-  --color-brand-orange-light: #FFF3E0;
-  /* Forward buttons ("Próxima etapa", "Continuar"…): the project orange #F97304 (--color-charter-orange);
-     hover a little darker. */
-  --color-action-forward: var(--color-charter-orange);
-  --color-action-forward-hover: color-mix(in srgb, var(--color-charter-orange) 85%, #000);
-  --color-feedback-warning: #D97706;
-  --color-warning-background: var(--color-brand-orange-light);
-  --color-warning-border: var(--color-brand-orange);
-  --color-warning-text: var(--color-feedback-warning);
+
+  /* Botões de avançar ("Próxima etapa", "Próximo tópico", "Continuar"…): laranja; hover um pouco mais escuro. */
+  --color-action-forward: var(--laranja);
+  --color-action-forward-hover: color-mix(in srgb, var(--laranja) 85%, #000);
 
   --font-display: "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
@@ -75,44 +92,22 @@
   --radius-panel: 1rem;
   --radius-card: 0.75rem;
 
-  /* "Ver orientação" panel (Organizar informações, Elaborar a Carta). */
-  --color-guidance-background: #f6fffd;
+  /* Border of the "Ver orientação" panel (its background is --ciano-claro). */
   --color-guidance-border: #9ed8e0;
 
-  /* Tip block ("Dica importante"): tints of the project cyan; dark cyan for the icon and label (contrast). */
-  --color-tip-accent: var(--color-explore-step-1);
-  --color-tip-background: color-mix(in srgb, var(--color-charter-cyan) 15%, var(--color-white));
-  --shadow-sm: 0 1px 2px rgba(11, 42, 74, 0.08);
+  --shadow-sm: 0 1px 2px rgba(0, 57, 91, 0.08);
 
-  --color-home-navy: #00395b;
-  --color-home-footer: #002b45;
-  --color-home-cyan: #12b5d0;
-  --color-home-orange: #ff760f;
   --color-home-secondary-action: #265174;
   --color-home-secondary-border: #3b6282;
-  --color-home-muted: #666666;
-  --color-home-nav-muted: #848b96;
-  --color-home-cta-background: #ffebd1;
-  --color-home-footer-muted: #8fbce5;
-  --gradient-home-hero: linear-gradient(108deg, #033a5d 21%, #0f3e66 48%, #0388af 99%);
+  --gradient-home-hero: linear-gradient(108deg, var(--azul-escuro) 21%, #0f3e66 48%, #0388af 99%);
   --container-home: 1216px;
   /* Minimum side gutter of every page (the home page is the reference). */
   --page-gutter: 1rem;
   --radius-xl: 1.25rem;
 
-  --color-explore-hero-start: #022b45;
+  --color-explore-hero-start: var(--azul-escuro);
   --color-explore-hero-middle: #094c6d;
   --color-explore-hero-end: #0e6c91;
-  --color-explore-breadcrumb: #8fbce5;
-  --color-explore-muted: #475569;
-  --color-explore-step-1: #0088a5;
-  --color-explore-step-1-soft: #e1ffff;
-  --color-explore-step-2: #f97304;
-  --color-explore-step-2-soft: #fff2e1;
-  --color-explore-step-3: #0f3f67;
-  --color-explore-step-3-soft: #e2e8f0;
-  --color-explore-step-4: #7B2D8B;
-  --color-explore-step-4-soft: #F7EDF9;
   --radius-explore-card: 1.5rem;
   --radius-explore-icon: 1rem;
   --shadow-explore-card: 0 8px 12px rgba(15, 23, 42, 0.03);
@@ -120,21 +115,9 @@
   --container-wide: 1280px;
   --gradient-explore-hero: linear-gradient(90deg, var(--color-explore-hero-start), var(--color-explore-hero-middle) 50%, var(--color-explore-hero-end));
 
-  --color-charter-navy: #00395b;
-  --color-charter-navy-alt: #0c326f;
-  --color-charter-cyan: #12b5d0;
-  --color-charter-orange: #f97304;
-  --color-charter-muted: #666666;
   --color-charter-cream-strong: rgba(255, 235, 209, 0.7);
-  --color-charter-cream-soft: rgba(255, 235, 209, 0.57);
-  --gradient-charter-foundations: linear-gradient(90deg, #033a5d, #0f3e66 50%, #0388af);
+  --gradient-charter-foundations: linear-gradient(90deg, var(--azul-escuro), #0f3e66 50%, #0388af);
   --radius-charter-card: 1.25rem;
-  --color-diagnostic-navy: #0f3f67;
-  --color-diagnostic-heading: #00395b;
-  --color-diagnostic-cyan: #12b5d0;
-  --color-diagnostic-orange: #f97304;
-  --color-diagnostic-muted: #666666;
-  --color-diagnostic-option-border: #bcc3ce;
   --shadow-diagnostic-card: 0 4px 4px rgba(0, 0, 0, 0.25);
   --radius-diagnostic-card: 1.25rem;
 }

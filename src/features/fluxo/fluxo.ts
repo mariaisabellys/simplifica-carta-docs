@@ -23,7 +23,7 @@ export function withFluxo(href: string, fluxo: Fluxo = readFluxo()): string {
 export type GuideStepId = "identificar" | "organizar" | "elaborar" | "publicar";
 
 /* Step color, the same as the "Explorar por etapas" cards. */
-export type StepTone = "cyan" | "orange" | "navy" | "wine";
+export type StepTone = "cyan" | "orange" | "navy" | "roxo";
 
 export type GuideStep = {
   id: GuideStepId;
@@ -48,7 +48,7 @@ const allSteps: readonly GuideStep[] = [
   step("identificar", 1, "cyan", "Entenda", "Identificar", "/diagnostico"),
   step("organizar", 2, "orange", "Reúna", "Organizar", "/organizar-informacoes"),
   step("elaborar", 3, "navy", "Desenvolva", "Elaborar", "/formulario-carta"),
-  step("publicar", 4, "wine", "Conclua", "Publicar", "/tutorial-paraiba-digital", "/tutorial-paraiba-digital?etapa=1"),
+  step("publicar", 4, "roxo", "Conclua", "Publicar", "/tutorial-paraiba-digital", "/tutorial-paraiba-digital?etapa=1"),
 ];
 
 export function getStep(id: GuideStepId): GuideStep {

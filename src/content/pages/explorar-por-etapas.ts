@@ -4,7 +4,7 @@ export type ExploreStepId =
   | "elaborar-carta"
   | "tutorial-publicacao";
 
-export type ExploreStepTone = "cyan" | "orange" | "navy" | "wine";
+export type ExploreStepTone = "cyan" | "orange" | "navy" | "roxo";
 
 export type ExploreStepHref =
   | "/diagnostico"
@@ -61,7 +61,7 @@ export const explorePageContent = {
     {
       id: "tutorial-publicacao",
       number: 4,
-      tone: "wine",
+      tone: "roxo",
       title: "Tutorial de publicação",
       description:
         "Veja como cadastrar o serviço na plataforma oficial do Estado da Paraíba passo a passo acompanhado de dicas visuais e orientações.",

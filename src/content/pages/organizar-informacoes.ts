@@ -57,6 +57,8 @@ export const organizeInformationPageContent = {
     remainingOne: "Falta 1 informação para revisar",
     remainingMany: "Faltam {count} informações para revisar",
     remainingNone: "Todas as informações foram revisadas",
+    /* Compact progress panel (mobile): the current topic, after the counter. */
+    currentTopicLabel: "Tópico atual:",
   },
   /* Information card: status pill (unmarked / marked) and the example line. */
   card: {
@@ -122,7 +124,8 @@ export const organizeInformationPageContent = {
         "Pense em como as pessoas costumam procurar ou se referir ao serviço no dia a dia. O nome popular pode ser diferente do nome oficial.",
       ],
       avoid: "repetir o mesmo nome do serviço;",
-      prefer: "informar um termo realmente utilizado pelo público.",
+      /* A real example (the popular name of the CIN), not an instruction. */
+      prefer: "Nova identidade",
       example: [
         { label: "Nome do serviço:", value: "Emitir Carteira de Identidade Nacional (CIN)" },
         { label: "Nome popular:", value: "Nova identidade" },
@@ -145,7 +148,7 @@ export const organizeInformationPageContent = {
       avoid: "explicar procedimentos internos do órgão;",
       prefer: "apresentar a finalidade e o resultado do serviço.",
       example:
-        "“Solicite a segunda via do certificado do Ensino Médio para comprovar sua escolaridade em empregos, cursos ou concursos.”",
+        "Solicite a segunda via do certificado do Ensino Médio para comprovar sua escolaridade em empregos, cursos ou concursos.",
       tips: [
         "Vá direto ao objetivo do serviço;",
         "Evite repetir o nome;",
@@ -231,7 +234,7 @@ export const organizeInformationPageContent = {
       ],
       avoid: "repetir documentos, etapas, prazos ou outras informações já apresentadas;",
       prefer: "incluir somente conteúdos que complementam o entendimento do serviço.",
-      example: "“O serviço é regulamentado pela Resolução nº XXX/XXXX.”",
+      example: "O serviço é regulamentado pela Resolução nº XXX/XXXX.",
       tips: [
         "Use apenas quando houver informação complementar;",
         "Pode incluir legislação relacionada ao serviço;",
