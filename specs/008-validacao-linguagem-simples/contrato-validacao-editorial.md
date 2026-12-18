@@ -1,7 +1,7 @@
 # Contrato operacional da validação editorial
 
-Versão editorial `ls-pt-BR-v1` / mensagens `msg-pt-BR-v1`, aprovada em
-27/10/2026 por solicitação explícita do responsável pelo conteúdo do projeto.
+Versão editorial `ls-pt-BR-v2` / mensagens `msg-pt-BR-v2`, atualizada em
+16/12/2026 por solicitação explícita do responsável pelo conteúdo do projeto.
 Complementa a [spec](spec.md) e utiliza o
 [contrato único de contagem](../../docs/arquitetura/contrato-contagem-palavras.md).
 Não implementa motor, não homologa conteúdo jurídico/institucional nem altera a Carta.
@@ -55,7 +55,7 @@ ausência de todos os termos técnicos. N não exige frase, voz ou hierarquia.
 
 | Nº | ID editorial | Perfil | Aplicação/justificativa |
 | --- | --- | --- | --- |
-| 01 | `service-name` | N | Nome curto, não prosa. |
+| 01 | `service-name` | N + LS07 | Nome curto; LS03 e verbo de ação no infinitivo. |
 | 02 | `popular-name` | N | Nome alternativo, não prosa. |
 | 03 | `service-description` | P | Descrição; limite estrutural do campo inteiro permanece na 007. |
 | 04 | `category` | X | Catálogo fechado. |
@@ -132,6 +132,12 @@ ou texto agregado do CSV. Se não houver alvo textual aplicável, estado agregad
   informação principal deste campo?” Resposta sim/não/a revisar. Não gera nota
   automática; não confirma fato, prazo ou valor. Para adicionais, informação
   principal é a orientação complementar, não repetir o nome do serviço.
+- **LS07:** automática e exclusiva de `service-name`. A primeira palavra deve
+  ser verbo de ação reconhecido, no infinitivo e terminado em `ar`, `er` ou
+  `ir`. A terminação é necessária, mas não suficiente: “Mulher” e “Familiar”
+  não passam só pelo sufixo. Formas desconhecidas geram revisão, sem inferência
+  morfológica ampla. Correções seguras são sugestões aplicadas somente após
+  ação explícita. LS03 e seu checklist continuam necessários no mesmo campo.
 
 ## Validade, severidades e estados
 
@@ -165,7 +171,7 @@ mesmo sem guidance. “Continuar sem revisar” permite a ação, mas não resol
 Nenhum desses estados bloqueia edição, navegação, prévia, cópia ou CSV: só a
 validação estrutural da 007 controla suas próprias restrições.
 
-## Mensagens versionadas — aprovadas (`msg-pt-BR-v1`)
+## Mensagens versionadas — `msg-pt-BR-v2`
 
 | ID | Mensagem/template | Uso |
 | --- | --- | --- |
@@ -175,7 +181,7 @@ validação estrutural da 007 controla suas próprias restrições.
 | MSG04 | Revise “{term}”. Sugestão contextual: {suggestion}. Adapte a frase sem mudar seu sentido. | LS03 review |
 | MSG05 | Este trecho pode estar na voz passiva. Verifique se é possível dizer quem faz a ação. | LS04 guidance |
 | MSG06 | Considere falar diretamente com o cidadão ou usar uma orientação direta. | LS05 guidance |
-| MSG07 | A primeira frase apresenta a informação principal deste campo? | LS06 checklist |
+| MSG07 | A primeira frase já conta o que a pessoa precisa saber? | LS06 checklist; wording simplificado em msg-pt-BR-v3 |
 | MSG08 | Não encontramos ocorrências automáticas nas regras avaliadas. Conclua a revisão manual. | Automático sem ocorrência, checklist pendente |
 | MSG09 | Revisão editorial concluída para os textos avaliados. Isso não comprova completude ou aprovação da Carta. | Agregado aprovado |
 | MSG10 | Não foi possível concluir esta análise. Tente revisar novamente; você pode continuar preenchendo. | Falha |
@@ -183,17 +189,19 @@ validação estrutural da 007 controla suas próprias restrições.
 | MSG12 | O texto mudou. Revise novamente para atualizar o resultado. | Não analisado após edição |
 | MSG13 | Ainda há pontos para revisar. As sugestões não impedem continuar. | Review/checklist pendente |
 | MSG14 | Não há texto aplicável a esta revisão. | Não aplicável |
-| MSG15 | Há termos técnicos sem explicação clara neste campo? | LS03 manual: Não confirma ausência; Sim gera review |
-| MSG16 | A voz usada está adequada e deixa claro quem faz a ação? | LS04 manual |
-| MSG17 | O texto se dirige ao público de forma clara e adequada ao campo? | LS05 manual |
+| MSG15 | Tem alguma palavra difícil ou técnica sem explicação? | LS03 manual: Não confirma ausência; Sim gera review; wording simplificado em msg-pt-BR-v3 |
+| MSG16 | Dá para saber quem faz cada ação? | LS04 manual; wording simplificado em msg-pt-BR-v3 |
+| MSG17 | A pessoa que vai usar o serviço entende o que precisa fazer? | LS05 manual; wording simplificado em msg-pt-BR-v3 |
+| MSG18 | A primeira palavra do nome do serviço deve ser um verbo de ação no infinitivo, terminado em “ar”, “er” ou “ir”. | LS07 review |
+| MSG19 | Parabéns, o texto está em linguagem simples. | Sucesso local somente com regras atuais concluídas e sem review, pending, unknown ou error. |
 
 Razões MSG11 limitadas a códigos versionados: geometria indisponível, fonte
 carregando, segmentação indisponível, classificação pendente, catálogo
 indisponível, versão incompatível ou intervalo não mapeado. Não mostrar stack
 trace ou conteúdo sensível em logs.
-Placeholders são texto escapado; nunca HTML interpretado. V008-03 aprova as
-mensagens exatamente como registradas; mudança de texto exige `msg-pt-BR-v2`
-ou posterior e nova aprovação.
+Placeholders são texto escapado; nunca HTML interpretado. MSG01–MSG17 são
+preservadas; MSG18–MSG19 são adicionadas nesta revisão. Mudanças futuras exigem
+nova versão e aprovação.
 
 ## Medição de parágrafos
 
@@ -245,6 +253,7 @@ Se fonte falhar e fallback estabilizar, medir fallback real e registrar contexto
 | VE16 | Ignorar sugestão e copiar/exportar | Texto original intacto; bloqueios somente estruturais. |
 | VE17 | Revisão explícita por teclado/leitor | Anúncio único, resumo por ordem da Carta, abrir/focar alvo correto. |
 | VE18 | Catálogo ausente/versão incompatível ou segmentador indisponível | Inconclusivo para regra necessária; não usar legado silenciosamente. |
+| VE19 | “Solicitar documento” / “Solicitação de documento” / “Mulher cidadã” | Infinitivo de ação válido / review / review sem falso positivo pelo sufixo. |
 
 São resultados esperados, não testes executados nesta tarefa. A aprovação
 editorial do catálogo/copy é separada da implementação, homologação institucional

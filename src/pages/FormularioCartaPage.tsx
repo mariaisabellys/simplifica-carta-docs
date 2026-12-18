@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, Check, ChevronDown, CircleAlert, Plus, Sparkles, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, CheckCircle2, ChevronDown, CircleAlert, Plus, Trash2 } from "lucide-react";
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CartaPreview } from "../components/carta/CartaPreview";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
@@ -27,6 +27,7 @@ import { ForwardArrow } from "../components/ui/NavArrow";
 import { FooterNav } from "../components/ui/FooterNav";
 import { GuideFooter } from "../components/fluxo/GuideFooter";
 import { navegacaoEtapasContent } from "../content/fluxo/navegacao";
+import sparklesIcon from "../assets/formulario-carta/sparkles.svg";
 
 const parts = charterFormPageContent.parts;
 /* Required items of an empty Carta: the total used by "x de y preenchidos". */
@@ -34,7 +35,19 @@ const requiredFields = [...new Set(validarCartaObrigatoria(criarCartaServicoInic
 /* Parts with required fields: such a part shows a verde check in the part selector once none of them is pending. */
 const partsWithRequiredFields = new Set(validarCartaObrigatoria(criarCartaServicoInicial()).map((item) => item.partId));
 const REQUIRED_MESSAGE = "Campo obrigatório para concluir a Carta.";
-const LanguageReviewContext = createContext<LanguageReview | null>(null);
+type LanguageReviewContextValue = {
+  review: LanguageReview | null;
+  reviewedPaths: ReadonlySet<string>;
+  checklist: LanguageChecklist;
+  explanationDrafts: Record<string, string>;
+  answerChecklist: (fieldPath: string, key: keyof NonNullable<LanguageChecklist[string]>, answer: LanguageManualAnswer) => void;
+  setExplanationDraft: (occurrenceId: string, value: string) => void;
+  confirmJargon: (occurrence: LanguageOccurrence) => void;
+};
+const LanguageReviewContext = createContext<LanguageReviewContextValue>({
+  review: null, reviewedPaths: new Set(), checklist: {}, explanationDrafts: {},
+  answerChecklist: () => undefined, setExplanationDraft: () => undefined, confirmJargon: () => undefined,
+});
 const uid = () => typeof crypto !== "undefined" && "randomUUID" in crypto
   ? crypto.randomUUID()
   : `item-${Date.now()}-${Math.random().toString(16).slice(2)}`;
@@ -48,6 +61,7 @@ export function FormularioCartaPage() {
   const [partId, setPartId] = useState<CharterPartId>("about-service");
   const [touched, setTouched] = useState(() => new Set<string>());
   const [languageReview, setLanguageReview] = useState<LanguageReview | null>(null);
+  const [languageReviewedPaths, setLanguageReviewedPaths] = useState(() => new Set<string>());
   const [languageChecklist, setLanguageChecklist] = useState<LanguageChecklist>({});
   const [languageGeometry, setLanguageGeometry] = useState<LanguageGeometry>({});
   const [resolvedJargon, setResolvedJargon] = useState(() => new Set<string>());
@@ -130,11 +144,13 @@ export function FormularioCartaPage() {
   function runReview() {
     const result = reviewCarta();
     const geometry = collectMountedGeometry(languageGeometry);
-    setLanguageGeometry(geometry);
     const editorial = analyzeLanguage(languageChecklist, geometry, resolvedJargon);
+    setLanguageGeometry(geometry);
     setLanguageReview(editorial);
-    announce(editorial.message);
+    setLanguageReviewedPaths(new Set(editorial.targetReviews.map((target) => target.fieldPath)));
+    announce(`${result.status === "complete" ? "Informações obrigatórias concluídas." : result.status === "failed" ? "Não foi possível concluir a revisão estrutural." : "Ainda há informações obrigatórias para revisar."} ${editorial.message}`);
     if (result.issues.length) focusIssue(result.issues[0]);
+    else if (editorial.occurrences.length) focusLanguageTarget(editorial.targetReviews.find((target) => target.fieldPath === editorial.occurrences[0].fieldPath)!);
   }
 
   function analyzeLanguage(checklist = languageChecklist, geometry = languageGeometry, resolved = resolvedJargon) {
@@ -162,9 +178,13 @@ export function FormularioCartaPage() {
   function handleEditorialChange(event: FormEvent<HTMLElement>) {
     const match = editorialTargetFromEvent(event);
     if (!match) return;
-    setLanguageChecklist((current) => ({ ...current, [match.target.fieldPath]: undefined }));
+    setLanguageReviewedPaths((current) => {
+      const next = new Set(current);
+      next.delete(match.target.fieldPath);
+      return next;
+    });
     setLanguageGeometry((current) => ({ ...current, [match.target.fieldPath]: undefined }));
-    setResolvedJargon(new Set());
+    setLanguageChecklist((current) => ({ ...current, [match.target.fieldPath]: undefined }));
     setLanguageReview(criarRevisaoNaoAnalisada(revision + 1));
   }
 
@@ -175,6 +195,7 @@ export function FormularioCartaPage() {
     const geometry = measurement
       ? { ...languageGeometry, [match.target.fieldPath]: { text: match.control.value, ...measurement } }
       : languageGeometry;
+    setLanguageReviewedPaths((current) => new Set(current).add(match.target.fieldPath));
     setLanguageGeometry(geometry);
     setLanguageReview(analyzeLanguage(languageChecklist, geometry, resolvedJargon));
   }
@@ -277,8 +298,18 @@ export function FormularioCartaPage() {
           <h2 id="charter-pending-title">{charterFormPageContent.progress.question}</h2>
           <ul>{currentIssues.map((item) => <li key={`${item.campo}-${item.targetId}`}><button type="button" onClick={() => focusIssue(item)}><span className="charter-pending__icon" aria-hidden="true">!</span><span><strong>{item.label}</strong><small>{item.mensagem === REQUIRED_MESSAGE ? "Obrigatório" : item.mensagem} · Clique para ir ao campo</small></span></button></li>)}</ul>
         </section> : null}
+
         <nav className="charter-part-tabs" aria-label="Partes da Carta"><ol>{parts.map((item, index) => { const done = partsWithRequiredFields.has(item.id) && !currentIssues.some((issue) => issue.partId === item.id); return <li key={item.id}><button type="button" aria-current={item.id === partId ? "step" : undefined} className={[item.id === partId ? "is-active" : "", done ? "is-done" : ""].filter(Boolean).join(" ") || undefined} onClick={() => goToPart(item.id)}><span aria-hidden="true">{done ? <Check size={14} strokeWidth={3} /> : index + 1}</span>{item.shortTitle}{done ? <span className="sr-only"> (concluída)</span> : null}</button></li>; })}</ol></nav>
-        <LanguageReviewContext.Provider value={languageReview}><main className="charter-form-content" onChangeCapture={handleEditorialChange} onBlurCapture={handleEditorialBlur}>
+        <LanguageReviewContext.Provider value={{
+          review: languageReview,
+          reviewedPaths: languageReviewedPaths,
+          checklist: languageChecklist,
+          explanationDrafts,
+          answerChecklist,
+          setExplanationDraft: (occurrenceId, value) => setExplanationDrafts((current) => ({ ...current, [occurrenceId]: value })),
+          confirmJargon,
+        }}><main className="charter-form-content" onChangeCapture={handleEditorialChange} onBlurCapture={handleEditorialBlur}>
+
           <section className="charter-part-heading"><p className="eyebrow">Parte {partIndex + 1} de {parts.length}</p><h2 id="charter-part-title" tabIndex={-1}>{part.title}</h2><p>{part.description}</p></section>
         {partId === "about-service" ? <AboutService carta={carta} update={update} errorFor={errorFor} touch={markTouched} announce={announce} /> : null}
         {partId === "audience-requirements" ? <Audience carta={carta} update={update} errorFor={errorFor} touch={markTouched} addDocument={addDocument} removeDocument={removeDocument} /> : null}
@@ -293,7 +324,6 @@ export function FormularioCartaPage() {
               ? { onClick: () => goToPart(parts[partIndex + 1].id), label: "Continuar" }
               : { onClick: runReview, label: "Revisar Carta", arrow: false }} />
         {reviewIsCurrent ? <ReviewSummary review={review} ready={ready} focusIssue={focusIssue} /> : null}
-        {languageReview ? <LanguageSummary review={languageReview} checklist={languageChecklist} explanationDrafts={explanationDrafts} setExplanationDrafts={setExplanationDrafts} answerChecklist={answerChecklist} focusTarget={focusLanguageTarget} confirmJargon={confirmJargon} /> : null}
         </main></LanguageReviewContext.Provider>
       </div>
       <aside className="charter-live-preview" aria-labelledby={`form-preview-${part.id}-title`}><CartaPreview model={previewModel} idPrefix={`form-preview-${part.id}`} headingLevel={2} scrollable headerAction={<a className="carta-preview-card__action" href={withFluxo("/previa")}>Abrir prévia completa</a>} /></aside>
@@ -308,24 +338,55 @@ type FieldProps = { label: string; id: string; path: string; value: string; onCh
 
 function Field({ label, id, path, value, onChange, touch, issue, help, type = "text", guidance, guidanceNote, required, extra }: FieldProps) {
   const descriptionId = `${id}-description`;
-  const editorial = useContext(LanguageReviewContext)?.occurrences.filter((item) => item.fieldPath === path) ?? [];
+  const language = useContext(LanguageReviewContext);
+  const editorial = language.review?.occurrences.filter((item) => item.fieldPath === path) ?? [];
+  const targetReview = language.review?.targetReviews.find((item) => item.fieldPath === path && item.text === value);
+  const reviewed = language.review?.status !== "nao-analisado" && language.reviewedPaths.has(path) && !!targetReview;
   const editorialId = `${id}-editorial`;
-  const describedBy = [help || issue ? descriptionId : "", editorial.length ? editorialId : ""].filter(Boolean).join(" ") || undefined;
-  return <FieldShell label={label} htmlFor={id} guidance={guidance} guidanceNote={guidanceNote} required={required} filled={!!value.trim()} extra={extra}><input id={id} type={type} value={value} aria-required={required || undefined} onChange={(event) => onChange(event.target.value)} onBlur={() => touch(path)} aria-invalid={issue ? true : undefined} aria-describedby={describedBy} />{help || issue ? <small id={descriptionId} className={issue ? "charter-error" : undefined}>{issue?.mensagem ?? help}</small> : null}{editorial.length ? <EditorialMessages id={editorialId} occurrences={editorial} /> : null}</FieldShell>;
+  const describedBy = [help || issue ? descriptionId : "", reviewed ? editorialId : ""].filter(Boolean).join(" ") || undefined;
+  return <FieldShell label={label} htmlFor={id} guidance={guidance} guidanceNote={guidanceNote} required={required} filled={!!value.trim()} extra={extra}><input id={id} type={type} value={value} aria-required={required || undefined} onChange={(event) => onChange(event.target.value)} onBlur={() => touch(path)} aria-invalid={issue ? true : undefined} aria-describedby={describedBy} />{help || issue ? <small id={descriptionId} className={issue ? "charter-error" : undefined}>{issue?.mensagem ?? help}</small> : null}{reviewed ? <LanguageFieldFeedback id={editorialId} target={targetReview} occurrences={editorial} apply={(suggestion) => { onChange(suggestion); focusAfterRender(id); }} /> : null}</FieldShell>;
 }
 
 function TextArea(props: FieldProps) {
   const { label, id, path, value, onChange, touch, issue, help, guidance, guidanceNote, required, extra } = props;
   const descriptionId = `${id}-description`;
-  const editorial = useContext(LanguageReviewContext)?.occurrences.filter((item) => item.fieldPath === path) ?? [];
+  const language = useContext(LanguageReviewContext);
+  const editorial = language.review?.occurrences.filter((item) => item.fieldPath === path) ?? [];
+  const targetReview = language.review?.targetReviews.find((item) => item.fieldPath === path && item.text === value);
+  const reviewed = language.review?.status !== "nao-analisado" && language.reviewedPaths.has(path) && !!targetReview;
   const editorialId = `${id}-editorial`;
-  const describedBy = [help || issue ? descriptionId : "", editorial.length ? editorialId : ""].filter(Boolean).join(" ") || undefined;
-  return <FieldShell label={label} htmlFor={id} guidance={guidance} guidanceNote={guidanceNote} required={required} filled={!!value.trim()} extra={extra}><textarea id={id} value={value} aria-required={required || undefined} onChange={(event) => onChange(event.target.value)} onBlur={() => touch(path)} rows={5} aria-invalid={issue ? true : undefined} aria-describedby={describedBy} />{help || issue ? <small id={descriptionId} className={issue ? "charter-error" : undefined}>{issue?.mensagem ?? help}</small> : null}{editorial.length ? <EditorialMessages id={editorialId} occurrences={editorial} /> : null}</FieldShell>;
+  const describedBy = [help || issue ? descriptionId : "", reviewed ? editorialId : ""].filter(Boolean).join(" ") || undefined;
+  return <FieldShell label={label} htmlFor={id} guidance={guidance} guidanceNote={guidanceNote} required={required} filled={!!value.trim()} extra={extra}><textarea id={id} value={value} aria-required={required || undefined} onChange={(event) => onChange(event.target.value)} onBlur={() => touch(path)} rows={5} aria-invalid={issue ? true : undefined} aria-describedby={describedBy} />{help || issue ? <small id={descriptionId} className={issue ? "charter-error" : undefined}>{issue?.mensagem ?? help}</small> : null}{reviewed ? <LanguageFieldFeedback id={editorialId} target={targetReview} occurrences={editorial} apply={(suggestion) => { onChange(suggestion); focusAfterRender(id); }} /> : null}</FieldShell>;
 }
 
-function EditorialMessages({ id, occurrences }: { id: string; occurrences: readonly LanguageOccurrence[] }) {
-  return <span id={id} className="charter-editorial-messages">{occurrences.map((item) => <small key={item.id}>{item.message}</small>)}</span>;
+function LanguageFieldFeedback({ id, target, occurrences, apply }: { id: string; target: LanguageTargetReview; occurrences: readonly LanguageOccurrence[]; apply: (suggestion: string) => void }) {
+  const language = useContext(LanguageReviewContext);
+  const answers = language.checklist[target.fieldPath] ?? {};
+  const prose = target.ruleResults.some(({ ruleId }) => ruleId === "information-hierarchy");
+  const suggestion = target.definitionId === "service-name" && target.ruleResults.some(({ ruleId, status }) => ruleId === "service-name-action" && status === "review") ? sugerirNomeServico(target.text) : null;
+  const unresolved = target.ruleResults.some(({ status }) => status === "review" || status === "pending" || status === "unknown" || status === "error");
+  const success = !unresolved && occurrences.length === 0;
+  if (success) return <div id={id} className="field-suggestion field-suggestion--success" role="status">
+    <p className="field-suggestion__title"><CheckCircle2 size={16} aria-hidden="true" />{languageMessages.fieldApproved}</p>
+  </div>;
+  const unknown = target.ruleResults.find(({ status }) => status === "unknown");
+  return <div id={id} className="field-suggestion" role="status">
+    <p className="field-suggestion__title"><img src={sparklesIcon} alt="" />Sugestão de melhoria</p>
+    {unknown ? <p>{languageMessages.inconclusive(unknown.reason ?? "geometria indisponível")}</p> : occurrences.length === 0 ? <p>{target.ruleResults.some(({ status }) => status === "review") ? languageMessages.review : languageMessages.noAutomaticOccurrence}</p> : null}
+    {occurrences.length ? <ul className="field-suggestion__messages">{occurrences.map((item) => <li key={item.id}>{item.message}{item.excerpt ? <span className="field-suggestion__value"><span className="sr-only">Trecho que precisa de revisão: </span>{item.excerpt}</span> : null}</li>)}</ul> : null}
+    {suggestion ? <p className="field-suggestion__value"><span className="sr-only">Sugestão: </span>{suggestion}</p> : null}
+    <div className="field-suggestion__actions">{suggestion ? <button type="button" className="field-suggestion__apply" onClick={() => apply(suggestion)}>Aplicar sugestão</button> : null}<a href={withFluxo("/linguagem-simples")}>Ver mais sobre Linguagem simples<ForwardArrow /></a></div>
+    {occurrences.filter(({ ruleId }) => ruleId === "unexplained-jargon").map((item) => <div className="charter-language-explanation" key={`explanation-${item.id}`}><label htmlFor={`explanation-${safeDomId(item.id)}`}>Trecho que explica o termo</label><input id={`explanation-${safeDomId(item.id)}`} value={language.explanationDrafts[item.id] ?? ""} onChange={(event) => language.setExplanationDraft(item.id, event.target.value)} /><button type="button" className="button-link button-link--outline-navy" onClick={() => language.confirmJargon(item)}>Confirmar explicação</button></div>)}
+    <ChecklistQuestion name={`${target.targetId}-jargon`} question={languageMessages.otherJargon} value={answers.otherJargon} onChange={(answer) => language.answerChecklist(target.fieldPath, "otherJargon", answer)} />
+    {prose ? <><ChecklistQuestion name={`${target.targetId}-voice`} question={languageMessages.activeVoice} value={answers.activeVoice} onChange={(answer) => language.answerChecklist(target.fieldPath, "activeVoice", answer)} /><ChecklistQuestion name={`${target.targetId}-address`} question={languageMessages.clearAddress} value={answers.directAddress} onChange={(answer) => language.answerChecklist(target.fieldPath, "directAddress", answer)} /><ChecklistQuestion name={`${target.targetId}-hierarchy`} question={languageMessages.hierarchy} value={answers.hierarchy} onChange={(answer) => language.answerChecklist(target.fieldPath, "hierarchy", answer)} /></> : null}
+  </div>;
 }
+
+function ChecklistQuestion({ name, question, value, onChange }: { name: string; question: string; value?: LanguageManualAnswer; onChange: (answer: LanguageManualAnswer) => void }) {
+  return <fieldset className="charter-language-question"><legend>{question}</legend><div>{(["sim", "nao", "revisar"] as const).map((answer) => <label key={answer}><input type="radio" name={name} checked={value === answer} onChange={() => onChange(answer)} />{answer === "sim" ? "Sim" : answer === "nao" ? "Não" : "A revisar"}</label>)}</div></fieldset>;
+}
+
+function safeDomId(value: string) { return value.replace(/[^a-zA-Z0-9_-]/g, "-"); }
 
 /* Per-field guidance. Content comes from "Organizar informações" (organizeInformationPageContent),
    the same data source as that page, so the text is not duplicated. */
@@ -359,23 +420,10 @@ function FieldShell({ label, htmlFor, guidance, guidanceNote, required, filled, 
   return <div className="charter-field"><span className="charter-field__label-row"><span className="charter-field__label"><label htmlFor={htmlFor}>{label}{required ? <><span className="charter-field__required" aria-hidden="true"> *</span><span className="sr-only"> (obrigatório)</span></> : null}</label><FieldStatus required={required} filled={filled} /></span>{toggle}</span>{children}{extra}{panel}</div>;
 }
 
-/* "Sugestão de melhoria" for the service name (see carta.suggestions). The live region is always
-   rendered so screen readers hear the suggestion when it appears. */
-function NameSuggestion({ value, apply }: { value: string; apply: (suggestion: string) => void }) {
-  const suggestion = sugerirNomeServico(value);
-  const show = suggestion !== null && suggestion !== value.trim();
-  return <div aria-live="polite">{show ? <div className="field-suggestion">
-    <p className="field-suggestion__title"><Sparkles size={16} aria-hidden="true" />Sugestão de melhoria</p>
-    <p>{languageMessages.serviceNameInfinitive}</p>
-    <p className="field-suggestion__value"><span className="sr-only">Sugestão: </span>{suggestion}</p>
-    <div className="field-suggestion__actions"><button type="button" className="field-suggestion__apply" onClick={() => apply(suggestion!)}>Aplicar sugestão</button><a href={withFluxo("/linguagem-simples")}>Ver mais sobre Linguagem simples<ForwardArrow /></a></div>
-  </div> : null}</div>;
-}
-
 function AboutService({ carta, update, errorFor, touch, announce }: CommonPartProps & { announce: (message: string) => void }) {
   const subcategories = carta.sobreServico.categoria ? subcategoriasPorCategoria[carta.sobreServico.categoria] : [];
   return <div className="charter-card-grid">
-    <Field label="Nome do serviço" id="carta-service-name" path="sobreServico.nome" value={carta.sobreServico.nome} onChange={(value) => update((next) => { next.sobreServico.nome = value; })} touch={touch} issue={errorFor("sobreServico.nome")} guidance="service-name" required extra={<NameSuggestion value={carta.sobreServico.nome} apply={(suggestion) => { update((next) => { next.sobreServico.nome = suggestion; }); announce("Sugestão aplicada ao nome do serviço."); document.getElementById("carta-service-name")?.focus(); }} />} />
+    <Field label="Nome do serviço" id="carta-service-name" path="sobreServico.nome" value={carta.sobreServico.nome} onChange={(value) => update((next) => { next.sobreServico.nome = value; })} touch={touch} issue={errorFor("sobreServico.nome")} guidance="service-name" required />
     <Field label="Nome popular" id="carta-popular-name" path="sobreServico.nomePopular" value={carta.sobreServico.nomePopular} onChange={(value) => update((next) => { next.sobreServico.nomePopular = value; })} touch={touch} guidance="popular-name" />
     <TextArea label="O que é o serviço" id="carta-service-description" path="sobreServico.descricao" value={carta.sobreServico.descricao} onChange={(value) => update((next) => { next.sobreServico.descricao = value; })} touch={touch} issue={errorFor("sobreServico.descricao")} help="Use até 20 palavras significativas em toda a descrição." guidance="service-description" required />
     <FieldShell label="Categoria" htmlFor="carta-category" guidance="category" required filled={!!carta.sobreServico.categoria}><select id="carta-category" aria-required="true" value={carta.sobreServico.categoria ?? ""} onBlur={() => touch("sobreServico.categoria")} aria-invalid={errorFor("sobreServico.categoria") ? true : undefined} onChange={(event) => { const value = (event.target.value || null) as CartaServico["sobreServico"]["categoria"]; const cleared = !!carta.sobreServico.subcategoria; update((next) => selecionarCategoria(next, value)); if (cleared) announce("A subcategoria foi limpa porque a categoria mudou."); }}><option value="">Selecione</option>{categoriasServico.map((item) => <option key={item}>{item}</option>)}</select>{errorFor("sobreServico.categoria") ? <small className="charter-error">{errorFor("sobreServico.categoria")!.mensagem}</small> : null}</FieldShell>
@@ -424,36 +472,3 @@ function StorageNotice({ mode, status, replace }: { mode: "session" | "memory-on
 function ReviewSummary({ review, ready, focusIssue }: { review: NonNullable<ReturnType<typeof useCartaSession>["review"]>; ready: boolean; focusIssue: (issue: ValidacaoCarta) => void }) {
   return <section className={`charter-review ${ready ? "is-complete" : "has-issues"}`} aria-live="polite"><h3>{review.status === "failed" ? "Não foi possível concluir a revisão" : ready ? "Informações obrigatórias concluídas" : "Ainda há informações para revisar"}</h3>{review.status === "failed" ? <p>Tente revisar novamente. A Carta continua disponível para edição.</p> : review.issues.length ? <ol>{review.issues.map((item) => <li key={`${item.campo}-${item.mensagem}`}><button type="button" onClick={() => focusIssue(item)}><strong>{item.label}:</strong> {item.mensagem}</button></li>)}</ol> : <p>A estrutura está completa no snapshot atual. Isso não representa aprovação institucional nem publicação automática.</p>}<div className="charter-review__actions"><ButtonLink href={withFluxo("/previa")} variant="outline-navy">Conferir prévia</ButtonLink><ButtonLink href={withFluxo(charterFormPageContent.completion.action.href)} variant={ready ? "primary" : "secondary"} iconRight={<ForwardArrow />}>{ready ? "Ver tutorial de publicação" : "Consultar tutorial com dados parciais"}</ButtonLink></div></section>;
 }
-
-type LanguageSummaryProps = {
-  review: LanguageReview;
-  checklist: LanguageChecklist;
-  explanationDrafts: Record<string, string>;
-  setExplanationDrafts: (value: Record<string, string>) => void;
-  answerChecklist: (fieldPath: string, key: keyof NonNullable<LanguageChecklist[string]>, answer: LanguageManualAnswer) => void;
-  focusTarget: (target: LanguageTargetReview) => void;
-  confirmJargon: (occurrence: LanguageOccurrence) => void;
-};
-
-function LanguageSummary({ review, checklist, explanationDrafts, setExplanationDrafts, answerChecklist, focusTarget, confirmJargon }: LanguageSummaryProps) {
-  return <section className={`charter-language-review ${review.status === "aprovado" ? "is-complete" : "has-guidance"}`} aria-labelledby="language-review-title">
-    <h3 id="language-review-title">Revisão em linguagem simples</h3><p><strong>Estado:</strong> {review.status.replaceAll("-", " ")}.</p><p>{review.message}</p>
-    {review.targetReviews.map((target) => {
-      const answers = checklist[target.fieldPath] ?? {};
-      const prose = target.ruleResults.some(({ ruleId }) => ruleId === "information-hierarchy");
-      const occurrences = review.occurrences.filter((item) => item.fieldPath === target.fieldPath);
-      return <article className="charter-language-target" key={target.fieldPath}><h4><button type="button" onClick={() => focusTarget(target)}>{target.label}</button></h4>
-        {occurrences.length ? <ul>{occurrences.map((item) => <li key={item.id}><button type="button" className="charter-language-focus" onClick={() => focusTarget(target)}>{item.message}</button>{item.excerpt ? <blockquote>{item.excerpt}</blockquote> : null}{item.ruleId === "unexplained-jargon" ? <div className="charter-language-explanation"><label htmlFor={`explanation-${safeDomId(item.id)}`}>Trecho que explica o termo</label><input id={`explanation-${safeDomId(item.id)}`} value={explanationDrafts[item.id] ?? ""} onChange={(event) => setExplanationDrafts({ ...explanationDrafts, [item.id]: event.target.value })} /><button type="button" className="button-link button-link--outline-navy" onClick={() => confirmJargon(item)}>Confirmar explicação</button></div> : null}</li>)}</ul> : null}
-        <ChecklistQuestion name={`${target.targetId}-jargon`} question={languageMessages.otherJargon} value={answers.otherJargon} onChange={(answer) => answerChecklist(target.fieldPath, "otherJargon", answer)} />
-        {prose ? <><ChecklistQuestion name={`${target.targetId}-voice`} question={languageMessages.activeVoice} value={answers.activeVoice} onChange={(answer) => answerChecklist(target.fieldPath, "activeVoice", answer)} /><ChecklistQuestion name={`${target.targetId}-address`} question={languageMessages.clearAddress} value={answers.directAddress} onChange={(answer) => answerChecklist(target.fieldPath, "directAddress", answer)} /><ChecklistQuestion name={`${target.targetId}-hierarchy`} question={languageMessages.hierarchy} value={answers.hierarchy} onChange={(answer) => answerChecklist(target.fieldPath, "hierarchy", answer)} /></> : null}
-      </article>;
-    })}
-    <small>Esta orientação editorial não altera o texto nem bloqueia prévia, navegação, cópia ou exportação.</small>
-  </section>;
-}
-
-function ChecklistQuestion({ name, question, value, onChange }: { name: string; question: string; value?: LanguageManualAnswer; onChange: (answer: LanguageManualAnswer) => void }) {
-  return <fieldset className="charter-language-question"><legend>{question}</legend><div>{(["sim", "nao", "revisar"] as const).map((answer) => <label key={answer}><input type="radio" name={name} checked={value === answer} onChange={() => onChange(answer)} />{answer === "sim" ? "Sim" : answer === "nao" ? "Não" : "A revisar"}</label>)}</div></fieldset>;
-}
-
-function safeDomId(value: string) { return value.replace(/[^a-zA-Z0-9_-]/g, "-"); }
