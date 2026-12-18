@@ -14,11 +14,15 @@
   --ciano-texto: #0088A5;
   --ciano-texto-hover: #007590; /* Hover de botões com fundo --ciano-texto. */
   --ciano-claro: #F6FFFD;
+  --ciano-clarissimo: color-mix(in srgb, var(--ciano) 6%, #fff); /* Fundo de item concluído/ativo derivado do --ciano. */
+  --ciano-borda-clara: color-mix(in srgb, var(--ciano) 35%, #fff); /* Borda clara derivada do --ciano (box "Prefira"). */
   --ciano-icone-fundo: #E1FFFF; /* Fundo do ícone do card da Etapa 1 em "Explorar por etapas". */
   --azul-escuro: #00395B;
   --azul-claro: #e2e8f0;
   --laranja: #F97304;
   --laranja-claro: #FFF2E1;
+  --laranja-clarissimo: color-mix(in srgb, var(--laranja) 6%, #fff); /* Fundo do box "Evite" em Organizar informações. */
+  --laranja-borda-clara: color-mix(in srgb, var(--laranja) 35%, #fff); /* Borda clara derivada do --laranja (box "Evite"). */
   --verde: #1B9E95;
   --verde-texto: #137A73;
   --verde-claro: #E8F6F4;
@@ -88,7 +92,7 @@
   --radius-panel: 1rem;
   --radius-card: 0.75rem;
 
-  /* Dashed border of the "Ver orientação" panel (its background is --ciano-claro). */
+  /* Border of the "Ver orientação" panel (its background is --ciano-claro). */
   --color-guidance-border: #9ed8e0;
 
   --shadow-sm: 0 1px 2px rgba(0, 57, 91, 0.08);

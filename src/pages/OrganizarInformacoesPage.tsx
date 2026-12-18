@@ -1,4 +1,4 @@
-import { BookOpen, Check, ChevronDown, CircleHelp, FileText, Info, Layers } from "lucide-react";
+import { BookOpen, Check, ChevronDown, FileText, Info, Layers } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
 import { PageHeader } from "../components/ui/PageHeader";
@@ -6,7 +6,6 @@ import { VerifiedCheck } from "../components/ui/VerifiedCheck";
 import { GuideStepper } from "../components/diagnostico/GuideStepper";
 import { FlowStepBadge } from "../components/fluxo/StepBadge";
 import { organizeInformationPageContent, type PreparationTopicId } from "../content/pages/organizar-informacoes";
-import { mainNavigation } from "../content/navigation";
 import { GuideFooter } from "../components/fluxo/GuideFooter";
 import { SubtopicNav, type SubtopicNavAction } from "../components/ui/SubtopicNav";
 import { GuidancePanel, GuidanceToggle } from "../components/orientacao/GuidancePanel";
@@ -14,8 +13,6 @@ import { GuidancePanel, GuidanceToggle } from "../components/orientacao/Guidance
 /* Icon of each topic in the "Tópicos" list (colour per topic in globals.css, .organize-topic--<id>). */
 const topicIcons = { "about-service": FileText, requirements: BookOpen, "service-flow": Layers } as const satisfies Record<PreparationTopicId, unknown>;
 
-/* "Preciso de ajuda": the same link (text and destination) as the navbar's. */
-const helpLink = mainNavigation.find((item) => item.kind === "help")!;
 
 /* Status of a topic in the list: none marked, some marked, all marked. */
 type TopicStatus = "pending" | "partial" | "done";
@@ -111,13 +108,12 @@ export function OrganizarInformacoesPage() {
           })}</div>
           <SubtopicNav label={organizeInformationPageContent.topicsLabel} actions={topicActions} />
         </section>
-        <aside className="organize-tip" aria-labelledby="organize-tip-title">
-          <span className="organize-tip__icon" aria-hidden="true"><Info size={20} strokeWidth={2.5} /></span>
-          <div className="organize-tip__copy">
-            <p className="organize-tip__label">{tip.label}</p>
-            <p className="organize-tip__title" id="organize-tip-title">{tip.title}</p>
-            <p className="organize-tip__text">{tip.text}</p>
-            <a className="organize-tip__help" href={helpLink.href}><CircleHelp size={16} aria-hidden="true" />{helpLink.label}</a>
+        <aside className="cta-banner cta-banner--ciano organize-tip" aria-labelledby="organize-tip-title">
+          <span className="cta-banner__icon" aria-hidden="true"><Info size={20} strokeWidth={2.5} /></span>
+          <div className="cta-banner__content organize-tip__copy">
+            <p className="cta-banner__label organize-tip__label">{tip.label}</p>
+            <p className="cta-banner__title" id="organize-tip-title">{tip.title}</p>
+            <p>{tip.text}</p>
           </div>
         </aside>
       </main>

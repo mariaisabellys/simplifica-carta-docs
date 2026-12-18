@@ -711,18 +711,32 @@ textarea {
   height: var(--space-8);
 }
 
+/* Small uppercase label in the card's colour (laranja; the ciano variant uses ciano). */
 .cta-banner .cta-banner__label {
   margin-bottom: var(--space-2);
-  color: var(--azul-escuro);
+  color: var(--laranja);
+  text-transform: uppercase;
   font-size: 0.75rem;
   font-weight: 750;
 }
 
-.cta-banner h2 {
+/* .cta-banner__title: the same title as a <p> (when the card's title is not a heading). */
+.cta-banner h2,
+.cta-banner .cta-banner__title {
   margin-bottom: var(--space-2);
   color: var(--azul-escuro);
   font-size: 1.25rem;
+  font-weight: 700;
   line-height: 1.3;
+}
+
+/* Ciano variant ("Dica importante" in Organizar informações): only the colours change. */
+.cta-banner--ciano {
+  background: var(--ciano-clarissimo);
+}
+
+.cta-banner--ciano .cta-banner__icon {
+  background: var(--ciano);
 }
 
 .cta-banner .button-link--primary {
@@ -1071,8 +1085,8 @@ textarea {
 }
 
 /* Shared outer ring of the ciano circles (home process steps, list checks <VerifiedCheck>): white gap, then a thin
-   azul-escuro ring, drawn outside the circle. Each use may shrink it with --anel-espaco / --anel-largura. */
-.anel-azul-escuro { box-shadow: 0 0 0 var(--anel-espaco, 3px) var(--color-white), 0 0 0 calc(var(--anel-espaco, 3px) + var(--anel-largura, 2px)) var(--azul-escuro); }
+   azul-escuro ring, drawn outside the circle. Each use may shrink it with --anel-espaco / --anel-largura and recolour it with --anel-cor. */
+.anel-azul-escuro { box-shadow: 0 0 0 var(--anel-espaco, 3px) var(--color-white), 0 0 0 calc(var(--anel-espaco, 3px) + var(--anel-largura, 2px)) var(--anel-cor, var(--azul-escuro)); }
 
 .process-step__number {
   position: relative;
@@ -1129,10 +1143,6 @@ textarea {
 /* On the home page the banner follows the process section, which already has bottom padding. */
 .home-cta .cta-banner {
   margin-top: 0;
-}
-
-.cta-banner--home .cta-banner__label {
-  text-transform: uppercase;
 }
 
 .site-footer--expanded {
@@ -1567,24 +1577,28 @@ h3 {
 .organize-progress__remaining { margin: 0; color: var(--cinza-texto); font-size: .875rem; line-height: 1.45; }
 /* "Tópicos": thin grey line above, small uppercase label, one row per topic (icon | name | status). */
 .organize-topics { margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--cinza-borda); }
-.organize-topics__title { margin: 0 0 var(--space-3); color: var(--cinza-texto); font-size: .8125rem; font-weight: 700; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; }
+/* Same as the "Preparação da Carta" label (.organize-progress__label). */
+.organize-topics__title { margin: 0 0 var(--space-3); color: var(--azul-escuro); font-size: .8125rem; font-weight: 700; letter-spacing: .08em; line-height: 1.3; text-transform: uppercase; }
 /* Topics use the tutorial's step list (.step-list): icon in the number's place, status on the right. */
 .organize-topic__status { flex-shrink: 0; margin-left: auto; }
 .organize-topic__icon { flex-shrink: 0; }
-.organize-topic--about-service .organize-topic__icon { color: var(--verde); }
-.organize-topic--requirements .organize-topic__icon { color: var(--ciano); }
-.organize-topic--service-flow .organize-topic__icon { color: var(--roxo); }
+/* All three topic icons in ciano; the active topic: laranja-claro background (as the "Prefere um guia completo?" card), semibold azul-escuro text, laranja icon. */
+.organize-topic__icon { color: var(--ciano); }
+.organize-topics .step-list__item[aria-current] { color: var(--azul-escuro); font-weight: 600; background: var(--laranja-claro); }
+.organize-topics .step-list__item[aria-current] .organize-topic__icon { color: var(--laranja); }
 .organize-topic__status--pending { width: 1rem; height: 1rem; border: 1.5px solid var(--cinza-borda); border-radius: 50%; }
-/* Some information of the topic marked: half-filled amarelo circle (in progress). */
-.organize-topic__status--partial { width: 1rem; height: 1rem; border: 1.5px solid var(--amarelo); border-radius: 50%; background: linear-gradient(90deg, var(--amarelo) 50%, transparent 50%); }
+/* Some information of the topic marked: half-filled ciano circle (in progress). */
+.organize-topic__status--partial { --status-cor: var(--ciano); width: 1rem; height: 1rem; border: 1.5px solid var(--status-cor); border-radius: 50%; background: linear-gradient(90deg, var(--status-cor) 50%, transparent 50%); }
+/* Active (selected) and in progress: laranja half circle and ring. */
+.organize-topics .step-list__item[aria-current] .organize-topic__status--partial { --status-cor: var(--laranja); }
 /* Topic heading, then one card per information (copy on the left; status pill and "Ver orientação" on the right; panel below). */
 .organize-topic-heading { margin-bottom: var(--space-6); padding-bottom: var(--space-4); border-bottom: 1px solid var(--cinza-borda); }
 .organize-topic-heading h2 { margin: 0 0 var(--space-2); color: var(--azul-escuro); font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
 .organize-topic-heading > p:last-child { margin: 0; color: var(--cinza-texto); }
 .organize-information-list { display: grid; gap: var(--space-4); }
 .organize-information-card { padding: var(--space-6); background: var(--color-white); border: 1px solid var(--cinza-borda); border-radius: var(--radius-card); transition: border-color .15s ease, background-color .15s ease; }
-/* Marked ("Informação reunida"): the light guidance background and a verde border (completed). */
-.organize-information-card.is-marked { background: var(--ciano-claro); border-color: var(--verde); }
+/* Marked ("Informação reunida"): thin ciano border on ciano-clarissimo. */
+.organize-information-card.is-marked { background: var(--ciano-clarissimo); border-color: var(--ciano); }
 .organize-information-card__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-6); align-items: start; }
 .organize-information-card__copy { display: grid; gap: var(--space-2); }
 .organize-information-card__copy h3 { margin: 0; color: var(--azul-escuro); font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
@@ -1603,31 +1617,42 @@ h3 {
 .organize-information-card__actions { display: grid; justify-items: end; gap: var(--space-2); }
 /* "Ver orientação" always on the right, also when the actions go below the text (mobile). */
 .organize-information-card__actions .field-guidance-toggle { justify-self: end; }
-.organize-status { display: inline-flex; align-items: center; justify-content: center; /* Fixed width: the pill does not change size when marked (fits "Já tenho essa informação"). */ min-width: 15.5rem; gap: var(--space-2); min-height: 2.5rem; padding: var(--space-2) var(--space-4); color: var(--cinza-texto); font-size: .875rem; font-weight: 600; white-space: nowrap; background: var(--color-white); border: 1px solid var(--cinza-borda); border-radius: 999px; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+.organize-status { display: inline-flex; align-items: center; justify-content: center; /* Fixed width: the pill does not change size when marked (fits "Já tenho essa informação"). */ min-width: 15.5rem; gap: var(--space-2); min-height: 2.5rem; padding: var(--space-2) var(--space-4); color: var(--azul-escuro); font-size: .875rem; font-weight: 600; white-space: nowrap; background: var(--color-white); border: 1px solid var(--cinza-borda); border-radius: 999px; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
 .organize-status:hover { background: var(--color-neutral-50); }
-/* "Informação reunida": verde pill (light verde background, verde border, text in verde-texto for contrast). */
-.organize-status:has(.organize-status__input:checked) { color: var(--verde-texto); background: var(--verde-claro); border-color: var(--verde); }
-.organize-status:has(.organize-status__input:focus-visible) { outline: 2px solid var(--laranja); outline-offset: 2px; }
+/* "Informação reunida": filled ciano pill (no contrasting border), white text and check; hover in ciano-texto. */
+.organize-status:has(.organize-status__input:checked) { color: var(--color-white); background: var(--ciano); border-color: var(--ciano); }
+.organize-status:has(.organize-status__input:checked):hover { background: var(--ciano-texto); border-color: var(--ciano-texto); }
+.organize-status:has(.organize-status__input:focus-visible) { outline: 2px solid var(--azul-escuro); outline-offset: 2px; }
 .organize-status__input { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .organize-status__circle { width: 1rem; height: 1rem; flex-shrink: 0; border: 1.5px solid var(--cinza-borda); border-radius: 50%; }
 .organize-status__icon { flex-shrink: 0; }
-.organize-information-card .field-guidance__content { margin-top: var(--space-4); }
-/* "Dica importante" at the end of the page: teal icon on the left, label + title + text on the right. */
-.organize-tip { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: center; gap: var(--space-4); margin-top: var(--space-8); padding: var(--space-5) var(--space-6); background: var(--ciano-claro); border: 1px solid var(--color-guidance-border); border-radius: var(--radius-card); }
-.organize-tip__icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; color: var(--color-white); background: var(--ciano-texto); border-radius: 50%; }
-.organize-tip__copy { display: grid; gap: var(--space-1); min-width: 0; }
-.organize-tip__copy p { margin: 0; }
-.organize-tip__label { color: var(--ciano-texto); font-size: .75rem; font-weight: 700; letter-spacing: .08em; line-height: 1.3; text-transform: uppercase; }
-.organize-tip__title { color: var(--azul-escuro); font-size: 1rem; font-weight: 700; line-height: 1.4; }
-.organize-tip__text { color: var(--cinza-texto); font-size: .9375rem; line-height: 1.55; }
-/* "Preciso de ajuda" next to the tip (roxo = support), the same text and link as the navbar. */
-.organize-tip__copy .organize-tip__help { display: inline-flex; align-items: center; gap: var(--space-2); justify-self: start; margin-top: var(--space-2); color: var(--roxo); font-size: .9375rem; font-weight: 700; text-decoration: none; border-radius: var(--radius-sm); }
-.organize-tip__help:hover { text-decoration: underline; text-underline-offset: .2em; }
-.organize-tip__help:focus-visible { outline: 2px solid var(--roxo); outline-offset: 2px; }
+.organize-information-card .field-guidance__content { margin-top: var(--space-4); background: var(--color-white); }
+/* Guidance on this page (the shared panel keeps its colours in "Elaborar a Carta"): ciano toggle and icons, ciano/laranja compare cards. */
+.organize-page .field-guidance-toggle { color: var(--azul-escuro); }
+.organize-page .field-guidance-toggle svg { color: var(--ciano-texto); }
+.organize-page .field-guidance__title--tips svg { color: var(--ciano); }
+.organize-page .field-guidance__tips li::before { color: var(--azul-escuro); }
+/* Prefira / Evite: very light fill + 1px solid light border (inset, so the size and spacing do not change). */
+.organize-page .compare-card--prefer { background: var(--ciano-clarissimo); box-shadow: inset 0 0 0 1px var(--ciano-borda-clara); }
+.organize-page .compare-card--prefer .compare-card__label { color: var(--ciano-texto); }
+.organize-page .compare-card--avoid { background: var(--laranja-clarissimo); box-shadow: inset 0 0 0 1px var(--laranja-borda-clara); }
+.organize-page .compare-card--avoid .compare-card__label { color: var(--laranja); }
+/* Header: label in ciano and the highlighted H1 word in laranja (the "ETAPA 2" badge keeps the step colour). */
+.organize-header .page-heading__eyebrow { color: var(--ciano); }
+.organize-header .page-heading__title span { color: var(--laranja); }
+/* "Dica importante" at the end of the page: the .cta-banner card (as "Prefere um guia completo?") in its ciano variant, no button. */
+/* Compact as a notice strip (~90px on desktop): smaller padding, icon and title, tight label / title / text. */
+.organize-tip.cta-banner { gap: var(--space-4); margin-top: var(--space-8); padding: var(--space-4) var(--space-6); }
+.organize-tip .cta-banner__icon { width: 2.5rem; height: 2.5rem; }
+.organize-tip .cta-banner__icon svg { width: 1.25rem; height: 1.25rem; }
+.organize-tip .cta-banner__label { margin-bottom: .125rem; color: var(--ciano); line-height: 1.3; }
+.organize-tip .cta-banner__title { margin-bottom: .125rem; font-size: 1rem; }
+@media (max-width: 560px) { .organize-tip.cta-banner { padding: var(--space-4); } }
+.organize-tip__copy { min-width: 0; }
+.organize-tip__label { text-transform: uppercase; }
 /* Compact progress panel parts: only on mobile. */
 .organize-progress__current, .organize-topics__toggle { display: none; }
 .footer-nav--organize { margin-top: var(--space-10); }
-@media (max-width: 480px) { .organize-tip { align-items: start; padding: var(--space-5); } }
 @media (max-width: 900px) { .organize-layout { grid-template-columns: 1fr; }.organize-sidebar { position: static; } }
 @media (max-width: 620px) { .organize-information-card__top { grid-template-columns: 1fr; }.organize-information-card__actions { justify-items: start; }}
 /* Mobile: compact progress panel (counter + bar + current topic, collapsible topic list) and less padding in the cards. */
@@ -1638,7 +1663,7 @@ h3 {
   .organize-progress__count { font-size: 1rem; }
   .organize-progress__count strong { font-size: 1.25rem; }
   .organize-progress__current { display: block; margin: 0; color: var(--cinza-texto); font-size: .875rem; line-height: 1.4; }
-  .organize-progress__current strong { color: var(--laranja); }
+  .organize-progress__current strong { color: var(--ciano-texto); }
   .organize-topics { margin-top: var(--space-3); padding-top: var(--space-2); }
   .organize-topics__title { display: none; }
   .organize-topics__toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0; color: var(--azul-escuro); font: inherit; font-size: .875rem; font-weight: 700; background: transparent; border: 0; cursor: pointer; }
@@ -1648,7 +1673,6 @@ h3 {
   .organize-topics:not(.is-open) .step-list { display: none; }
   .organize-topic-card.content-card { padding: var(--space-4); }
   .organize-information-card { padding: var(--space-4); }
-  .organize-tip { padding: var(--space-4); }
 }
 @media (max-width: 768px) and (prefers-reduced-motion: reduce) { .organize-topics__chevron { transition: none; } }
 
@@ -1686,7 +1710,7 @@ h3 {
 .field-guidance { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .25s ease, visibility 0s linear .25s; }
 .field-guidance.is-open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .25s ease, visibility 0s; }
 .field-guidance__inner { min-height: 0; overflow: hidden; }
-.field-guidance__content { display: grid; gap: var(--space-3); margin-top: var(--space-3); padding: var(--space-5); color: var(--cinza-texto); font-size: .9375rem; font-weight: 400; line-height: 1.6; background: var(--ciano-claro); border: 1px dashed var(--color-guidance-border); border-radius: var(--radius-card); }
+.field-guidance__content { display: grid; gap: var(--space-3); margin-top: var(--space-3); padding: var(--space-5); color: var(--cinza-texto); font-size: .9375rem; font-weight: 400; line-height: 1.6; background: var(--ciano-claro); border: 1px solid var(--color-guidance-border); border-radius: var(--radius-card); }
 .field-guidance__subtitle { color: var(--azul-escuro); font-weight: 700; }
 .field-guidance__additional { display: grid; gap: var(--space-2); }
 .field-guidance__content p { margin: 0; }
@@ -1817,7 +1841,9 @@ h3 {
 .verified-check { --anel-espaco: 1.5px; --anel-largura: 1.5px; display: inline-grid; flex-shrink: 0; place-items: center; margin: calc(var(--anel-espaco) + var(--anel-largura)); color: var(--color-white); background: var(--ciano); border-radius: 50%; }
 .verified-check > svg { display: block; }
 /* In the Organizar informações topic list the check keeps the status column on the right. */
-.organize-topic__status.verified-check { margin-left: auto; }
+.organize-topic__status.verified-check { --anel-cor: var(--ciano); margin-left: auto; }
+/* Active (selected) and completed topic: laranja circle and ring. */
+.organize-topics .step-list__item[aria-current] .verified-check { --anel-cor: var(--laranja); background: var(--laranja); }
 
 /* Quiz card. */
 .diagnostic-card, .diagnostic-result-card { border: 1px solid var(--cinza-borda); box-shadow: var(--shadow-explore-card); }

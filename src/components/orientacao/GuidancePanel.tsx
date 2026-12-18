@@ -8,7 +8,7 @@ export const guidanceLabels = {
   show: "Ver orientação",
   hide: "Ocultar orientação",
   howToIdentify: "Como identificar?",
-  prefer: "Exemplo recomendado",
+  prefer: "Prefira",
   avoid: "Evite",
   tips: "Dicas",
 } as const;
