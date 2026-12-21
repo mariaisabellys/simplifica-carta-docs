@@ -5,16 +5,15 @@
 .tutorial-page { background: var(--color-white); }
 .tutorial-header { padding-top: var(--space-8); }
 .tutorial-workspace { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-8); padding-top: var(--space-8); align-items: start; }
-.tutorial-sidebar { background: var(--color-white); border: 1px solid var(--cinza-borda); border-radius: var(--radius-panel); box-shadow: var(--shadow-explore-card); }
-.tutorial-sidebar { padding: 24px; }
-.tutorial-sidebar > p { text-transform: uppercase; font-size: .7rem; font-weight: 800; color: var(--cinza-texto); margin-bottom: 6px; }
-.tutorial-sidebar > strong { color: var(--azul-escuro); font-size: 1.125rem; }
-/* Step list: .step-list / .step-list__item (globals.css), shared with the "Tópicos" of Organizar informações. */
-.tutorial-sidebar ol { padding: 20px 0 0; margin: 18px 0 0; border-top: 1px solid var(--cinza-borda); }
-.tutorial-step-number { border-radius: 50%; background: var(--color-neutral-200); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: var(--cinza-texto); }
-/* Completed steps: white check in a verde circle; the current one stays orange. */
-.tutorial-step-number--past { background: var(--verde); color: var(--color-white); }
-.tutorial-sidebar [aria-current="step"] .tutorial-step-number { background: var(--laranja); color: var(--color-white); }
+/* "Progresso do tutorial": the card of Organizar informações (.organize-sidebar, globals.css), without sticky position. */
+.tutorial-sidebar.organize-sidebar { position: static; }
+/* Step number in a circle on the left (a step-by-step list): grey ahead, filled laranja with a white number when active;
+   a completed step shows the check of Organizar informações (ciano, ciano ring) in its place. */
+.tutorial-step-number { border-radius: 50%; background: var(--color-neutral-200); font-size: .8125rem; color: var(--cinza-texto); }
+.organize-topics .step-list__item[aria-current] .tutorial-step-number { color: var(--color-white); background: var(--laranja); }
+.tutorial-step-check.verified-check { --anel-cor: var(--ciano); }
+/* Perfectly round circles in every state (active, done, ahead), desktop and mobile: fixed 28px, never squeezed by the label. */
+.tutorial-sidebar .step-list__marker { display: flex; flex: 0 0 28px; align-items: center; justify-content: center; width: 28px; height: 28px; min-width: 28px; min-height: 28px; border-radius: 50%; line-height: 1; }
 /* .tutorial-panel is a .content-card (globals.css): background, border, corners, shadow and padding come from there. */
 .tutorial-completion-dialog { width: min(640px, calc(100% - 2 * var(--space-4))); max-width: none; max-height: calc(100dvh - 2 * var(--space-4)); margin: auto; padding: var(--space-8); overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--cinza-borda); border-radius: var(--radius-xl); box-shadow: var(--shadow-explore-card); background: var(--color-background-default); color: var(--color-text-primary); text-align: center; }
 .tutorial-completion-dialog::backdrop { background: color-mix(in srgb, var(--azul-escuro) 50%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
@@ -82,14 +81,12 @@
 .tutorial-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 @media (max-width: 900px) {
   .tutorial-workspace { grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-5); padding-top: var(--space-6); }
-  .tutorial-sidebar { padding: var(--space-4); }
 }
 @media (max-width: 700px) {
   .tutorial-workspace { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
   .tutorial-sidebar ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
-  .tutorial-sidebar { padding: var(--space-5); }
   .tutorial-sidebar ol { grid-template-columns: minmax(0, 1fr); }
   .tutorial-panel h2 { font-size: 1.5rem; }
   .tutorial-progress-label { font-size: .65rem; }
@@ -120,30 +117,9 @@
   .tutorial-internal-navigation { gap: var(--space-4); }
 }
 
-/* "Progresso do tutorial" on mobile: the same compact panel as Organizar informações (≤768px, same classes and values):
-   "Etapa X de 6", thin bar, "Etapa atual:", divider, collapsible "Etapas" list in one column with a status on the right.
-   Desktop: unchanged (the mobile-only pieces are hidden). */
-.tutorial-sidebar__bar, .tutorial-sidebar .tutorial-step-status, .tutorial-step-number__mobile { display: none; }
+/* "Progresso do tutorial" on mobile: the compact panel of Organizar informações comes from the same classes
+   (globals.css, ≤768px); only the current step keeps its laranja name. */
 @media (max-width: 768px) {
-  .tutorial-sidebar { padding: var(--space-4); }
-  .tutorial-sidebar > p:first-child { display: none; }
-  .tutorial-sidebar > strong { display: block; font-size: 1rem; line-height: 1.2; }
-  .tutorial-sidebar .tutorial-sidebar__bar { display: block; margin-top: var(--space-2); }
-  /* Not the card title style (.tutorial-sidebar > p): the same text as Organizar's .organize-progress__current. */
-  .tutorial-sidebar > .tutorial-sidebar__current { margin: var(--space-2) 0 0; color: var(--cinza-texto); font-size: .875rem; font-weight: 400; line-height: 1.4; text-transform: none; }
   .tutorial-sidebar .tutorial-sidebar__current strong { color: var(--laranja); }
-  /* Divider and spacing of Organizar's .organize-topics wrapper, drawn on the toggle (44px tap area kept). */
-  .tutorial-sidebar .tutorial-sidebar__toggle { min-height: calc(44px + var(--space-2) + 1px); margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--cinza-borda); }
-  .tutorial-sidebar__toggle[aria-expanded="true"] .organize-topics__chevron { transform: rotate(180deg); }
-  .tutorial-sidebar ol { grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; border-top: 0; }
-  .tutorial-sidebar ol:not(.is-open) { display: none; }
-  /* Active step: laranja-claro background, semibold azul-escuro text, laranja number (as the active topic). */
-  .tutorial-sidebar .step-list__item[aria-current] { color: var(--azul-escuro); font-weight: 600; }
-  /* Number in every circle (the status on the right shows the completed ones). */
-  .tutorial-step-number__desktop { display: none; }
-  .tutorial-step-number__mobile { display: inline; }
-  .tutorial-sidebar .tutorial-step-number--past { color: var(--cinza-texto); background: var(--color-neutral-200); }
-  .tutorial-sidebar .tutorial-step-status { display: inline-block; }
-  .tutorial-sidebar .tutorial-step-status.verified-check { display: inline-grid; }
-  .tutorial-sidebar .step-list__item[aria-current] .organize-topic__status--partial { --status-cor: var(--laranja); }
+  .tutorial-sidebar ol { grid-template-columns: minmax(0, 1fr); }
 }

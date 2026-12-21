@@ -84,7 +84,7 @@ export function OrganizarInformacoesPage() {
       </aside>
       <main className="organize-content">
         <section className="content-card organize-topic-card" aria-labelledby="organize-topic-title">
-          <div className="organize-topic-heading"><h2 id="organize-topic-title" tabIndex={-1}>{organizeInformationPageContent.topics[topicIndex].title}</h2><p>Revise cada informação e marque somente quando tiver reunido os dados ou confirmado que ela não se aplica.</p></div>
+          <div className="organize-topic-heading"><h2 id="organize-topic-title" tabIndex={-1}>{organizeInformationPageContent.topics[topicIndex].title}</h2><p>Revise cada informação e marque quando já tiver os dados em mãos.</p></div>
           <div className="organize-information-list">{information.map((item) => {
             const isExpanded = expanded === item.id;
             const isMarked = marked.has(item.id);

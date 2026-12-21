@@ -81,37 +81,36 @@ export function TutorialParaibaDigitalPage() {
         <PageHeader eyebrow={content.eyebrow} title={highlightTitle(content.title, content.titleHighlight)} description={content.description} />
       </div>
       <div className="page-container tutorial-workspace">
-        <nav className="tutorial-sidebar" aria-label={content.progress.title}>
-          <p>{content.progress.title}</p>
-          <strong>{stepLabel}</strong>
-          {/* Mobile only (hidden on desktop): thin bar, current step, and a toggle for the step list,
-              as the compact progress panel of Organizar informações (same classes). */}
-          <div className="organize-progress__bar tutorial-sidebar__bar" aria-hidden="true"><i style={{ width: `${step.percentage}%` }} /></div>
-          <p className="organize-progress__current tutorial-sidebar__current">{content.progress.currentStepLabel} <strong>{content.progress.navigation[number - 1].label}</strong></p>
-          <button type="button" className="organize-topics__toggle tutorial-sidebar__toggle" aria-expanded={stepsOpen} aria-controls="tutorial-step-list" onClick={() => setStepsOpen((open) => !open)}>
-            {content.progress.stepsLabel}<ChevronDown className="organize-topics__chevron" size={18} aria-hidden="true" />
-          </button>
-          <ol className={`step-list${stepsOpen ? " is-open" : ""}`} id="tutorial-step-list">
-            {content.progress.navigation.map((item, index) => {
-              const status = index + 1 < number ? "done" : index + 1 === number ? "partial" : "pending";
-              return (
-                <li key={item.id}>
-                  <button type="button" className="step-list__item" aria-current={index + 1 === number ? "step" : undefined} onClick={() => { setStepsOpen(false); navigate(index + 1); }}>
-                    <span className={index + 1 < number ? "step-list__marker tutorial-step-number tutorial-step-number--past" : "step-list__marker tutorial-step-number"} aria-hidden="true">
-                      <span className="tutorial-step-number__desktop">{index + 1 < number ? "✓" : index + 1}</span>
-                      <span className="tutorial-step-number__mobile">{index + 1}</span>
-                    </span>
-                    <span className="step-list__label">{item.label}</span>
-                    {/* Status on the right (mobile only): done, current (in progress), pending. */}
-                    {status === "done"
-                      ? <VerifiedCheck className="organize-topic__status organize-topic__status--done tutorial-step-status" size={18} />
-                      : <span className={`organize-topic__status organize-topic__status--${status} tutorial-step-status`} aria-hidden="true" />}
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
+        {/* Same card as "Preparação da Carta" in Organizar informações (same classes): label, divider and "Etapas"
+            list (no counter or bar: the progress is shown in the panel); on mobile the collapsible list. */}
+        <aside className="organize-sidebar tutorial-sidebar" aria-label={content.progress.title}>
+          <div className="organize-progress">
+            <h2 className="organize-progress__label">{content.progress.title}</h2>
+            <p className="organize-progress__current tutorial-sidebar__current">{content.progress.currentStepLabel} <strong>{content.progress.navigation[number - 1].label}</strong></p>
+          </div>
+          <nav className={`organize-topics${stepsOpen ? " is-open" : ""}`} aria-label={content.progress.stepsLabel}>
+            <h2 className="organize-topics__title">{content.progress.stepsLabel}</h2>
+            <button type="button" className="organize-topics__toggle" aria-expanded={stepsOpen} aria-controls="tutorial-step-list" onClick={() => setStepsOpen((open) => !open)}>
+              {content.progress.stepsLabel}<ChevronDown className="organize-topics__chevron" size={18} aria-hidden="true" />
+            </button>
+            <ol className="step-list" id="tutorial-step-list">
+              {content.progress.navigation.map((item, index) => {
+                const done = index + 1 < number;
+                return (
+                  <li key={item.id}>
+                    <button type="button" className="step-list__item" aria-current={index + 1 === number ? "step" : undefined} onClick={() => { setStepsOpen(false); navigate(index + 1); }}>
+                      {/* Left circle: check (as in Organizar) when done, laranja number when active, grey number ahead. */}
+                      <span className={done ? "step-list__marker" : "step-list__marker tutorial-step-number"} aria-hidden="true">
+                        {done ? <VerifiedCheck className="tutorial-step-check" size={28} /> : index + 1}
+                      </span>
+                      <span className="step-list__label">{item.label}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+        </aside>
         <section className="content-card tutorial-panel" aria-labelledby="tutorial-step-title">
           <div className="tutorial-progress-label"><span>{stepLabel}</span><span>{content.progress.completionLabelTemplate.replace("{percentage}", String(step.percentage))}</span></div>
           <progress max={100} value={step.percentage} aria-label={content.progress.title} />

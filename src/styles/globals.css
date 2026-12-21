@@ -1591,8 +1591,9 @@ h3 {
 .organize-sidebar { position: sticky; top: calc(4.1875rem + var(--space-4)); padding: var(--space-6); background: var(--color-white); border: 1px solid var(--cinza-borda); border-radius: var(--radius-panel); box-shadow: var(--shadow-explore-card); }
 .organize-progress { display: grid; gap: var(--space-3); }
 .organize-progress__label { margin: 0; color: var(--azul-escuro); font-size: .8125rem; font-weight: 700; letter-spacing: .08em; line-height: 1.3; text-transform: uppercase; }
-.organize-progress__count { margin: 0; color: var(--cinza-texto); font-size: 1.125rem; line-height: 1.2; }
-.organize-progress__count strong { color: var(--azul-escuro); font-size: 1.75rem; font-weight: 700; }
+/* Counter "0 de 13 informadas": text 1rem (16px), number 1.5rem (24px) bold azul-escuro, same baseline. */
+.organize-progress__count { margin: 0; color: var(--cinza-texto); font-size: 1rem; line-height: 1.2; }
+.organize-progress__count strong { color: var(--azul-escuro); font-size: 1.5rem; font-weight: 700; vertical-align: baseline; }
 .organize-progress__bar { height: .5rem; background: var(--color-neutral-200); border-radius: 999px; overflow: hidden; }
 .organize-progress__bar i { display: block; height: 100%; background: var(--ciano); border-radius: inherit; transition: width .2s ease; }
 .organize-progress__remaining { margin: 0; color: var(--cinza-texto); font-size: .875rem; line-height: 1.45; }
@@ -1681,8 +1682,6 @@ h3 {
   .organize-sidebar { padding: var(--space-4); }
   .organize-progress { gap: var(--space-2); }
   .organize-progress__label, .organize-progress__remaining { display: none; }
-  .organize-progress__count { font-size: 1rem; }
-  .organize-progress__count strong { font-size: 1.25rem; }
   .organize-progress__current { display: block; margin: 0; color: var(--cinza-texto); font-size: .875rem; line-height: 1.4; }
   .organize-progress__current strong { color: var(--ciano-texto); }
   .organize-topics { margin-top: var(--space-3); padding-top: var(--space-2); }
