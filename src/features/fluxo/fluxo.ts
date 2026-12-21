@@ -1,4 +1,4 @@
-import { breadcrumbMap, type RoutePath } from "../../app/breadcrumbs.ts";
+import { breadcrumbMap, getParent, type RoutePath } from "../../app/breadcrumbs.ts";
 
 /* Which journey the user is on:
    - "guia"   ("Iniciar guia"): quick flow Identificar → Elaborar → Publicar (no "Organizar informações");
@@ -76,7 +76,7 @@ export function pageBackLink(path: RoutePath, step?: GuideStepId, fluxo: Fluxo =
     const { previous } = adjacentSteps(step, fluxo);
     return backLinkTo(previous?.path ?? "/", fluxo);
   }
-  return backLinkTo(breadcrumbMap[path]?.parent ?? "/", fluxo);
+  return backLinkTo(getParent(path) ?? "/", fluxo);
 }
 
 /* Previous and next steps of `id` in the given flow, with links that keep the flow. */

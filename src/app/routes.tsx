@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import type { RoutePath } from "./breadcrumbs";
+import { AgendarVisitaPage } from "../pages/AgendarVisitaPage";
 import { AjudaPage } from "../pages/AjudaPage";
 import { AtendimentoAgendadoPage } from "../pages/AtendimentoAgendadoPage";
 import { DiagnosticoPage } from "../pages/DiagnosticoPage";
@@ -123,7 +124,7 @@ export const routes: AppRoute[] = [
     layoutType: "support",
   },
   {
-    path: "/ajuda/atendimento-agendado",
+    path: "/preciso-de-ajuda",
     label: "Atendimento agendado",
     Component: AtendimentoAgendadoPage,
     figmaNodeId: "425:201",
@@ -136,6 +137,12 @@ export const routes: AppRoute[] = [
     Component: SuporteEmailPage,
     figmaNodeId: "425:201",
     specId: "015-suporte-email",
+    layoutType: "support",
+  },
+  {
+    path: "/ajuda/agendar-visita",
+    label: "Agendar visita",
+    Component: AgendarVisitaPage,
     layoutType: "support",
   },
 ];

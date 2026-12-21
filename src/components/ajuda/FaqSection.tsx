@@ -7,11 +7,9 @@ type FaqSectionProps = {
 };
 
 export function FaqSection({ id, title, items }: FaqSectionProps) {
-  const titleId = `${id}-title`;
-
+  /* No visible heading: the title only names the section for screen readers. */
   return (
-    <section className="help-faq" id={id} aria-labelledby={titleId} tabIndex={-1}>
-      <h2 id={titleId}>{title}</h2>
+    <section className="help-faq" id={id} aria-label={title} tabIndex={-1}>
       <div className="help-faq__items">
         {items.map((item) => (
           <details className="help-faq__item" key={item.id}>

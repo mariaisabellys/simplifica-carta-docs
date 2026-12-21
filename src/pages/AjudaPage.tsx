@@ -1,4 +1,3 @@
-import { ButtonLink } from "../components/ui/ButtonLink";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
 import { CtaBanner } from "../components/ui/CtaBanner";
 import { FaqSection } from "../components/ajuda/FaqSection";
@@ -37,12 +36,6 @@ export function AjudaPage() {
         actionLabel={content.support.action.label.replace(/\s*->$/, "")}
         actionHref={content.support.action.href}
       />
-
-      <div className="help-page__return">
-        <ButtonLink href={content.returnAction.href} variant="secondary">
-          {content.returnAction.label}
-        </ButtonLink>
-      </div>
     </div>
   );
 }

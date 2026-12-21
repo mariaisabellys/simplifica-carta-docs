@@ -24,6 +24,6 @@ export function PreviaCartaPage() {
     {model.hasContent && issues.length ? <aside className="preview-page__notice" aria-label="Resumo da revisão"><strong>{issues.length} pendência(s) estrutural(is)</strong><p>A prévia preserva os dados informados. Corrija os campos no formulário antes de exportar ou publicar.</p></aside> : null}
     {model.hasEmptyItems ? <aside className="preview-page__notice preview-page__notice--warning"><p>{previaCartaContent.emptyItemsWarning}</p></aside> : null}
     <CartaPreview model={model} idPrefix="page-preview" headingLevel={2} headerAction={<ExportCsvAction />} />
-    <FooterNav className="footer-nav--preview" label="Ações da prévia" back={pageBackLink("/previa")} extra={<ButtonLink href="/ajuda" variant="secondary" iconLeft={<CircleHelp size={16} aria-hidden="true" />}>{previaCartaContent.actions.help}</ButtonLink>} next={stepNextAction("elaborar", issues.length ? navegacaoEtapasContent.lockedHints.carta : undefined)} />
+    <FooterNav className="footer-nav--preview" label="Ações da prévia" back={pageBackLink("/previa")} extra={<ButtonLink href="/preciso-de-ajuda" variant="secondary" iconLeft={<CircleHelp size={16} aria-hidden="true" />}>{previaCartaContent.actions.help}</ButtonLink>} next={stepNextAction("elaborar", issues.length ? navegacaoEtapasContent.lockedHints.carta : undefined)} />
   </div></div>;
 }

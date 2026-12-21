@@ -143,7 +143,7 @@ function AppointmentHero() {
   return (
     <section className="appointment-hero">
       <div className="appointment-hero__inner page-container">
-        <Breadcrumb path="/ajuda/atendimento-agendado" variant="on-dark" />
+        <Breadcrumb path="/preciso-de-ajuda" variant="on-dark" />
         <div className="appointment-hero__content">
           <div>
             <p className="appointment-hero__eyebrow">Orientação para preparar sua Carta</p>
@@ -462,7 +462,7 @@ export function AtendimentoAgendadoPage() {
             ) : <p className="appointment-channel-card__unavailable">{emailChannel.state.status === "ativo" ? "O canal de e-mail está temporariamente indisponível." : emailChannel.state.notice}</p>}
           </article>
         </div>
-        <FooterNav label="Outros caminhos" back={pageBackLink("/ajuda/atendimento-agendado")} next={{ href: content.entry.returns[1].href, label: content.entry.returns[1].label }} />
+        <FooterNav label="Outros caminhos" back={pageBackLink("/preciso-de-ajuda")} next={{ href: content.entry.returns[1].href, label: content.entry.returns[1].label }} />
       </section>
     );
   }
@@ -637,7 +637,7 @@ export function AtendimentoAgendadoPage() {
           <p><strong>Fuso:</strong> {receipt.timezone}</p>
           <p><strong>Status:</strong> Solicitação registrada; aguardando confirmação da equipe.</p>
         </div>
-        <ButtonLink href={pageBackLink("/ajuda/atendimento-agendado").href} variant="outline-navy" iconLeft={<BackArrow />}>{pageBackLink("/ajuda/atendimento-agendado").label}</ButtonLink>
+        <ButtonLink href={pageBackLink("/preciso-de-ajuda").href} variant="outline-navy" iconLeft={<BackArrow />}>{pageBackLink("/preciso-de-ajuda").label}</ButtonLink>
       </section>
     );
   }

@@ -1,7 +1,3 @@
-import { getSupportPresentation } from "../support/canais";
-
-const support = getSupportPresentation("atendimento-agendado").faqSupport;
-
 export type FaqItemId =
   | "different-by-audience"
   | "depends-on-another-agency"
@@ -15,19 +11,15 @@ export type FaqItem = {
 };
 
 export const helpPageContent = {
-  title: "Dúvidas frequentes",
+  title: "Uma resposta quando você precisa",
   /* Part of the title shown in the accent color. */
-  titleHighlight: "frequentes",
-  tagline: "Uma resposta quando você precisa.",
+  titleHighlight: "quando você precisa",
+  tagline: "Dúvidas frequentes",
   description:
     "Encontre respostas rápidas para dúvidas que podem surgir durante o cadastro dos serviços.",
   primaryAction: {
     label: "Ainda preciso de ajuda",
-    href: "/ajuda#precisa-de-apoio",
-  },
-  returnAction: {
-    label: "Ir para o formulário da Carta",
-    href: "/formulario-carta",
+    href: "/preciso-de-ajuda?origem=duvidas-frequentes",
   },
   faq: {
     id: "duvidas-frequentes",
@@ -62,9 +54,9 @@ export const helpPageContent = {
   support: {
     id: "precisa-de-apoio",
     sectionTitle: "Precisa de apoio?",
-    title: support.title,
+    title: "Agende uma visita com a equipe de Serviços Digitais",
     description:
       "Receba orientações caso sua dúvida não tenha sido esclarecida pelo Manual Simplifica Carta.",
-    action: support.action,
+    action: { label: "Agendar visita ->", href: "/ajuda/agendar-visita" },
   },
 } as const;

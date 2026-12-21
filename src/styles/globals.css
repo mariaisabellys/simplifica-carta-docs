@@ -746,8 +746,8 @@ textarea {
 .help-page {
   --help-ink: var(--azul-escuro);
   --help-accent: var(--ciano-texto);
-  /* Support (roxo): "Ainda preciso de ajuda" and the open FAQ marker. The "Precisa de apoio?" card uses the standard (orange) .cta-banner, like the home page. */
-  --help-action: var(--roxo);
+  /* "Ainda preciso de ajuda" link in azul-escuro. The "Precisa de apoio?" card uses the standard (orange) .cta-banner, like the home page. */
+  --help-action: var(--azul-escuro);
   min-width: 0;
   padding-bottom: var(--space-12);
 }
@@ -770,8 +770,9 @@ textarea {
 
 .help-page__intro h1 {
   color: var(--help-ink);
-  font-size: clamp(2.25rem, 4vw, 3.25rem);
-  letter-spacing: -0.035em;
+  font-size: var(--page-title-size);
+  font-weight: var(--page-title-weight);
+  line-height: var(--page-title-leading);
 }
 
 .help-page__intro > p:not(.eyebrow) {
@@ -807,13 +808,7 @@ textarea {
 }
 
 .help-faq:focus {
-  outline: 3px solid var(--help-action);
-  outline-offset: var(--space-2);
-}
-
-.help-faq h2 {
-  margin: 0 0 var(--space-4);
-  font-size: 1.25rem;
+  outline: none;
 }
 
 .help-faq__items {
@@ -853,12 +848,18 @@ textarea {
 
 .help-faq__item[open] summary::after {
   content: "−";
-  color: var(--help-action);
+  color: var(--laranja);
+}
+
+/* No outline on click; a discreet one only for keyboard navigation. */
+.help-faq__item summary:focus {
+  outline: none;
 }
 
 .help-faq__item summary:focus-visible {
   border-radius: var(--radius-sm);
-  outline-color: var(--help-action);
+  outline: 2px solid var(--azul-escuro);
+  outline-offset: 2px;
 }
 
 .help-faq__item p {
@@ -878,10 +879,43 @@ textarea {
   font-weight: 800;
 }
 
-.help-page__return {
+/* "Agendar visita" (em desenvolvimento): standard header, a yellow warning, standard footer nav. */
+.schedule-visit-page {
+  min-width: 0;
+  padding-bottom: var(--space-12);
+}
+
+.schedule-visit-page .page-breadcrumb {
+  margin-bottom: var(--space-8);
+}
+
+.page-heading.schedule-visit-header .page-heading__eyebrow {
+  color: var(--ciano);
+}
+
+.page-heading.schedule-visit-header .page-heading__title span {
+  color: var(--laranja);
+}
+
+/* Warning (amarelo): light yellow background, yellow border and icon, text --azul-escuro. */
+.schedule-visit-notice {
   display: flex;
-  justify-content: flex-end;
-  margin-top: var(--space-4);
+  align-items: center;
+  gap: var(--space-3);
+  max-width: var(--page-lead-max);
+  margin: var(--space-8) 0 0;
+  padding: var(--space-4) var(--space-5);
+  color: var(--azul-escuro);
+  font-weight: 600;
+  line-height: 1.5;
+  background: var(--amarelo-claro);
+  border-left: 4px solid var(--amarelo);
+  border-radius: var(--radius-sm);
+}
+
+.schedule-visit-notice svg {
+  flex-shrink: 0;
+  color: var(--amarelo);
 }
 
 @media (max-width: 760px) {
@@ -904,14 +938,6 @@ textarea {
   .help-page__support.cta-banner .button-link {
     grid-column: 1;
     justify-self: stretch;
-  }
-
-  .help-page__return {
-    justify-content: flex-start;
-  }
-
-  .help-page__return .button-link {
-    width: 100%;
   }
 }
 
