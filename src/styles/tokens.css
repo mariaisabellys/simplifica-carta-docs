@@ -5,7 +5,8 @@
      - Laranja: só em botões de avançar para outra página. Fora de botões, só marcações: rótulo do cabeçalho,
        item/passo atual e o box "Evite".
      - Verde: positivo / concluído. Roxo: apoio, dicas e referência (e a Etapa 4). Amarelo: aviso. Vermelho: erro.
-     - Texto sobre amarelo (claro ou não) sempre --azul-escuro; o amarelo vai em bordas, barras e ícones.
+     - Selos e ícones de aviso amarelos: texto e ícone --amarelo-texto, borda --amarelo, fundo --amarelo-claro.
+       Texto corrido sobre amarelo (avisos) segue --azul-escuro ou --cinza-texto; o amarelo vai em bordas e barras.
      - Nunca roxo, verde ou vermelho em botão de avançar. Roxo não vai em números/steppers, exceto na Etapa 4.
      - Texto pequeno: --ciano-texto e --verde-texto, nunca --ciano ou --verde (sem contraste para texto).
        --ciano-texto também é o fundo de elementos ciano com texto branco.
@@ -31,8 +32,10 @@
   --roxo-claro: #F2EAF3; /* --roxo a 10% sobre branco. */
   --amarelo: #F2C14E;
   --amarelo-claro: #FDF6E3;
+  --amarelo-texto: #8A5A00; /* Âmbar escuro: texto e ícone de selos amarelos (fundo --amarelo-claro, borda --amarelo). */
   --vermelho: #D93636;
   --vermelho-claro: #FDECEC;
+  --vermelho-texto: #A82424; /* Vermelho escuro: texto de selos de erro (fundo --vermelho-claro, borda --vermelho). */
   /* Um cinza de texto secundário e um cinza de borda para todo o site. */
   --cinza-texto: #5b6573;
   --cinza-borda: #d8dee5;

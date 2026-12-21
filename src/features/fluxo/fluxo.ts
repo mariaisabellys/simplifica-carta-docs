@@ -1,4 +1,4 @@
-import { breadcrumbMap, getParent, type RoutePath } from "../../app/breadcrumbs.ts";
+import { breadcrumbMap, getParent, ORIGEM_DIAGNOSTICO_GUIA, type RoutePath } from "../../app/breadcrumbs.ts";
 
 /* Which journey the user is on:
    - "guia"   ("Iniciar guia"): quick flow Identificar → Elaborar → Publicar (no "Organizar informações");
@@ -9,7 +9,9 @@ export type Fluxo = "guia" | "etapas";
 export const FLUXO_PARAM = "origem";
 
 export function readFluxo(search: string = typeof window === "undefined" ? "" : window.location.search): Fluxo {
-  return new URLSearchParams(search).get(FLUXO_PARAM) === "guia" ? "guia" : "etapas";
+  /* "diagnostico-guia": "Preciso de ajuda" opened from the diagnostic of the guide; still the guide flow. */
+  const origem = new URLSearchParams(search).get(FLUXO_PARAM);
+  return origem === "guia" || origem === ORIGEM_DIAGNOSTICO_GUIA ? "guia" : "etapas";
 }
 
 /* Adds ?origem=guia to an internal link when on the quick flow; "etapas" is the default and needs no parameter. */

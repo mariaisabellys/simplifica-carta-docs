@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ClipboardCheck, MonitorCog, ScanSearch, FilePlusCorner, Rocket, ListChecks } from "lucide-react";
+import { ChevronDown, ClipboardCheck, MonitorCog, ScanSearch, FilePlusCorner, Rocket, ListChecks } from "lucide-react";
+import { VerifiedCheck } from "../components/ui/VerifiedCheck";
 import { tutorialParaibaDigitalContent as content } from "../content/tutorial/paraiba-digital";
 import { TutorialCartaData } from "../components/tutorial/TutorialCartaData";
 import acessarPlataformaIllustration from "../assets/tutorial/acessar-plataforma.png";
@@ -24,6 +25,8 @@ function readStep() {
 
 export function TutorialParaibaDigitalPage() {
   const [number, setNumber] = useState(readStep);
+  /* Mobile only: the step list of the compact progress panel is collapsible (always shown on desktop). */
+  const [stepsOpen, setStepsOpen] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const explicitChange = useRef(false);
   const step = content.steps[number - 1];
@@ -81,15 +84,32 @@ export function TutorialParaibaDigitalPage() {
         <nav className="tutorial-sidebar" aria-label={content.progress.title}>
           <p>{content.progress.title}</p>
           <strong>{stepLabel}</strong>
-          <ol className="step-list">
-            {content.progress.navigation.map((item, index) => (
-              <li key={item.id}>
-                <button type="button" className="step-list__item" aria-current={index + 1 === number ? "step" : undefined} onClick={() => navigate(index + 1)}>
-                  <span className={index + 1 < number ? "step-list__marker tutorial-step-number tutorial-step-number--past" : "step-list__marker tutorial-step-number"} aria-hidden="true">{index + 1 < number ? "✓" : index + 1}</span>
-                  <span className="step-list__label">{item.label}</span>
-                </button>
-              </li>
-            ))}
+          {/* Mobile only (hidden on desktop): thin bar, current step, and a toggle for the step list,
+              as the compact progress panel of Organizar informações (same classes). */}
+          <div className="organize-progress__bar tutorial-sidebar__bar" aria-hidden="true"><i style={{ width: `${step.percentage}%` }} /></div>
+          <p className="organize-progress__current tutorial-sidebar__current">{content.progress.currentStepLabel} <strong>{content.progress.navigation[number - 1].label}</strong></p>
+          <button type="button" className="organize-topics__toggle tutorial-sidebar__toggle" aria-expanded={stepsOpen} aria-controls="tutorial-step-list" onClick={() => setStepsOpen((open) => !open)}>
+            {content.progress.stepsLabel}<ChevronDown className="organize-topics__chevron" size={18} aria-hidden="true" />
+          </button>
+          <ol className={`step-list${stepsOpen ? " is-open" : ""}`} id="tutorial-step-list">
+            {content.progress.navigation.map((item, index) => {
+              const status = index + 1 < number ? "done" : index + 1 === number ? "partial" : "pending";
+              return (
+                <li key={item.id}>
+                  <button type="button" className="step-list__item" aria-current={index + 1 === number ? "step" : undefined} onClick={() => { setStepsOpen(false); navigate(index + 1); }}>
+                    <span className={index + 1 < number ? "step-list__marker tutorial-step-number tutorial-step-number--past" : "step-list__marker tutorial-step-number"} aria-hidden="true">
+                      <span className="tutorial-step-number__desktop">{index + 1 < number ? "✓" : index + 1}</span>
+                      <span className="tutorial-step-number__mobile">{index + 1}</span>
+                    </span>
+                    <span className="step-list__label">{item.label}</span>
+                    {/* Status on the right (mobile only): done, current (in progress), pending. */}
+                    {status === "done"
+                      ? <VerifiedCheck className="organize-topic__status organize-topic__status--done tutorial-step-status" size={18} />
+                      : <span className={`organize-topic__status organize-topic__status--${status} tutorial-step-status`} aria-hidden="true" />}
+                  </button>
+                </li>
+              );
+            })}
           </ol>
         </nav>
         <section className="content-card tutorial-panel" aria-labelledby="tutorial-step-title">

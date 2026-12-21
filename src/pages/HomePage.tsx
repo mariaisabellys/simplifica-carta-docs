@@ -1,4 +1,4 @@
-import { CircleHelp, Lock, MessageCircleMore, Play } from "lucide-react";
+import { CircleHelp, Lock, Play } from "lucide-react";
 import { ButtonLink } from "../components/ui/ButtonLink";
 import { CtaBanner } from "../components/ui/CtaBanner";
 import { homeContent } from "../content/pages/home";
@@ -18,17 +18,16 @@ export function HomePage() {
             <p>{homeContent.hero.description}</p>
             <div className="hero-actions">
               {homeContent.hero.actions.map((action) => (
-                <ButtonLink key={action.href} href={action.href} variant={action.variant} icon={action.icon === "list" ? listIcon : undefined} iconLeft={action.icon === "play" ? <Play size={16} fill="currentColor" aria-hidden="true" /> : undefined}>
+                <ButtonLink key={action.href} href={action.href} variant={action.variant} icon={action.icon === "list" ? listIcon : undefined} iconLeft={action.icon === "play" ? <Play size={16} aria-hidden="true" /> : undefined}>
                   {action.label}
                 </ButtonLink>
               ))}
             </div>
           </div>
-          {/* Two of the floating icons of the illustration redrawn on top of it, in the secondary colors:
-              the chat bubble in roxo (support) and the lock in verde. Positions are % of the image. */}
+          {/* One of the floating icons of the illustration redrawn on top of it, in a secondary color:
+              the lock in verde. Positions are % of the image. */}
           <div className="home-hero__visual">
             <img className="home-hero__image" src={heroImage} alt="Ilustração de uma Carta de Serviços" />
-            <span className="home-hero__float home-hero__float--support" aria-hidden="true"><MessageCircleMore strokeWidth={2.25} /></span>
             <span className="home-hero__float home-hero__float--done" aria-hidden="true"><Lock strokeWidth={2.25} /></span>
           </div>
         </div>

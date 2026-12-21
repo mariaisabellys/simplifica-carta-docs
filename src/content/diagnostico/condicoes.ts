@@ -1,121 +1,35 @@
-import type { PerguntaDiagnosticoId } from "./perguntas";
+import { perguntasDiagnostico, type PerguntaDiagnosticoId } from "./perguntas";
 import type { RespostaDiagnosticoId } from "./respostas";
 
+/* "nao-tenho-certeza" is the "Não sei" option. */
 export type OpcaoDiagnostico = "sim" | "nao" | "nao-tenho-certeza";
 
 export type RespostasDoDiagnostico = Readonly<
   Record<PerguntaDiagnosticoId, OpcaoDiagnostico>
 >;
 
-const criteriosEssenciais: readonly PerguntaDiagnosticoId[] = [
-  "entrega-externa",
-  "uso-independente",
-  "resultado-utilizavel",
-  "atendimento-ao-publico",
-];
+const PRIMEIRA_PERGUNTA: PerguntaDiagnosticoId = "entrega-externa";
 
-function possuiDuvidaEssencial(respostas: RespostasDoDiagnostico) {
-  return criteriosEssenciais.some(
-    (perguntaId) => respostas[perguntaId] === "nao-tenho-certeza",
-  );
+function perguntasComResposta(respostas: RespostasDoDiagnostico, opcao: OpcaoDiagnostico) {
+  return perguntasDiagnostico.filter(({ id }) => respostas[id] === opcao);
 }
 
-function possuiDuasOuMaisDuvidas(respostas: RespostasDoDiagnostico) {
-  return (
-    Object.values(respostas).filter(
-      (resposta) => resposta === "nao-tenho-certeza",
-    ).length >= 2
-  );
-}
-
-function possuiRespostasContraditorias(respostas: RespostasDoDiagnostico) {
-  const entregaSemResultadoUtilizavel =
-    respostas["entrega-externa"] === "sim" &&
-    respostas["resultado-utilizavel"] === "nao";
-
-  const acaoSemPublico =
-    respostas["publico-solicitante"] === "nao" &&
-    respostas["acao-iniciada-publico"] === "sim";
-
-  const atividadeIndependenteSemEntrega =
-    respostas["uso-independente"] === "sim" &&
-    respostas["entrega-externa"] === "nao" &&
-    respostas["resultado-utilizavel"] === "nao";
-
-  return (
-    entregaSemResultadoUtilizavel ||
-    acaoSemPublico ||
-    atividadeIndependenteSemEntrega
-  );
-}
-
-function pareceProcessoInterno(respostas: RespostasDoDiagnostico) {
-  const criteriosDeRelacaoComPublico: readonly PerguntaDiagnosticoId[] = [
-    "entrega-externa",
-    "publico-solicitante",
-    "necessidade-publico",
-    "acao-iniciada-publico",
-    "resultado-utilizavel",
-    "atendimento-ao-publico",
-  ];
-
-  return criteriosDeRelacaoComPublico.every(
-    (perguntaId) => respostas[perguntaId] === "nao",
-  );
-}
-
-function pareceEtapaDeOutroServico(respostas: RespostasDoDiagnostico) {
-  return (
-    respostas["entrega-externa"] === "nao" &&
-    respostas["publico-solicitante"] === "sim" &&
-    respostas["necessidade-publico"] === "sim" &&
-    respostas["uso-independente"] === "nao" &&
-    respostas["acao-iniciada-publico"] === "sim" &&
-    respostas["resultado-utilizavel"] === "nao" &&
-    respostas["atendimento-ao-publico"] === "sim"
-  );
-}
-
-function atendeAosCriteriosDeServicoPublico(
-  respostas: RespostasDoDiagnostico,
-) {
-  return (
-    respostas["entrega-externa"] === "sim" &&
-    respostas["publico-solicitante"] === "sim" &&
-    respostas["necessidade-publico"] === "sim" &&
-    respostas["uso-independente"] === "sim" &&
-    respostas["resultado-utilizavel"] === "sim" &&
-    respostas["atendimento-ao-publico"] === "sim"
-  );
-}
-
+/* Evaluated in this order:
+   1. "Não é um serviço": "Não" in question 1, or "Não" in two or more questions;
+   2. "Precisamos analisar melhor": "Não" in exactly one of questions 2 to 6, or any "Não sei";
+   3. "É um serviço": "Sim" in all of them. */
 export function obterRespostaDoDiagnostico(
   respostas: RespostasDoDiagnostico,
 ): RespostaDiagnosticoId {
-  if (
-    possuiDuvidaEssencial(respostas) ||
-    possuiDuasOuMaisDuvidas(respostas)
-  ) {
-    return "analisar-melhor";
-  }
+  const naos = perguntasComResposta(respostas, "nao");
+  if (respostas[PRIMEIRA_PERGUNTA] === "nao" || naos.length >= 2) return "nao-e-servico";
+  if (naos.length === 1 || perguntasComResposta(respostas, "nao-tenho-certeza").length > 0) return "analisar-melhor";
+  return "servico-publico";
+}
 
-  if (pareceProcessoInterno(respostas)) {
-    return "processo-interno";
-  }
-
-  if (possuiRespostasContraditorias(respostas)) {
-    return "analisar-melhor";
-  }
-
-  if (pareceEtapaDeOutroServico(respostas)) {
-    return "etapa-de-outro-servico";
-  }
-
-  if (atendeAosCriteriosDeServicoPublico(respostas)) {
-    return respostas["obtencao-direta"] === "sim"
-      ? "autosservico"
-      : "servico-publico";
-  }
-
-  return "analisar-melhor";
+/* Supporting texts of the "Precisamos analisar melhor" result: one per question answered "Não"
+   (in question order). Empty for the other results. */
+export function obterMotivosDoDiagnostico(respostas: RespostasDoDiagnostico): string[] {
+  if (obterRespostaDoDiagnostico(respostas) !== "analisar-melhor") return [];
+  return perguntasComResposta(respostas, "nao").flatMap(({ attentionReason }) => (attentionReason ? [attentionReason] : []));
 }

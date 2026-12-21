@@ -65,6 +65,9 @@ export const tutorialParaibaDigitalContent = {
     navigation: tutorialNavigation,
     stepLabelTemplate: "Etapa {current} de {total}",
     completionLabelTemplate: "{percentage}% concluído",
+    /* Compact progress panel (mobile): the current step and the collapsible step list. */
+    currentStepLabel: "Etapa atual:",
+    stepsLabel: "Etapas",
   },
   steps: [
     {

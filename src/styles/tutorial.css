@@ -119,3 +119,31 @@
 @media (max-width: 600px) {
   .tutorial-internal-navigation { gap: var(--space-4); }
 }
+
+/* "Progresso do tutorial" on mobile: the same compact panel as Organizar informações (≤768px, same classes and values):
+   "Etapa X de 6", thin bar, "Etapa atual:", divider, collapsible "Etapas" list in one column with a status on the right.
+   Desktop: unchanged (the mobile-only pieces are hidden). */
+.tutorial-sidebar__bar, .tutorial-sidebar .tutorial-step-status, .tutorial-step-number__mobile { display: none; }
+@media (max-width: 768px) {
+  .tutorial-sidebar { padding: var(--space-4); }
+  .tutorial-sidebar > p:first-child { display: none; }
+  .tutorial-sidebar > strong { display: block; font-size: 1rem; line-height: 1.2; }
+  .tutorial-sidebar .tutorial-sidebar__bar { display: block; margin-top: var(--space-2); }
+  /* Not the card title style (.tutorial-sidebar > p): the same text as Organizar's .organize-progress__current. */
+  .tutorial-sidebar > .tutorial-sidebar__current { margin: var(--space-2) 0 0; color: var(--cinza-texto); font-size: .875rem; font-weight: 400; line-height: 1.4; text-transform: none; }
+  .tutorial-sidebar .tutorial-sidebar__current strong { color: var(--laranja); }
+  /* Divider and spacing of Organizar's .organize-topics wrapper, drawn on the toggle (44px tap area kept). */
+  .tutorial-sidebar .tutorial-sidebar__toggle { min-height: calc(44px + var(--space-2) + 1px); margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--cinza-borda); }
+  .tutorial-sidebar__toggle[aria-expanded="true"] .organize-topics__chevron { transform: rotate(180deg); }
+  .tutorial-sidebar ol { grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; border-top: 0; }
+  .tutorial-sidebar ol:not(.is-open) { display: none; }
+  /* Active step: laranja-claro background, semibold azul-escuro text, laranja number (as the active topic). */
+  .tutorial-sidebar .step-list__item[aria-current] { color: var(--azul-escuro); font-weight: 600; }
+  /* Number in every circle (the status on the right shows the completed ones). */
+  .tutorial-step-number__desktop { display: none; }
+  .tutorial-step-number__mobile { display: inline; }
+  .tutorial-sidebar .tutorial-step-number--past { color: var(--cinza-texto); background: var(--color-neutral-200); }
+  .tutorial-sidebar .tutorial-step-status { display: inline-block; }
+  .tutorial-sidebar .tutorial-step-status.verified-check { display: inline-grid; }
+  .tutorial-sidebar .step-list__item[aria-current] .organize-topic__status--partial { --status-cor: var(--laranja); }
+}

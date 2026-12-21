@@ -897,7 +897,7 @@ textarea {
   color: var(--laranja);
 }
 
-/* Warning (amarelo): light yellow background, yellow border and icon, text --azul-escuro. */
+/* Warning (amarelo): light yellow background, yellow border, amber icon (--amarelo-texto), text --azul-escuro. */
 .schedule-visit-notice {
   display: flex;
   align-items: center;
@@ -915,7 +915,7 @@ textarea {
 
 .schedule-visit-notice svg {
   flex-shrink: 0;
-  color: var(--amarelo);
+  color: var(--amarelo-texto);
 }
 
 @media (max-width: 760px) {
@@ -993,6 +993,8 @@ textarea {
   color: var(--color-white);
   font-size: 1rem;
   line-height: 1.65;
+  /* No orphan word on the last line ("Carta de Serviço" is joined with non-breaking spaces in home.ts). */
+  text-wrap: pretty;
 }
 
 .home-hero__visual {
@@ -1022,14 +1024,6 @@ textarea {
 .home-hero__float svg {
   width: 58%;
   height: 58%;
-}
-
-.home-hero__float--support {
-  top: 25.2%;
-  left: 4.2%;
-  width: 12.6%;
-  aspect-ratio: 1;
-  background: var(--roxo);
 }
 
 .home-hero__float--done {
@@ -1437,10 +1431,11 @@ h3 {
 
 .required-badge {
   padding: var(--space-1) var(--space-2);
-  color: var(--azul-escuro);
+  color: var(--amarelo-texto);
   font-size: 0.6875rem;
   font-weight: 800;
   background: var(--amarelo-claro);
+  border: 1px solid var(--amarelo);
   border-radius: var(--radius-sm);
 }
 
@@ -1725,8 +1720,8 @@ h3 {
 /* Status badge next to the label: "Preenchido" (filled) / "Necessário" (required and empty). */
 .field-status { display: inline-flex; align-items: center; padding: .125rem var(--space-2); font-size: .7rem; font-weight: 700; line-height: 1.4; border-radius: var(--radius-sm); }
 .field-status--filled { color: var(--verde-texto); background: var(--verde-claro); }
-/* Warning (amarelo): light yellow, yellow border, text always --azul-escuro. */
-.field-status--required { color: var(--azul-escuro); background: var(--amarelo-claro); box-shadow: inset 0 0 0 1px var(--amarelo); }
+/* Warning (amarelo): light yellow, yellow border, amber text (--amarelo-texto). */
+.field-status--required { color: var(--amarelo-texto); background: var(--amarelo-claro); box-shadow: inset 0 0 0 1px var(--amarelo); }
 
 .field-guidance-toggle { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; color: var(--azul-escuro); font: inherit; font-size: .875rem; font-weight: 600; background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
 /* Guidance = support: roxo icon. */
@@ -1872,7 +1867,7 @@ h3 {
 .guide-stepper__step--upcoming .guide-stepper__marker { --ring-color: var(--azul-escuro); color: var(--color-white); background: var(--cinza-borda); border-color: var(--cinza-borda); }
 
 /* Left column. */
-.diagnostic-highlights { gap: var(--space-3); margin-top: var(--space-6); }
+.diagnostic-highlights { gap: var(--space-3); margin-top: var(--space-6); font-size: var(--page-lead-size); line-height: var(--page-lead-leading); }
 .diagnostic-highlights li { display: flex; align-items: center; gap: var(--space-3); }
 .diagnostic-highlights li::before { content: none; }
 .diagnostic-highlights svg { flex-shrink: 0; }
@@ -1914,15 +1909,18 @@ h3 {
 .diagnostic-result-card__badge { margin: 0; padding: var(--space-1) var(--space-3); color: var(--result-badge-text); font-size: .8125rem; font-weight: 700; line-height: 1.5; background: var(--result-badge-background); border: 1px solid var(--result-badge-border); border-radius: 999px; }
 .diagnostic-result-card .diagnostic-result-card__badge { color: var(--result-badge-text); }
 .diagnostic-result-card p .diagnostic-result-card__conclusion { color: var(--azul-escuro); }
+/* "Precisamos analisar melhor": what to check, one item per question answered "Não". Same text style as the card. */
+.diagnostic-result-card__reasons { margin: 0 0 var(--space-4); padding-left: 1.25rem; color: var(--cinza-texto); line-height: 1.6; }
+.diagnostic-result-card__reasons li + li { margin-top: var(--space-1); }
 /* Tones, all from existing tokens: positive = ciano, attention = amarelo, negative = vermelho. */
 /* Positive ("Sim, pode ser cadastrado"): ciano icon circle with white check; badge on ciano-claro with ciano border and
    ciano-texto text. Every result card keeps the standard grey border; only the badge and icon circle take the tone. */
 .diagnostic-result-card--positivo { --result-tone: var(--ciano); --result-badge-background: var(--ciano-claro); --result-badge-border: var(--ciano); --result-badge-text: var(--ciano-texto); }
-.diagnostic-result-card--atencao { --result-tone: var(--amarelo); --result-badge-background: var(--amarelo-claro); --result-badge-border: var(--amarelo); --result-badge-text: var(--azul-escuro); }
-/* Text and icons on yellow are always --azul-escuro. */
-.diagnostic-result-card--atencao .diagnostic-result-card__icon { color: var(--azul-escuro); }
-/* Negative: vermelho icon; badge on vermelho-claro (its text stays grey: vermelho has no contrast on it). */
-.diagnostic-result-card--negativo { --result-tone: var(--vermelho); --result-badge-background: var(--vermelho-claro); --result-badge-border: var(--vermelho); --result-badge-text: var(--cinza-texto); }
+.diagnostic-result-card--atencao { --result-tone: var(--amarelo); --result-badge-background: var(--amarelo-claro); --result-badge-border: var(--amarelo); --result-badge-text: var(--amarelo-texto); }
+/* Alert icon in the yellow circle: --amarelo-texto, the same as the "Atenção" badge text. */
+.diagnostic-result-card--atencao .diagnostic-result-card__icon { color: var(--amarelo-texto); }
+/* Negative: vermelho icon (white X); badge on vermelho-claro with vermelho border and dark red text (--vermelho-texto). */
+.diagnostic-result-card--negativo { --result-tone: var(--vermelho); --result-badge-background: var(--vermelho-claro); --result-badge-border: var(--vermelho); --result-badge-text: var(--vermelho-texto); }
 /* Card actions, the same in every result: no divider (dividers are only for the page footer), 32px below the text,
    "Recomeçar" (subtopic button) on the left and the main action (orange forward button) on the right. */
 .diagnostic-result-card .footer-nav--card { margin-top: 0; padding-top: 0; border-top: 0; }
@@ -2085,11 +2083,11 @@ h3 {
 .charter-progress__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 .charter-progress h2 { flex: 1; margin: 0; color: var(--azul-escuro); font-size: 1rem; font-weight: 700; }
 .charter-progress__count { color: var(--cinza-texto); font-size: .875rem; }
-.charter-progress__badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); color: var(--azul-escuro); font: inherit; font-size: .8rem; font-weight: 700; background: var(--amarelo-claro); border: 1px solid var(--amarelo); border-radius: 999px; cursor: pointer; }
+.charter-progress__badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); color: var(--amarelo-texto); font: inherit; font-size: .8rem; font-weight: 700; background: var(--amarelo-claro); border: 1px solid var(--amarelo); border-radius: 999px; cursor: pointer; }
 .charter-progress__badge:focus-visible { outline: 2px solid var(--azul-escuro); outline-offset: 2px; }
 .charter-progress__badge[aria-expanded="true"] .charter-progress__chevron { transform: rotate(180deg); }
 .charter-progress__chevron { transition: transform .2s ease; }
-.charter-progress__badge:not(.charter-progress__badge--done) > svg:first-child { color: var(--amarelo); }
+.charter-progress__badge:not(.charter-progress__badge--done) > svg:first-child { color: var(--amarelo-texto); }
 .charter-progress__badge--done { color: var(--verde-texto); background: var(--verde-claro); border-color: var(--verde); cursor: default; }
 .charter-progress__bar { height: .5rem; overflow: hidden; background: var(--color-neutral-100); border-radius: 999px; }
 .charter-progress__bar span { display: block; height: 100%; background: var(--ciano); border-radius: inherit; transition: width .3s ease; }
@@ -2105,7 +2103,7 @@ h3 {
 .charter-pending button { display: flex; align-items: center; gap: var(--space-4); width: 100%; padding: var(--space-4) var(--space-6); text-align: left; font: inherit; background: transparent; border: 0; cursor: pointer; }
 .charter-pending button:hover { background: var(--color-neutral-50); }
 .charter-pending button:focus-visible { outline: 2px solid var(--azul-escuro); outline-offset: -2px; }
-.charter-pending__icon { display: grid; flex: none; width: 2rem; height: 2rem; place-items: center; color: var(--azul-escuro); font-weight: 800; background: var(--amarelo-claro); border: 1px solid var(--amarelo); border-radius: 50%; }
+.charter-pending__icon { display: grid; flex: none; width: 2rem; height: 2rem; place-items: center; color: var(--amarelo-texto); font-weight: 800; background: var(--amarelo-claro); border: 1px solid var(--amarelo); border-radius: 50%; }
 .charter-pending strong { display: block; color: var(--azul-escuro); font-size: .9rem; }
 .charter-pending small { display: block; color: var(--cinza-texto); font-size: .8rem; }
 
@@ -2211,4 +2209,11 @@ h3 {
   .diagnostic-result__intro { grid-template-rows: 1fr auto 1fr; }
   .diagnostic-result__intro .page-heading { grid-row: 2; }
   .diagnostic-result__intro .diagnostic-illustration { grid-row: 1 / -1; }
+}
+/* Result illustration: its left edge on the text's left edge (eyebrow, title), on the three results. The layers share one
+   grid cell, centered on each other as before; the box is as wide as the widest layer, so it starts at the left of the column.
+   Not in the 561–900px layout, where the illustration sits in its own column beside the title. */
+@media (min-width: 901px), (max-width: 560px) {
+  .diagnostic-result__intro .diagnostic-illustration { display: grid; width: fit-content; max-width: 100%; margin-left: 0; }
+  .diagnostic-result__intro .diagnostic-illustration img { position: static; grid-area: 1 / 1; inset: auto; margin: auto; }
 }
