@@ -1,5 +1,6 @@
 import { jargonCatalog, languageLimits, languageMessages, languageRuleVersion, significantExclusions } from "../../content/validation/linguagem-simples.ts";
 import { criarAlvosLinguagem } from "./carta.language.targets.ts";
+import { nomeServicoComecaComInfinitivo } from "./carta.suggestions.ts";
 import type { CartaServico } from "./carta.types.ts";
 import type {
   LanguageAnalysisOptions, LanguageChecklistAnswers, LanguageOccurrence, LanguageReview,
@@ -135,6 +136,14 @@ function analyzeTarget(target: LanguageTarget, options: Required<Pick<LanguageAn
   const ruleResults: LanguageRuleResult[] = [];
   const revision = options.textRevision;
   const checklist = options.checklist?.[target.fieldPath];
+
+  if (target.definitionId === "service-name") {
+    const primeiraPalavra = target.text.trim().split(/\s+/u)[0] ?? "";
+    const valid = nomeServicoComecaComInfinitivo(target.text);
+    if (!valid) occurrences.push(occurrence("service-name-action", target, languageMessages.serviceNameInfinitive, primeiraPalavra, "review", revision,
+      { start: target.text.indexOf(primeiraPalavra), end: target.text.indexOf(primeiraPalavra) + primeiraPalavra.length }));
+    ruleResults.push(result("service-name-action", valid ? "ok" : "review"));
+  }
 
   if (profile === "P") {
     const sentences = segmentarFrases(target.text, options.segmenterAvailable !== false);

@@ -1763,8 +1763,13 @@ h3 {
 .field-suggestion { display: grid; gap: var(--space-2); margin-top: var(--space-3); padding: var(--space-4) var(--space-5); color: var(--azul-escuro); font-size: .88rem; font-weight: 400; background: var(--ciano-claro); border: 1px solid color-mix(in srgb, var(--ciano) 22%, var(--color-white)); border-radius: var(--radius-md); }
 .field-suggestion p { margin: 0; }
 .field-suggestion__title { display: flex; align-items: center; gap: var(--space-2); font-weight: 700; }
-.field-suggestion__title svg { color: var(--ciano); }
+.field-suggestion__title img { flex: none; }
+.field-suggestion--success { color: #087f5b; background: #effcf8; border-color: #a7e3d0; }
+.field-suggestion--success .field-suggestion__title svg { flex: none; color: #0d9488; }
 .field-suggestion__value { justify-self: start; padding: var(--space-1) var(--space-4); font-weight: 600; background: var(--color-white); border-radius: 999px; }
+.field-suggestion__messages { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.field-suggestion__messages li { display: grid; gap: var(--space-2); line-height: 1.5; }
+.field-suggestion__messages .field-suggestion__value { display: inline-flex; }
 .field-suggestion__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); margin-top: var(--space-1); }
 .field-suggestion__apply { padding: var(--space-2) var(--space-4); color: var(--color-white); font: inherit; font-weight: 700; background: var(--azul-escuro); border: 0; border-radius: var(--radius-md); cursor: pointer; }
 /* Not a forward button, so not orange (orange is only for going forward). */
@@ -1772,6 +1777,15 @@ h3 {
 .field-suggestion__apply:focus-visible, .field-suggestion__actions a:focus-visible { outline: 2px solid var(--azul-escuro); outline-offset: 2px; }
 .field-suggestion__actions a { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--ciano-texto); font-weight: 600; text-decoration: none; }
 .field-suggestion__actions a:hover { text-decoration: underline; text-underline-offset: .2rem; }
+.charter-language-question { margin: var(--space-2) 0 0; padding: var(--space-3); border: 1px solid color-mix(in srgb, var(--color-home-cyan) 24%, var(--color-white)); border-radius: var(--radius-md); }
+.charter-language-question legend { padding: 0 var(--space-1); color: var(--color-charter-navy); font-weight: 650; }
+.charter-language-question > div { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.charter-language-question label { display: inline-flex; align-items: center; gap: var(--space-1); }
+.charter-language-question input { width: auto; }
+.charter-language-explanation { display: grid; gap: var(--space-2); margin-top: var(--space-2); padding: var(--space-3); background: var(--color-white); border-radius: var(--radius-md); }
+.charter-language-explanation label { font-weight: 650; }
+.charter-language-explanation input { width: 100%; padding: var(--space-2); border: 1px solid var(--color-neutral-300); border-radius: var(--radius-sm); }
+.charter-language-explanation .button-link { justify-self: start; }
 @media (prefers-reduced-motion: reduce) { .field-guidance, .field-guidance.is-open { transition: none; } }
 
 /* Linguagem simples page. */
