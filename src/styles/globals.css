@@ -1609,8 +1609,11 @@ h3 {
 .organize-topics .step-list__item[aria-current] { color: var(--azul-escuro); font-weight: 600; background: var(--laranja-claro); }
 .organize-topics .step-list__item[aria-current] .organize-topic__icon { color: var(--laranja); }
 .organize-topic__status--pending { width: 1rem; height: 1rem; border: 1.5px solid var(--cinza-borda); border-radius: 50%; }
-/* Some information of the topic marked: half-filled ciano circle (in progress). */
-.organize-topic__status--partial { --status-cor: var(--ciano); width: 1rem; height: 1rem; border: 1.5px solid var(--status-cor); border-radius: 50%; background: linear-gradient(90deg, var(--status-cor) 50%, transparent 50%); }
+/* Some information of the topic marked: the ciano circle fills little by little, clockwise from the top, by the share marked
+   (--topic-progress, set on the element: 1 of 5 = 20%). @property lets the fill animate when an item is marked. */
+@property --topic-progress { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.organize-topic__status--partial { --status-cor: var(--ciano); width: 1rem; height: 1rem; border: 1.5px solid var(--status-cor); border-radius: 50%; background: conic-gradient(var(--status-cor) var(--topic-progress), transparent 0); transition: --topic-progress .3s ease; }
+@media (prefers-reduced-motion: reduce) { .organize-topic__status--partial { transition: none; } }
 /* Active (selected) and in progress: laranja half circle and ring. */
 .organize-topics .step-list__item[aria-current] .organize-topic__status--partial { --status-cor: var(--laranja); }
 /* Topic heading, then one card per information (copy on the left; status pill and "Ver orientação" on the right; panel below). */
@@ -1621,24 +1624,52 @@ h3 {
 .organize-information-card { padding: var(--space-6); background: var(--color-white); border: 1px solid var(--cinza-borda); border-radius: var(--radius-card); transition: border-color .15s ease, background-color .15s ease; }
 /* Marked ("Informação reunida"): thin ciano border on ciano-clarissimo. */
 .organize-information-card.is-marked { background: var(--ciano-clarissimo); border-color: var(--ciano); }
-.organize-information-card__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-6); align-items: start; }
+/* Grid: text | status pill on the first row; "Ver exemplo" (left, under the text) and "Ver orientação" (right) on the same second row.
+   The actions wrapper is display: contents so its items sit on this grid. */
+.organize-information-card__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-6); align-items: start; }
+.organize-information-card__copy { grid-column: 1; grid-row: 1; }
 .organize-information-card__copy { display: grid; gap: var(--space-2); }
 .organize-information-card__copy h3 { margin: 0; color: var(--azul-escuro); font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
 .organize-information-card__copy p { margin: 0; color: var(--cinza-texto); font-size: .9375rem; line-height: 1.5; }
-/* Example: its own block under the description, aligned with it. */
-.organize-information-card__copy .organize-information-card__example { margin-top: var(--space-1); color: var(--cinza-texto); font-size: .875rem; font-style: italic; line-height: 1.6; }
-/* Example with several parts: "Exemplo:" alone on the first line, then one part per line ("Categoria:" upright, value in italics). */
-.organize-information-card__example--list { display: grid; gap: var(--space-1); }
-.organize-information-card__example--list > .organize-information-card__example-label { display: block; margin: 0; }
-.organize-information-card__example--list ul { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
-.organize-information-card__example-part { color: var(--cinza-texto); font-style: normal; }
-/* "Exemplo:" — same in every card (also a <p> in multi-part examples, hence the card-scoped selector over ".organize-information-card__copy p"). */
-.organize-information-card__copy .organize-information-card__example-label { color: var(--azul-escuro); font-size: .875rem; font-style: normal; font-weight: 700; line-height: inherit; }
+/* "Exemplo de preenchimento" under the description: the example looks like form fields already filled in
+   (light grey fill, thin border, azul-escuro text). Several parts: label in cinza + field per row, labels aligned.
+   Steps: one field per step, numbered title + modality in cinza, text below. Read-only: no focus, no hover. */
+.organize-example { display: grid; gap: var(--space-2); margin-top: var(--space-2); }
+.organize-information-card .organize-example p { margin: 0; }
+.organize-information-card .organize-example__label { color: var(--azul-escuro); font-size: .8125rem; font-weight: 600; line-height: 1.4; }
+.organize-information-card .organize-example__field { padding: var(--space-2) var(--space-3); color: var(--azul-escuro); font-size: .9375rem; line-height: 1.5; background: var(--color-neutral-50); border: 1px solid var(--cinza-borda); border-radius: var(--radius-md); }
+.organize-example__rows { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2) var(--space-4); align-items: center; }
+.organize-example__row { display: contents; }
+.organize-example__row-label { color: var(--cinza-texto); font-size: .8125rem; }
+.organize-example__field--full, .organize-information-card .organize-example__note { grid-column: 1 / -1; }
+.organize-information-card .organize-example__note { color: var(--cinza-texto); font-size: .875rem; }
+@media (max-width: 560px) { .organize-example__rows { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); } .organize-example__row-label { margin-top: var(--space-1); } }
+.organize-example__steps { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.organize-information-card .organize-example__step-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); color: var(--azul-escuro); font-size: .9375rem; font-weight: 700; line-height: 1.4; }
+/* white-space: pre-line: a "\n" in the text starts a new line (e.g. Online / Presencial of a Híbrida step). */
+.organize-information-card .organize-example__step-text { margin-top: 2px; white-space: pre-line; color: var(--cinza-texto); font-size: .875rem; line-height: 1.5; }
+.organize-example__tag { color: var(--cinza-texto); font-size: .75rem; font-weight: 500; }
+/* "Ver exemplo" + popup: the button sits under the description, on the same line as "Ver orientação" (same look); the popup opens below it,
+   over the content (white, thin border, soft shadow), max 34rem wide, full width on small screens. */
+.organize-example-popover { position: relative; }
+.organize-example-popover p { margin: 0; }
+.organize-example-popover__toggle { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; color: var(--azul-escuro); font: inherit; font-size: .875rem; font-weight: 600; background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
+.organize-example-popover__toggle svg { color: var(--ciano-texto); }
+.organize-example-popover__toggle:hover { text-decoration: underline; text-underline-offset: .2rem; }
+.organize-example-popover__toggle:focus-visible, .organize-example-popover__close:focus-visible { outline: 2px solid var(--azul-escuro); outline-offset: 2px; }
+.organize-example-popover__panel { position: absolute; z-index: 20; top: calc(100% + var(--space-2)); left: 0; width: min(34rem, calc(100vw - 2 * var(--page-gutter) - 2rem)); display: grid; gap: var(--space-3); padding: var(--space-4); background: var(--color-white); border: 1px solid var(--cinza-borda); border-radius: var(--radius-card); box-shadow: 0 12px 28px rgba(0, 57, 91, .14); }
+.organize-example-popover__header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.organize-information-card .organize-example-popover__header .organize-example__label { margin: 0; }
+.organize-example-popover__close { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; color: var(--cinza-texto); background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
+.organize-example-popover__close:hover { color: var(--azul-escuro); background: var(--color-neutral-100); }
+.organize-example-popover__panel .organize-example { margin-top: 0; }
 .organize-topic-card { scroll-margin-top: calc(4.1875rem + var(--space-4)); }
 .organize-topic-heading h2:focus { outline: none; }
-.organize-information-card__actions { display: grid; justify-items: end; gap: var(--space-2); }
+.organize-information-card__actions { display: contents; }
+.organize-information-card__actions .organize-status { grid-column: 2; grid-row: 1; justify-self: end; }
+.organize-information-card__actions .organize-example-popover { grid-column: 1; grid-row: 2; align-self: center; justify-self: start; }
 /* "Ver orientação" always on the right, also when the actions go below the text (mobile). */
-.organize-information-card__actions .field-guidance-toggle { justify-self: end; }
+.organize-information-card__actions .field-guidance-toggle { grid-column: 2; grid-row: 2; align-self: center; justify-self: end; }
 .organize-status { display: inline-flex; align-items: center; justify-content: center; /* Fixed width: the pill does not change size when marked (fits "Já tenho essa informação"). */ min-width: 15.5rem; gap: var(--space-2); min-height: 2.5rem; padding: var(--space-2) var(--space-4); color: var(--azul-escuro); font-size: .875rem; font-weight: 600; white-space: nowrap; background: var(--color-white); border: 1px solid var(--cinza-borda); border-radius: 999px; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
 .organize-status:hover { background: var(--color-neutral-50); }
 /* "Informação reunida": filled ciano pill (no contrasting border), white text and check; hover in ciano-texto. */
@@ -1652,8 +1683,8 @@ h3 {
 /* Guidance on this page (the shared panel keeps its colours in "Elaborar a Carta"): ciano toggle and icons, ciano/laranja compare cards. */
 .organize-page .field-guidance-toggle { color: var(--azul-escuro); }
 .organize-page .field-guidance-toggle svg { color: var(--ciano-texto); }
-.organize-page .field-guidance__title--tips svg { color: var(--ciano); }
-.organize-page .field-guidance__tips li::before { color: var(--azul-escuro); }
+.organize-page .field-guidance__title--tips svg { color: var(--laranja); }
+
 /* Prefira / Evite: very light fill + 1px solid light border (inset, so the size and spacing do not change). */
 .organize-page .compare-card--prefer { background: var(--ciano-clarissimo); box-shadow: inset 0 0 0 1px var(--ciano-borda-clara); }
 .organize-page .compare-card--prefer .compare-card__label { color: var(--ciano-texto); }
@@ -1676,7 +1707,7 @@ h3 {
 .organize-progress__current, .organize-topics__toggle { display: none; }
 .footer-nav--organize { margin-top: var(--space-10); }
 @media (max-width: 900px) { .organize-layout { grid-template-columns: 1fr; }.organize-sidebar { position: static; } }
-@media (max-width: 620px) { .organize-information-card__top { grid-template-columns: 1fr; }.organize-information-card__actions { justify-items: start; }}
+@media (max-width: 620px) { .organize-information-card__copy, .organize-information-card__actions .organize-status { grid-column: 1 / -1; } .organize-information-card__actions .organize-status { grid-row: 2; justify-self: start; } .organize-information-card__actions .organize-example-popover, .organize-information-card__actions .field-guidance-toggle { grid-row: 3; } }
 /* Mobile: compact progress panel (counter + bar + current topic, collapsible topic list) and less padding in the cards. */
 @media (max-width: 768px) {
   .organize-sidebar { padding: var(--space-4); }
@@ -1730,15 +1761,28 @@ h3 {
 .field-guidance { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .25s ease, visibility 0s linear .25s; }
 .field-guidance.is-open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .25s ease, visibility 0s; }
 .field-guidance__inner { min-height: 0; overflow: hidden; }
-.field-guidance__content { display: grid; gap: var(--space-3); margin-top: var(--space-3); padding: var(--space-5); color: var(--cinza-texto); font-size: .9375rem; font-weight: 400; line-height: 1.6; background: var(--ciano-claro); border: 1px solid var(--color-guidance-border); border-radius: var(--radius-card); }
-.field-guidance__subtitle { color: var(--azul-escuro); font-weight: 700; }
-.field-guidance__additional { display: grid; gap: var(--space-2); }
+.field-guidance__content { display: grid; gap: var(--space-6); margin-top: var(--space-3); padding: var(--space-5); color: var(--cinza-texto); font-size: .9375rem; font-weight: 400; line-height: 1.6; background: var(--ciano-claro); border: 1px solid var(--color-guidance-border); border-radius: var(--radius-card); }
+/* Sections of the panel ("Como identificar?", extra subtopic such as "Como usar letras maiúsculas e minúsculas?"): same title style,
+   text and Prefira/Evite inside; sections separated by space only (no lines). */
+.field-guidance__section { display: grid; gap: var(--space-3); }
+.field-guidance__section > .compare-cards { margin-top: var(--space-1); }
+/* Options inside "Como identificar?" (e.g. "Gratuito:", "Online:"): bold azul-escuro label + text, ciano dot; sub-options indented with a thin line. */
+.field-guidance__options-block { display: grid; gap: var(--space-2); }
+.field-guidance__options { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.field-guidance__options > li { position: relative; padding-left: var(--space-5); }
+.field-guidance__options > li::before { content: ""; position: absolute; top: .65em; left: var(--space-1); width: 6px; height: 6px; background: var(--ciano); border-radius: 50%; }
+.field-guidance__option-label { color: var(--azul-escuro); font-weight: 700; }
+.field-guidance__options--nested { margin-top: var(--space-2); padding-left: var(--space-4); border-left: 2px solid var(--cinza-borda); }
+.field-guidance__options--nested > li::before { background: var(--cinza-borda); }
+/* "Dicas": closes the panel in its own white box with a thin border; azul-escuro dots, laranja lamp icon (to balance the ciano). */
+.field-guidance__tips { display: grid; gap: var(--space-3); padding: var(--space-4) var(--space-5); background: var(--color-white); border: 1px solid var(--cinza-borda); border-radius: var(--radius-md); }
 .field-guidance__content p { margin: 0; }
 .field-guidance__title { display: flex; align-items: center; gap: var(--space-2); color: var(--azul-escuro); font-size: .95rem; font-weight: 700; }
 .field-guidance__title svg { flex: none; color: var(--ciano); }
-.field-guidance__title--tips svg { color: var(--roxo); }
-.field-guidance__tips ul { display: grid; gap: var(--space-1); margin: var(--space-2) 0 0; padding: 0 0 0 var(--space-6); color: var(--cinza-texto); font-size: .875rem; list-style: none; }
-.field-guidance__tips li::before { content: "· "; }
+.field-guidance__title--tips svg { color: var(--laranja); }
+.field-guidance__tips ul { display: grid; gap: var(--space-2); margin: 0; padding: 0; color: var(--cinza-texto); font-size: .9375rem; line-height: 1.5; list-style: none; }
+.field-guidance__tips li { position: relative; padding-left: var(--space-5); }
+.field-guidance__tips li::before { content: ""; position: absolute; top: .6em; left: var(--space-1); width: 6px; height: 6px; background: var(--azul-escuro); border-radius: 50%; }
 
 /* EVITE / PREFIRA cards (guidance panel and the Linguagem simples page). */
 .compare-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
@@ -1751,7 +1795,7 @@ h3 {
 .compare-card__label { font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .compare-card--avoid .compare-card__label { color: var(--laranja); }
 .compare-card--prefer .compare-card__label { color: var(--verde-texto); }
-.compare-card__text { color: var(--azul-escuro); font-size: .9375rem; font-style: italic; font-weight: 700; line-height: 1.5; }
+.compare-card__text { color: var(--azul-escuro); font-size: .9375rem; font-weight: 600; line-height: 1.5; }
 
 /* "Sugestão de melhoria" below the service name. */
 .field-suggestion { display: grid; gap: var(--space-2); margin-top: var(--space-3); padding: var(--space-4) var(--space-5); color: var(--azul-escuro); font-size: .88rem; font-weight: 400; background: var(--ciano-claro); border: 1px solid color-mix(in srgb, var(--ciano) 22%, var(--color-white)); border-radius: var(--radius-md); }

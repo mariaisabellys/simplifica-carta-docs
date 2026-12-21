@@ -1,11 +1,11 @@
-import { BookOpen, Check, ChevronDown, FileText, Info, Layers } from "lucide-react";
-import { useMemo, useState } from "react";
+import { BookOpen, Check, ChevronDown, FileText, Info, Layers, X } from "lucide-react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
 import { PageHeader } from "../components/ui/PageHeader";
 import { VerifiedCheck } from "../components/ui/VerifiedCheck";
 import { GuideStepper } from "../components/diagnostico/GuideStepper";
 import { FlowStepBadge } from "../components/fluxo/StepBadge";
-import { organizeInformationPageContent, type PreparationTopicId } from "../content/pages/organizar-informacoes";
+import { organizeInformationPageContent, type PreparationExampleItem, type PreparationTopicId } from "../content/pages/organizar-informacoes";
 import { GuideFooter } from "../components/fluxo/GuideFooter";
 import { SubtopicNav, type SubtopicNavAction } from "../components/ui/SubtopicNav";
 import { GuidancePanel, GuidanceToggle } from "../components/orientacao/GuidancePanel";
@@ -13,6 +13,52 @@ import { GuidancePanel, GuidanceToggle } from "../components/orientacao/Guidance
 /* Icon of each topic in the "Tópicos" list (colour per topic in globals.css, .organize-topic--<id>). */
 const topicIcons = { "about-service": FileText, requirements: BookOpen, "service-flow": Layers } as const satisfies Record<PreparationTopicId, unknown>;
 
+
+/* Content of the "Exemplo de preenchimento" popup: the example shown as form fields already filled in,
+   as it will go into the Carta. One part: one field. Several parts: label + field per line (unlabeled part = full-width field,
+   note = plain line of context). Parts with a tag (steps): one field per step, with numbered title + tag and the text below. */
+function ExampleFields({ example }: { example: string | readonly PreparationExampleItem[] }) {
+  const parts = typeof example === "string" ? null : example;
+  const stacked = parts?.some((part) => part.tag);
+  return <div className="organize-example">
+    {!parts ? <p className="organize-example__field">{example as string}</p>
+      : stacked ? <ol className="organize-example__steps">{parts.map((part) => <li key={part.label ?? part.value} className="organize-example__field">
+        <p className="organize-example__step-title">{part.label}{part.tag ? <span className="organize-example__tag">{part.tag}</span> : null}</p>
+        <p className="organize-example__step-text">{part.value}</p>
+      </li>)}</ol>
+      : <div className="organize-example__rows">{parts.map((part) => part.note
+        ? <p key={part.value} className="organize-example__note">{part.value}</p>
+        : part.label
+          ? <div key={part.label} className="organize-example__row"><span className="organize-example__row-label">{part.label.replace(/:$/, "")}</span><p className="organize-example__field">{part.value}</p></div>
+          : <p key={part.value} className="organize-example__field organize-example__field--full">{part.value}</p>)}</div>}
+  </div>;
+}
+
+/* "Ver exemplo": small button under the description, on the line of "Ver orientação", that opens a popup with the example (saves space on the card).
+   Closes with the X, with Esc (focus goes back to the button) or by clicking outside. */
+function ExamplePopover({ title, buttonLabel, closeLabel, example }: { title: string; buttonLabel: string; closeLabel: string; example: string | readonly PreparationExampleItem[] }) {
+  const [open, setOpen] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const popoverId = useId();
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => { if (!wrapperRef.current?.contains(event.target as Node)) setOpen(false); };
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(false); buttonRef.current?.focus(); } };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => { document.removeEventListener("pointerdown", onPointerDown); document.removeEventListener("keydown", onKeyDown); };
+  }, [open]);
+  return <div className="organize-example-popover" ref={wrapperRef}>
+    <button ref={buttonRef} type="button" className="organize-example-popover__toggle" aria-expanded={open} aria-controls={popoverId} onClick={() => setOpen((value) => !value)}>{buttonLabel}</button>
+    {open ? <div id={popoverId} className="organize-example-popover__panel" role="dialog" aria-label={title}>
+      <div className="organize-example-popover__header"><p className="organize-example__label">{title}</p><button type="button" className="organize-example-popover__close" aria-label={closeLabel} onClick={() => { setOpen(false); buttonRef.current?.focus(); }}><X size={16} aria-hidden="true" /></button></div>
+      <div className="organize-example">
+        <ExampleFields example={example} />
+      </div>
+    </div> : null}
+  </div>;
+}
 
 /* Status of a topic in the list: none marked, some marked, all marked. */
 type TopicStatus = "pending" | "partial" | "done";
@@ -45,6 +91,11 @@ export function OrganizarInformacoesPage() {
   ];
   const total = organizeInformationPageContent.information.length;
   const remaining = total - marked.size;
+  /* Share of the topic's information already marked (0 to 1): fills the status circle little by little. */
+  const topicProgress = (id: PreparationTopicId) => {
+    const items = organizeInformationPageContent.information.filter((item) => item.topicId === id);
+    return items.filter((item) => marked.has(item.id)).length / items.length;
+  };
   const topicStatus = (id: PreparationTopicId): TopicStatus => {
     const items = organizeInformationPageContent.information.filter((item) => item.topicId === id);
     const count = items.filter((item) => marked.has(item.id)).length;
@@ -76,7 +127,7 @@ export function OrganizarInformacoesPage() {
               <span className="step-list__label">{topic.title}</span>
               {status === "done"
                 ? <VerifiedCheck className="organize-topic__status organize-topic__status--done" size={18} />
-                : <span className={`organize-topic__status organize-topic__status--${status}`} aria-hidden="true" />}
+                : <span className={`organize-topic__status organize-topic__status--${status}`} style={{ "--topic-progress": `${topicProgress(topic.id) * 100}%` } as CSSProperties} aria-hidden="true" />}
               <span className="sr-only">{topicStatusText[status]}</span>
             </button></li>;
           })}</ul>
@@ -94,12 +145,10 @@ export function OrganizarInformacoesPage() {
                 <div className="organize-information-card__copy">
                   <h3>{item.title}</h3>
                   <p>{item.summary}</p>
-                  {typeof item.example === "string"
-                    ? <p className="organize-information-card__example"><span className="organize-information-card__example-label">{card.exampleLabel}</span> {item.example}</p>
-                    : item.example ? <div className="organize-information-card__example organize-information-card__example--list"><p className="organize-information-card__example-label">{card.exampleLabel}</p><ul>{item.example.map((part) => <li key={part.label ?? part.value}>{part.label ? <><span className="organize-information-card__example-part">{part.label}</span> </> : null}{part.value}</li>)}</ul></div> : null}
                 </div>
                 <div className="organize-information-card__actions">
                   <label className="organize-status"><input type="checkbox" className="organize-status__input" checked={isMarked} onChange={() => toggleMarked(item.id)} />{isMarked ? <Check className="organize-status__icon" size={16} strokeWidth={3} aria-hidden="true" /> : <span className="organize-status__circle" aria-hidden="true" />}<span>{isMarked ? card.marked : card.pending}</span></label>
+                  {item.example ? <ExamplePopover title={card.exampleLabel} buttonLabel={card.exampleButton} closeLabel={card.exampleClose} example={item.example} /> : null}
                   <GuidanceToggle open={isExpanded} controls={panelId} onToggle={() => setExpanded((current) => current === item.id ? null : item.id)} />
                 </div>
               </div>
