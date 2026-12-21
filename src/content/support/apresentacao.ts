@@ -52,7 +52,7 @@ export function resolveSupportPresentation(input: {
         : null,
     },
     faqSupport: {
-      title: appointmentActive ? "Receba orientação da equipe de Serviços Digitais" : "Consulte os canais de apoio",
+      title: appointmentActive ? "Receba orientação da equipe de Serviços Digitais" : "Agende uma visita com a equipe de Serviços Digitais ",
       notice: appointment.status === "ativo" ? null : appointment.notice,
       action: {
         label: appointmentActive ? "Consultar atendimento ->" : "Agendar visita ->",
