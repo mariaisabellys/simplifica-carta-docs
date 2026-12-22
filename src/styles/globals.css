@@ -756,6 +756,10 @@ textarea {
   letter-spacing: -0.035em;
 }
 
+.help-page__intro h1 span {
+  color: var(--color-home-cyan);
+}
+
 .help-page__intro > p:not(.eyebrow) {
   max-width: 34rem;
   color: var(--color-home-muted);
@@ -763,11 +767,12 @@ textarea {
 }
 
 .help-page__intro .eyebrow {
-  color: var(--help-accent);
+  color: var(--color-home-cyan);
 }
 
 .help-page__intro .eyebrow,
 .help-page__support .cta-banner__label {
+  color: #00b5d8;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -792,13 +797,9 @@ textarea {
   scroll-margin-block-start: calc(var(--sticky-header-offset, 4.25rem) + var(--space-4));
 }
 
-.help-faq:focus {
-  outline: none;
-}
-
+.help-faq:focus,
 .help-faq:focus-visible {
-  outline: 3px solid var(--help-action);
-  outline-offset: var(--space-2);
+  outline: none;
 }
 
 
@@ -814,7 +815,7 @@ textarea {
 .help-page__support .cta-banner__icon {
   width: 4.5rem;
   height: 4.5rem;
-  background: #ffa066;;
+  background: #ffa066;
 }
 
 .help-page__support .button-link--primary {

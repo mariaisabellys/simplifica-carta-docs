@@ -15,8 +15,9 @@ export type FaqItem = {
 };
 
 export const helpPageContent = {
-  title: "Dúvidas frequentes",
-  tagline: "Uma resposta quando você precisa.",
+  title: "Uma resposta",
+  titleHighlight: "quando você precisa.",
+  tagline: "Dúvidas frequentes",
   description:
     "Encontre respostas rápidas para dúvidas que podem surgir durante o cadastro dos serviços.",
   primaryAction: {
