@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import { CalendarDays, CheckCircle2, Clock3, Mail } from "lucide-react";
+import { AlertTriangle, CalendarDays, CheckCircle2, Clock3, Mail } from "lucide-react";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
 import { ButtonLink } from "../components/ui/ButtonLink";
 import { EmailCopyControl } from "../components/ajuda/EmailCopyControl";
@@ -12,7 +12,11 @@ import type { AttendanceContext, AttendanceFields, AttendanceReceipt, Attendance
 import "../styles/appointment.css";
 import { BackArrow, ForwardArrow } from "../components/ui/NavArrow";
 import { FooterNav } from "../components/ui/FooterNav";
+import { HeroBubbles, type HeroBubble } from "../components/ui/HeroBubbles";
 import { pageBackLink } from "../features/fluxo/fluxo";
+import { ORIGEM_DIAGNOSTICO, ORIGEM_DIAGNOSTICO_GUIA, readOrigem } from "../app/breadcrumbs";
+import { obterRespostaDoDiagnostico } from "../content/diagnostico/condicoes";
+import { hasCompleteAnswers, loadDiagnosticoSession } from "../features/diagnostico/diagnostico.state";
 
 type Stage = "entry" | "calendar" | "form" | "review" | "result" | "recovery";
 type FieldErrors = Partial<Record<AppointmentFieldId, string>>;
@@ -139,24 +143,20 @@ function errorMessage(error: unknown) {
   return "Não foi possível confirmar o resultado da solicitação. Verifique o status antes de tentar novamente.";
 }
 
-function AppointmentHero() {
-  return (
-    <section className="appointment-hero">
-      <div className="appointment-hero__inner page-container">
-        <Breadcrumb path="/preciso-de-ajuda" variant="on-dark" />
-        <div className="appointment-hero__content">
-          <div>
-            <p className="appointment-hero__eyebrow">Orientação para preparar sua Carta</p>
-            <h1>{scheduledServiceContent.entry.title}</h1>
-            <p>{scheduledServiceContent.entry.description}</p>
-          </div>
-          <div className="appointment-hero__questions" aria-hidden="true">
-            <span>?</span><span>?</span><span>?</span><span>?</span><span>?</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+const heroQuestions: readonly HeroBubble[] = [
+  { position: "center", tone: "ciano", content: "?" },
+  { position: "topRight", tone: "laranja", content: "?" },
+  { position: "topLeft", tone: "azul", content: "?" },
+  { position: "bottomLeft", tone: "azul-claro", content: "?" },
+  { position: "bottomRight", tone: "creme", content: "?" },
+];
+
+/* Opened from "Consultar ajuda" on a "Não é um serviço" result: that result does not lead to "Elaborar a Carta". */
+function cameFromNotAService() {
+  const origem = readOrigem();
+  if (origem !== ORIGEM_DIAGNOSTICO && origem !== ORIGEM_DIAGNOSTICO_GUIA) return false;
+  const { answers, completed } = loadDiagnosticoSession();
+  return completed && hasCompleteAnswers(answers) && obterRespostaDoDiagnostico(answers) === "nao-e-servico";
 }
 
 function AppointmentProgress({ stage }: { stage: Stage }) {
@@ -201,6 +201,7 @@ export function AtendimentoAgendadoPage() {
   const [recoveryExpired, setRecoveryExpired] = useState(false);
 
   const content = scheduledServiceContent;
+  const hideFormLink = useMemo(cameFromNotAService, []);
   const appointmentChannel = content.entry.channels.find((channel) => channel.id === "atendimento-agendado")!;
   const emailChannel = content.entry.channels.find((channel) => channel.id === "suporte-email")!;
   const datesWithSlots = useMemo(() => {
@@ -415,18 +416,35 @@ export function AtendimentoAgendadoPage() {
 
   function renderEntry() {
     return (
-      <section className="appointment-channel-entry" aria-labelledby="appointment-entry-title">
-        <div className="appointment-channel-entry__intro">
-          <p className="eyebrow">{content.entry.title}</p>
-          <h2 id="appointment-entry-title">Escolha como quer receber orientação</h2>
-          <p>{content.entry.description}</p>
-          {content.entry.unavailableNotice ? <p className="appointment-alert" role="status">{content.entry.unavailableNotice}</p> : null}
-          {notice ? <p className="appointment-alert" role="status">{notice}</p> : null}
-        </div>
+      <section className="appointment-channel-entry" aria-label="Canais de apoio">
+        {content.entry.unavailableNotice ? <p className="appointment-alert" role="status">{content.entry.unavailableNotice}</p> : null}
+        {notice ? <p className="appointment-alert" role="status">{notice}</p> : null}
         <div className="appointment-channel-grid">
-          <article className="appointment-channel-card">
-            <CalendarDays aria-hidden="true" size={32} />
-            <h3>{appointmentChannel.title}</h3>
+          <article className="appointment-channel-card appointment-channel-card--email">
+            <span className="appointment-channel-card__icon" aria-hidden="true"><Mail size={24} /></span>
+            <h2>{emailChannel.title}</h2>
+            <p>{emailChannel.description}</p>
+            <div className="appointment-email-box">
+              <p className="appointment-email-box__address">
+                <span>{emailChannel.addressLabel}</span>
+                <strong>{emailChannel.email}</strong>
+              </p>
+              {emailChannel.action?.kind === "copy-email" && emailSupportContent.copyAction ? <EmailCopyControl
+                address={emailChannel.action.value}
+                enabled
+                label={emailSupportContent.copyAction.label}
+                successMessage={emailSupportContent.copyAction.successMessage}
+                failureMessage={emailSupportContent.copyAction.failureMessage}
+              /> : null}
+            </div>
+            {emailChannel.action?.kind === "copy-email" ? null : (
+              <p className="appointment-alert">{emailChannel.state.status === "ativo" ? "O canal de e-mail está temporariamente indisponível." : emailChannel.state.notice}</p>
+            )}
+          </article>
+
+          <article className="appointment-channel-card appointment-channel-card--schedule">
+            <span className="appointment-channel-card__icon" aria-hidden="true"><CalendarDays size={24} /></span>
+            <h2>{appointmentChannel.title}</h2>
             <p>{appointmentChannel.description}</p>
             {appointmentChannel.state.status === "ativo" && appointmentChannel.action?.kind === "open-calendar" ? (
               <button className="appointment-button appointment-button--primary appointment-button--forward" type="button" onClick={beginAppointment} disabled={loadingContext || marker !== null || stage !== "entry"}>
@@ -435,34 +453,16 @@ export function AtendimentoAgendadoPage() {
               </button>
             ) : (
               <div className="appointment-channel-card__unavailable">
-                <strong>Indisponível no momento</strong>
-                <p>{appointmentChannel.state.status === "ativo" ? "A agenda ainda não foi liberada pelo serviço de atendimento." : appointmentChannel.state.notice}</p>
+                <AlertTriangle size={20} aria-hidden="true" />
+                <div>
+                  <strong>Indisponível no momento</strong>
+                  <p>{appointmentChannel.state.status === "ativo" ? "A agenda ainda não foi liberada pelo serviço de atendimento." : appointmentChannel.state.notice}</p>
+                </div>
               </div>
             )}
           </article>
-
-          <article className="appointment-channel-card appointment-channel-card--email">
-            <Mail aria-hidden="true" size={32} />
-            <h3>{emailChannel.title}</h3>
-            <p>{emailChannel.description}</p>
-            <div className="appointment-email-address">
-              <strong>{emailChannel.addressLabel}:</strong> <span>{emailChannel.email}</span>
-            </div>
-            {emailChannel.action?.kind === "copy-email" ? (
-              <>
-                {emailChannel.copyInstruction ? <p>{emailChannel.copyInstruction}</p> : null}
-                {emailSupportContent.copyAction ? <EmailCopyControl
-                  address={emailChannel.action.value}
-                  enabled
-                  label={emailSupportContent.copyAction.label}
-                  successMessage={emailSupportContent.copyAction.successMessage}
-                  failureMessage={emailSupportContent.copyAction.failureMessage}
-                /> : null}
-              </>
-            ) : <p className="appointment-channel-card__unavailable">{emailChannel.state.status === "ativo" ? "O canal de e-mail está temporariamente indisponível." : emailChannel.state.notice}</p>}
-          </article>
         </div>
-        <FooterNav label="Outros caminhos" back={pageBackLink("/preciso-de-ajuda")} next={{ href: content.entry.returns[1].href, label: content.entry.returns[1].label }} />
+        <FooterNav label="Outros caminhos" back={pageBackLink("/preciso-de-ajuda")} next={hideFormLink ? undefined : { href: content.entry.returns[1].href, label: content.entry.returns[1].label }} />
       </section>
     );
   }
@@ -662,7 +662,15 @@ export function AtendimentoAgendadoPage() {
 
   return (
     <div className="appointment-page">
-      <AppointmentHero />
+      {/* The same full-width gradient hero as "Explorar por etapas". */}
+      <header className="explore-hero">
+        <div className="explore-intro page-container">
+          <Breadcrumb path="/preciso-de-ajuda" variant="on-dark" />
+          <h1>{content.entry.title}</h1>
+          <p>{content.entry.description}</p>
+          <HeroBubbles items={heroQuestions} />
+        </div>
+      </header>
       <div className="appointment-content page-container">
         {marker && stage === "entry" ? (
           <section className="appointment-stage-card appointment-recovery" aria-labelledby="appointment-recovery-title">

@@ -127,6 +127,7 @@ export const routes: AppRoute[] = [
     path: "/preciso-de-ajuda",
     label: "Atendimento agendado",
     Component: AtendimentoAgendadoPage,
+    darkHero: true,
     figmaNodeId: "425:201",
     specId: "014-atendimento-agendado",
     layoutType: "support",
