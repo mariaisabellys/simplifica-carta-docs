@@ -18,6 +18,11 @@ import { navegacaoEtapasContent } from "../content/fluxo/navegacao";
 
 const icons = [MonitorCog, LogIn, ScanSearch, FilePlusCorner, ClipboardCheck, Send];
 
+/* The names between quotes are what the user looks for on the platform (menus, buttons): shown in bold. */
+function boldQuoted(text: string) {
+  return text.split(/("[^"]+")/).map((part, index) => index % 2 ? <strong key={index}>{part}</strong> : part);
+}
+
 function readStep() {
   const values = new URLSearchParams(window.location.search).getAll("etapa");
   const value = values.length === 1 ? values[0] : null;
@@ -137,7 +142,7 @@ export function TutorialParaibaDigitalPage() {
           {"description" in step && <p className="tutorial-description">{step.description}</p>}
           {"instructions" in step && <section className="tutorial-instructions">
             <h3>{step.instructionsTitle}</h3>
-            <ol>{step.instructions.map((instruction, index) => <li key={instruction}><span aria-hidden="true">{index + 1}</span>{instruction}</li>)}</ol>
+            <ol>{step.instructions.map((instruction, index) => <li key={instruction}><span aria-hidden="true">{index + 1}</span><div>{boldQuoted(instruction)}</div></li>)}</ol>
           </section>}
           {"cartaData" in step ? <>
             <TutorialCartaData />
