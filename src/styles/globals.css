@@ -195,235 +195,196 @@ textarea {
   margin-inline: auto;
 }
 
-.charter-intro {
-  background: var(--color-white);
-}
+/* ===== "O que é a Carta?" ===== */
+.charter-page { padding-bottom: var(--space-16); }
 
-.charter-intro__grid {
+/* Icon tile of the page: lucide outline icon, 24px, on a soft background (as the cards of "Preciso de ajuda"). */
+.charter-icon {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(20rem, 0.9fr);
-  align-items: center;
-  gap: clamp(2rem, 7vw, 7rem);
-  padding-block: 0 clamp(3rem, 7vw, 6rem);
+  flex: 0 0 var(--space-12);
+  width: var(--space-12);
+  height: var(--space-12);
+  place-items: center;
+  color: var(--ciano-texto);
+  background: var(--ciano-icone-fundo);
+  border-radius: var(--radius-explore-icon);
 }
+.charter-icon--roxo { color: var(--roxo); background: var(--roxo-claro); }
+.charter-icon--laranja { color: color-mix(in srgb, var(--laranja) 85%, #000); background: var(--laranja-claro); }
+.charter-icon--verde { color: var(--verde-texto); background: var(--verde-claro); }
+.charter-icon--rosa { color: var(--rosa); background: var(--rosa-claro); }
+.charter-icon--amarelo { color: var(--amarelo-texto); background: var(--amarelo-claro); }
+.charter-icon--azul { color: var(--azul-escuro); background: color-mix(in srgb, var(--azul-escuro) 10%, var(--color-white)); }
+.charter-icon--solid-laranja { color: var(--color-white); background: var(--laranja); }
+.charter-icon--solid-ciano { color: var(--color-white); background: var(--ciano); }
+.charter-icon--solid-roxo { color: var(--color-white); background: var(--roxo-vivo); }
 
-.charter-intro__copy {
-  max-width: 42rem;
-}
+.charter-page h2 { color: var(--azul-escuro); }
 
-.charter-intro h1 {
-  max-width: 38rem;
-  margin-bottom: var(--space-5);
+.charter-page h3,
+.legal-reference-item h4 {
+  margin: 0 0 var(--space-1);
   color: var(--azul-escuro);
-  font-size: clamp(2.25rem, 4vw, 2.8125rem);
+  font-size: 1rem;
+  line-height: 1.35;
 }
 
-.charter-intro__copy > p:last-child {
-  max-width: 39rem;
-  margin-bottom: 0;
-  color: var(--cinza-texto);
-  font-size: 1.125rem;
-  line-height: 1.65;
-}
-
-.importance-panel {
-  padding: clamp(1.5rem, 4vw, 2.5rem);
-  background: var(--color-charter-cream-strong);
-  border-radius: var(--radius-charter-card);
-}
-
-.importance-panel h2,
-.foundations-section h2,
-.information-section h2,
-.legislation-section h2 {
-  color: var(--azul-escuro);
-}
-
-.importance-panel h2 {
-  margin-bottom: var(--space-6);
-  font-size: 1.75rem;
-}
-
-.importance-panel ul {
+.importance-grid,
+.foundations-grid {
   display: grid;
-  gap: var(--space-5);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.importance-panel li {
+.importance-card,
+.foundation-card {
   display: flex;
   align-items: flex-start;
   gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--color-white);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--radius-xl);
 }
 
-/* "Por que é importante?": white check in a verde circle (positive). */
-.importance-panel__check {
-  display: grid;
-  flex: 0 0 1.75rem;
-  width: 1.75rem;
-  height: 1.75rem;
-  place-items: center;
-  color: var(--color-white);
-  background: var(--verde);
-  border-radius: 50%;
+/* Translucent card on the blue band. */
+.importance-card {
+  background: color-mix(in srgb, var(--color-white) 6%, transparent);
+  border-color: color-mix(in srgb, var(--color-white) 22%, transparent);
 }
 
-.importance-panel h3,
-.foundation-card h3 {
-  margin-bottom: var(--space-1);
-  color: var(--azul-escuro);
-  font-size: 1rem;
-}
+.charter-page .importance-card h3 { margin-bottom: var(--space-2); font-size: 1.1875rem; line-height: 1.35; }
 
-.importance-panel p,
-.foundation-card p {
+.importance-card p,
+.foundation-card p,
+.service-information-card p,
+.legal-reference-item p {
   margin: 0;
   color: var(--cinza-texto);
+  font-size: 0.9375rem;
   line-height: 1.55;
 }
 
-.foundations-section {
-  color: var(--color-white);
-  background: var(--gradient-charter-foundations);
+/* Blue bands of the page: "Quem ganha com a Carta de Serviço?" and "Veja na prática". */
+.importance-section,
+.charter-example {
+  padding-block: var(--space-16);
+  background: var(--gradient-explore-hero);
 }
 
-.foundations-section .page-container {
-  padding-block: clamp(3rem, 7vw, 5.5rem);
-}
+.importance-section { margin-top: var(--space-16); }
 
-.foundations-section h2 {
-  margin-bottom: var(--space-4);
-  color: var(--color-white);
-  font-size: clamp(2rem, 3.5vw, 2.5rem);
-}
+.charter-page .importance-section h2,
+.charter-page .charter-example h2,
+.charter-page .importance-card h3 { color: var(--color-white); }
 
-.foundations-section__description {
-  max-width: 62rem;
-  margin-bottom: var(--space-8);
-  color: var(--color-text-on-dark);
-  font-size: 1.125rem;
-  line-height: 1.65;
-}
+.importance-card p { color: var(--color-text-on-dark); }
 
-.foundations-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6);
-}
+.charter-section { padding-top: var(--space-16); }
+.charter-section--before-band { padding-bottom: var(--space-16); }
 
-.foundation-card {
-  display: flex;
-  gap: var(--space-4);
-  padding: var(--space-6);
-  background: rgba(255, 255, 255, 0.06);
-  border: 2px solid var(--laranja);
-  border-radius: var(--radius-charter-card);
-}
+.charter-section__heading { margin-bottom: var(--space-8); }
 
-.foundation-card--public-agency {
-  border-color: var(--ciano);
-}
-
-.foundation-card > img {
-  flex: 0 0 2rem;
-  width: 2rem;
-  height: 2rem;
-  object-fit: contain;
-}
-
-.foundation-card h3 {
-  color: var(--color-white);
-}
-
-.foundation-card p {
-  color: var(--color-text-on-dark);
-}
-
-.information-section {
-  padding-block: clamp(3.5rem, 8vw, 6rem);
-}
-
-.information-section__heading {
-  max-width: 48rem;
-  margin: 0 auto var(--space-10);
-  text-align: center;
-}
-
-.information-section__heading h2 {
-  margin-bottom: var(--space-3);
-  font-size: clamp(2rem, 3.5vw, 2.5rem);
-}
-
-.information-section__heading p {
+.charter-section__heading p,
+.charter-section__subheading p {
+  max-width: var(--page-lead-max);
   margin: 0;
   color: var(--cinza-texto);
-  line-height: 1.6;
+  line-height: var(--page-lead-leading);
 }
 
+/* "Legislação aplicável", inside the "Fundamentos" block. */
+.charter-section__subheading { margin-block: var(--space-12) var(--space-6); }
+.charter-page .charter-section__subheading h3 { font-size: 1.5rem; }
+
+.importance-section .charter-section__heading p,
+.charter-example .charter-section__heading p { color: var(--color-text-on-dark); }
+
+/* 10 fields: 5 + 5, or 2 per row on smaller screens, so no card is left alone. */
 .service-information-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--space-5);
 }
 
 .service-information-card {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
   gap: var(--space-4);
-  min-height: 8rem;
-  padding: var(--space-6);
+  padding: var(--space-5);
   background: var(--color-white);
   border: 1px solid var(--cinza-borda);
-  border-radius: var(--radius-charter-card);
+  border-radius: var(--radius-xl);
 }
 
-/* Field icon: the SVG as a mask, painted in the color of its topic (as in "Organizar informações"). */
-.service-information-card__icon {
-  flex: 0 0 2.1875rem;
-  width: 2.1875rem;
-  height: 2.1875rem;
-  background: var(--topic-color, var(--ciano));
-  -webkit-mask: var(--icon) center / contain no-repeat;
-  mask: var(--icon) center / contain no-repeat;
+@media (max-width: 1080px) {
+  .service-information-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.service-information-card--about-service { --topic-color: var(--verde); }
-.service-information-card--requirements { --topic-color: var(--ciano); }
-.service-information-card--service-flow { --topic-color: var(--roxo); }
+.charter-example__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  color: var(--color-white);
+  font-weight: 700;
+  text-decoration: none;
+}
 
-.service-information-card h3 {
+.charter-example__link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* A finished Carta: name and description on top, the main fields in columns below. */
+.charter-sheet {
+  overflow: hidden;
+  background: var(--color-white);
+  border-top: 6px solid var(--laranja);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-explore-card);
+}
+
+.charter-sheet__header { padding: var(--space-8) var(--space-8) var(--space-6); }
+
+.charter-sheet .charter-sheet__label {
   margin-bottom: var(--space-2);
-  color: var(--azul-escuro);
-  font-size: 1.125rem;
+  color: var(--ciano);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.service-information-card p {
+.charter-sheet__header h3 { margin-bottom: var(--space-2); font-size: 1.5rem; }
+
+.charter-sheet p,
+.charter-sheet li {
   margin: 0;
   color: var(--cinza-texto);
   font-size: 0.9375rem;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
-.legislation-section {
-  padding-block: clamp(3.5rem, 8vw, 6rem);
-  background: var(--color-background-default);
+.charter-sheet__fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin: 0 var(--space-8);
+  padding-block: var(--space-6) var(--space-8);
+  border-top: 1px solid var(--cinza-borda);
 }
 
-.legislation-section__heading {
-  margin-bottom: var(--space-8);
+.charter-sheet h4 {
+  margin: 0 0 var(--space-3);
+  color: var(--azul-escuro);
+  font-size: 1rem;
+  line-height: 1.35;
 }
 
-.legislation-section__heading h2 {
-  margin-bottom: var(--space-2);
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
-}
-
-.legislation-section__heading p {
-  margin: 0;
-  color: var(--cinza-texto);
-}
+.charter-sheet ul,
+.charter-sheet ol { display: grid; gap: var(--space-2); margin: 0; padding-left: var(--space-5); }
+.charter-sheet li::marker { color: color-mix(in srgb, var(--laranja) 85%, #000); font-weight: 700; }
 
 .legal-reference-list {
   display: grid;
@@ -432,60 +393,16 @@ textarea {
 
 .legal-reference-item {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-5);
   padding: var(--space-5) var(--space-6);
   background: var(--color-white);
   border: 1px solid var(--cinza-borda);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xl);
 }
 
-/* Balance icon (mask) and "LEI FEDERAL" / "DECRETO FEDERAL" tag in roxo: reference. */
-.legal-reference-item__icon {
-  width: 2.5rem;
-  height: 2.5rem;
-  background: var(--roxo);
-  -webkit-mask: var(--icon) center / contain no-repeat;
-  mask: var(--icon) center / contain no-repeat;
-}
-
-.legal-reference-item__kind {
-  margin-bottom: var(--space-1);
-  color: var(--roxo);
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.legal-reference-item h3 {
-  display: inline;
-  margin-right: var(--space-3);
-  color: var(--azul-escuro);
-  font-size: 1.125rem;
-}
-
-.legal-reference-item__body > p:last-child {
-  display: inline;
-  color: var(--cinza-texto);
-  line-height: 1.5;
-}
-
-.legal-reference-item > a {
-  min-width: 6rem;
-  padding: 0.625rem 0.875rem;
-  color: var(--azul-escuro);
-  font-weight: 800;
-  text-align: center;
-  text-decoration: none;
-  border: 1px solid var(--azul-escuro);
-  border-radius: var(--radius-md);
-}
-
-.legal-reference-item > a:hover {
-  color: var(--color-white);
-  background: var(--ciano-texto);
-}
+.legal-reference-item .button-link:hover { background: var(--color-neutral-100); }
 
 .sr-only {
   position: absolute;
@@ -1511,13 +1428,10 @@ h3 {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .charter-intro__grid,
-  .foundations-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .service-information-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .importance-grid,
+  .foundations-grid,
+  .charter-sheet__fields {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1558,11 +1472,29 @@ h3 {
   }
 
   .service-information-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-information-card {
+    flex-direction: row;
+  }
+
+  .importance-card {
+    padding: var(--space-5);
+  }
+
+  .charter-sheet__header {
+    padding: var(--space-6) var(--space-5) var(--space-5);
+  }
+
+  .charter-sheet__fields {
+    margin-inline: var(--space-5);
   }
 
   .legal-reference-item {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    padding: var(--space-5);
   }
 
   .legal-reference-item > a {

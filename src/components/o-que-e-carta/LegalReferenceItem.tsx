@@ -1,6 +1,5 @@
-import type { CSSProperties } from "react";
+import { ExternalLink, Scale } from "lucide-react";
 import type { LegalReference } from "../../content/pages/o-que-e-carta";
-import legislationIcon from "../../assets/o-que-e-carta-servico/legislacao.svg";
 
 type LegalReferenceItemProps = {
   reference: LegalReference;
@@ -9,15 +8,14 @@ type LegalReferenceItemProps = {
 export function LegalReferenceItem({ reference }: LegalReferenceItemProps) {
   return (
     <article className="legal-reference-item">
-      {/* Balance icon as a mask, drawn in roxo (reference). */}
-      <span className="legal-reference-item__icon" style={{ "--icon": `url("${legislationIcon}")` } as CSSProperties} aria-hidden="true" />
+      <span className="charter-icon charter-icon--azul" aria-hidden="true"><Scale /></span>
       <div className="legal-reference-item__body">
-        <p className="legal-reference-item__kind">{reference.kind}</p>
-        <h3>{reference.number}/{reference.year}</h3>
+        <h4>{reference.kind} nº {reference.number}/{reference.year}</h4>
         <p>{reference.summary}</p>
       </div>
-      <a href={reference.href} target="_blank" rel="noopener noreferrer">
-        {reference.actionLabel}<span aria-hidden="true"> ↗</span><span className="sr-only"> (abre em nova aba)</span>
+      <a className="button-link button-link--outline-navy" href={reference.href} target="_blank" rel="noopener noreferrer">
+        {reference.actionLabel}<ExternalLink aria-hidden="true" />
+        <span className="sr-only"> {reference.kind} nº {reference.number}/{reference.year} (abre em nova aba)</span>
       </a>
     </article>
   );

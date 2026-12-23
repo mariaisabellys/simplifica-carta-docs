@@ -30,6 +30,9 @@
   --roxo: #7B2D8B;
   --roxo-hover: #6A2678; /* Hover de botões com fundo --roxo. */
   --roxo-claro: #F2EAF3; /* --roxo a 10% sobre branco. */
+  --roxo-vivo: #A855C0; /* Só para ícone branco sobre faixa azul-escura, onde o --roxo some. */
+  --rosa: #B8326F; /* Só no ícone de cards com cores variadas ("O que é a Carta?"). */
+  --rosa-claro: #FBEAF1;
   --amarelo: #F2C14E;
   --amarelo-claro: #FDF6E3;
   --amarelo-texto: #8A5A00; /* Âmbar escuro: texto e ícone de selos amarelos (fundo --amarelo-claro, borda --amarelo). */
@@ -118,8 +121,6 @@
   --container-wide: 1280px;
   --gradient-explore-hero: linear-gradient(90deg, var(--color-explore-hero-start), var(--color-explore-hero-middle) 50%, var(--color-explore-hero-end));
 
-  --color-charter-cream-strong: rgba(255, 235, 209, 0.7);
-  --gradient-charter-foundations: linear-gradient(90deg, var(--azul-escuro), #0f3e66 50%, #0388af);
   --radius-charter-card: 1.25rem;
   --shadow-diagnostic-card: 0 4px 4px rgba(0, 0, 0, 0.25);
   --radius-diagnostic-card: 1.25rem;
