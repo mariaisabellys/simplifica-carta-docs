@@ -14,9 +14,6 @@ import { BackArrow, ForwardArrow } from "../components/ui/NavArrow";
 import { FooterNav } from "../components/ui/FooterNav";
 import { HeroBubbles, type HeroBubble } from "../components/ui/HeroBubbles";
 import { pageBackLink } from "../features/fluxo/fluxo";
-import { ORIGEM_DIAGNOSTICO, ORIGEM_DIAGNOSTICO_GUIA, readOrigem } from "../app/breadcrumbs";
-import { obterRespostaDoDiagnostico } from "../content/diagnostico/condicoes";
-import { hasCompleteAnswers, loadDiagnosticoSession } from "../features/diagnostico/diagnostico.state";
 
 type Stage = "entry" | "calendar" | "form" | "review" | "result" | "recovery";
 type FieldErrors = Partial<Record<AppointmentFieldId, string>>;
@@ -151,14 +148,6 @@ const heroQuestions: readonly HeroBubble[] = [
   { position: "bottomRight", tone: "creme", content: "?" },
 ];
 
-/* Opened from "Consultar ajuda" on a "Não é um serviço" result: that result does not lead to "Elaborar a Carta". */
-function cameFromNotAService() {
-  const origem = readOrigem();
-  if (origem !== ORIGEM_DIAGNOSTICO && origem !== ORIGEM_DIAGNOSTICO_GUIA) return false;
-  const { answers, completed } = loadDiagnosticoSession();
-  return completed && hasCompleteAnswers(answers) && obterRespostaDoDiagnostico(answers) === "nao-e-servico";
-}
-
 function AppointmentProgress({ stage }: { stage: Stage }) {
   const current = stage === "result" ? 3 : Math.max(1, stepOrder.indexOf(stage) + 1);
   const labels = ["Escolha data e horário", "Preencha seus dados", "Revise a solicitação"];
@@ -201,7 +190,6 @@ export function AtendimentoAgendadoPage() {
   const [recoveryExpired, setRecoveryExpired] = useState(false);
 
   const content = scheduledServiceContent;
-  const hideFormLink = useMemo(cameFromNotAService, []);
   const appointmentChannel = content.entry.channels.find((channel) => channel.id === "atendimento-agendado")!;
   const emailChannel = content.entry.channels.find((channel) => channel.id === "suporte-email")!;
   const datesWithSlots = useMemo(() => {
@@ -462,7 +450,7 @@ export function AtendimentoAgendadoPage() {
             )}
           </article>
         </div>
-        <FooterNav label="Outros caminhos" back={pageBackLink("/preciso-de-ajuda")} next={hideFormLink ? undefined : { href: content.entry.returns[1].href, label: content.entry.returns[1].label }} />
+        <FooterNav label="Outros caminhos" back={pageBackLink("/preciso-de-ajuda")} />
       </section>
     );
   }
