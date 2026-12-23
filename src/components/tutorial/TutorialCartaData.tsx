@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AlertTriangle, Copy } from "lucide-react";
+import { AlertTriangle, Copy, Info } from "lucide-react";
 import { tutorialCartaDataContent as content } from "../../content/tutorial/paraiba-digital";
 import { useCartaSession } from "../../features/carta/CartaSessionProvider";
 import { hasMissingTutorialInformation, projectCartaForTutorial, type TutorialField } from "../../features/carta/carta.tutorial";
@@ -49,7 +49,9 @@ function CopyField({ field }: { field: TutorialField }) {
     {field.copyable && hasText ? <>
       <div className="tutorial-data-value">
         <label htmlFor={`${id}-text`}>{field.label}</label>
-        <textarea id={`${id}-text`} rows={Math.min(4, Math.max(field.value.length > 120 ? 4 : 1, field.value.split("\n").length))} readOnly value={field.value} aria-describedby={`${id}-status`} />
+        <div className="tutorial-data-text" data-value={field.value}>
+          <textarea id={`${id}-text`} rows={1} readOnly value={field.value} aria-describedby={`${id}-status`} />
+        </div>
       </div>
       <button className="tutorial-button tutorial-button--secondary" type="button" aria-disabled={pending} onClick={copy} aria-label={content.copyActionLabelTemplate.replace("{field}", field.label)}><Copy size={16} aria-hidden="true" />{pending ? "Copiando…" : "Copiar"}</button>
       <p id={`${id}-status`} role="status">{status || (pending ? "Cópia em andamento. A seleção manual continua disponível." : "")}</p>
@@ -57,15 +59,29 @@ function CopyField({ field }: { field: TutorialField }) {
   </div>;
 }
 
+/* Same compact card as "Dica importante" in Organizar informações (ciano variant). Always shown. */
+export function TutorialTip() {
+  return <aside className="cta-banner cta-banner--ciano organize-tip tutorial-tip" aria-labelledby="tutorial-tip-title">
+    <span className="cta-banner__icon" aria-hidden="true"><Info size={20} strokeWidth={2.5} /></span>
+    <div className="cta-banner__content organize-tip__copy">
+      <p className="cta-banner__label organize-tip__label">{content.tip.label}</p>
+      <p className="cta-banner__title" id="tutorial-tip-title">{content.tip.title}</p>
+      <p>{content.tip.text}</p>
+    </div>
+  </aside>;
+}
+
 export function TutorialCartaData() {
   const { carta } = useCartaSession();
   const groups = organizeTutorialSteps(projectCartaForTutorial(carta));
   return <section id="tutorial-dados" className="tutorial-data" aria-labelledby="tutorial-step-title" tabIndex={-1}>
     <p className="tutorial-description">{content.description}</p>
-    <p className="tutorial-description">{content.manualChoiceNotice}</p>
     {hasMissingTutorialInformation(carta) && <div className="tutorial-notice">
-      <AlertTriangle className="tutorial-notice-icon" size={18} aria-hidden="true" />
-      <p className="tutorial-notice-content">Algumas informações da sua Carta ainda não foram preenchidas. <a href={withFluxo("/formulario-carta")}>Preencher Carta</a></p>
+      <span className="tutorial-notice-icon" aria-hidden="true"><AlertTriangle size={16} /></span>
+      <div className="tutorial-notice-content">
+        <p>Sua Carta ainda está incompleta</p>
+        <a href={withFluxo("/formulario-carta")}>Preencher Carta</a>
+      </div>
     </div>}
     <TutorialMiniStepper title={content.title} emptyText={content.emptyTextValue}
       steps={groups.flatMap((group, index) => group.steps.length ? group.steps.map(step => ({

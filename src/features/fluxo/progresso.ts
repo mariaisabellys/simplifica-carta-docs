@@ -8,7 +8,7 @@ import { guideSteps, readFluxo, type Fluxo, type GuideStepId } from "./fluxo";
 /* What each step asks before the GUIDE lets the user move on ("Explorar por etapas" never locks):
    - identificar: the diagnostic finished with a positive result (a service, self-service included);
    - elaborar: the Carta has no pending issue (the same check as "Revisar Carta");
-   - publicar: last step; its "Concluir guia" is unlocked by the tutorial page itself (step 6 of 6). */
+   - publicar: last step; it is finished by the button of the tutorial card (step 6 of 6). */
 
 export function diagnosticoPositivo(): boolean {
   const state = loadDiagnosticoSession();

@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ClipboardCheck, MonitorCog, ScanSearch, FilePlusCorner, Rocket, ListChecks } from "lucide-react";
+import { ChevronDown, ClipboardCheck, MonitorCog, ScanSearch, FilePlusCorner, LogIn, Send } from "lucide-react";
 import { VerifiedCheck } from "../components/ui/VerifiedCheck";
 import { tutorialParaibaDigitalContent as content } from "../content/tutorial/paraiba-digital";
-import { TutorialCartaData } from "../components/tutorial/TutorialCartaData";
+import { TutorialCartaData, TutorialTip } from "../components/tutorial/TutorialCartaData";
 import acessarPlataformaIllustration from "../assets/tutorial/acessar-plataforma.png";
 import computer from "../assets/tutorial/computer.svg";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
 import { PageHeader, highlightTitle } from "../components/ui/PageHeader";
 import { GuideStepper } from "../components/diagnostico/GuideStepper";
-import { withFluxo } from "../features/fluxo/fluxo";
+import { readFluxo, withFluxo } from "../features/fluxo/fluxo";
 import { FlowStepBadge } from "../components/fluxo/StepBadge";
 import "../styles/tutorial.css";
+import { GuideCompletionDialog, preloadGuideCompletion } from "../components/fluxo/GuideCompletionDialog";
 import { GuideFooter } from "../components/fluxo/GuideFooter";
 import { SubtopicNav } from "../components/ui/SubtopicNav";
 import { navegacaoEtapasContent } from "../content/fluxo/navegacao";
 
-const icons = [ListChecks, MonitorCog, ScanSearch, FilePlusCorner, ClipboardCheck, Rocket];
+const icons = [MonitorCog, LogIn, ScanSearch, FilePlusCorner, ClipboardCheck, Send];
 
 function readStep() {
   const values = new URLSearchParams(window.location.search).getAll("etapa");
@@ -27,11 +28,11 @@ export function TutorialParaibaDigitalPage() {
   const [number, setNumber] = useState(readStep);
   /* Mobile only: the step list of the compact progress panel is collapsible (always shown on desktop). */
   const [stepsOpen, setStepsOpen] = useState(false);
+  const [completed, setCompleted] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const explicitChange = useRef(false);
   const step = content.steps[number - 1];
   const StepIcon = icons[number - 1];
-  const officialUrl = content.officialPlatformUrl;
   const stepLabel = content.progress.stepLabelTemplate.replace("{current}", String(number)).replace("{total}", String(content.progress.totalSteps));
 
   useEffect(() => {
@@ -63,6 +64,10 @@ export function TutorialParaibaDigitalPage() {
     }
   }, [number]);
 
+  useEffect(() => {
+    if (number === content.steps.length) preloadGuideCompletion();
+  }, [number]);
+
   function navigate(next: number) {
     if (next === number) return;
     const url = new URL(window.location.href);
@@ -70,6 +75,18 @@ export function TutorialParaibaDigitalPage() {
     window.history.pushState(null, "", url);
     explicitChange.current = true;
     setNumber(next);
+  }
+
+  /* Congratulations in both flows; only the texts and the destination change. */
+  const completion = navegacaoEtapasContent.completion[readFluxo()];
+
+  function finish() {
+    setCompleted(true);
+  }
+
+  function leave() {
+    setCompleted(false);
+    window.location.assign(completion.href);
   }
 
   return (
@@ -125,10 +142,9 @@ export function TutorialParaibaDigitalPage() {
           {"cartaData" in step ? <>
             <TutorialCartaData />
             <p className="tutorial-edit">{step.editPrompt} <a href={withFluxo(step.editAction.href)}>{step.editAction.label}</a></p>
-          </> : number === 1 ? <a className="tutorial-access-link" href={officialUrl} target="_blank" rel="noopener noreferrer"
-            aria-label="Acessar a plataforma oficial do Paraíba Digital (abre em nova aba)">
-            <img className="tutorial-access-illustration" src={acessarPlataformaIllustration}
-            alt="Ilustração indicando o acesso à plataforma oficial do Paraíba Digital" />
+            <TutorialTip />
+          </> : "accessImage" in step ? <a className="tutorial-access-link" href={content.officialPlatformUrl} target="_blank" rel="noopener noreferrer">
+            <img className="tutorial-access-illustration" src={acessarPlataformaIllustration} alt={step.accessImage.alt} />
           </a> : <section className="tutorial-preview" aria-label={step.platformPreview.title}>
             <div className="tutorial-preview-bar"><span aria-hidden="true">🔴 🟠 🟢</span><span>{step.platformPreview.title}</span></div>
             <div className="tutorial-preview-body"><img src={computer} alt="" /><h3>{step.platformPreview.title}</h3><p>{step.platformPreview.placeholder}</p></div>
@@ -137,15 +153,16 @@ export function TutorialParaibaDigitalPage() {
           <SubtopicNav label={content.progress.title} actions={step.actions.map(action => ({
             kind: action.kind === "previous" ? "back" : action.kind,
             label: action.label,
-            onClick: () => action.kind === "finish" ? window.location.assign("/") : navigate(number + (action.kind === "previous" ? -1 : 1)),
+            onClick: () => action.kind === "finish" ? finish() : navigate(number + (action.kind === "previous" ? -1 : 1)),
           }))} />
         </section>
       </div>
-      {/* Below the tutorial: back to the previous page of the flow (not the previous tutorial step). */}
+      {/* Below the tutorial: back to the previous page of the flow (not the previous tutorial step).
+          Finishing is only in the card, on step 6. */}
       <div className="page-container">
-        <GuideFooter current="publicar" onFinish={() => window.location.assign("/")}
-          lockedHint={number < content.steps.length ? navegacaoEtapasContent.lockedHints.tutorial : undefined} />
+        <GuideFooter current="publicar" />
       </div>
+      {completed && <GuideCompletionDialog content={completion} onStay={() => setCompleted(false)} onLeave={leave} />}
     </div>
   );
 }

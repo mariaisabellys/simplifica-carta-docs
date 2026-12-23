@@ -1,6 +1,6 @@
 export type TutorialStepId =
-  | "prepare-data"
   | "access-platform"
+  | "log-in"
   | "locate-registration"
   | "fill-information"
   | "review-data"
@@ -12,12 +12,12 @@ export type TutorialAction = {
 };
 
 const tutorialNavigation = [
-  { id: "prepare-data", label: "Prepare as informações" },
   { id: "access-platform", label: "Acesse a plataforma" },
+  { id: "log-in", label: "Faça login" },
   { id: "locate-registration", label: "Localize o cadastro" },
   { id: "fill-information", label: "Cadastre as informações de sua Carta" },
   { id: "review-data", label: "Confira as informações" },
-  { id: "publish-service", label: "Siga o fluxo oficial" },
+  { id: "publish-service", label: "Envie para análise" },
 ] as const;
 
 const platformPreview = {
@@ -28,7 +28,13 @@ const platformPreview = {
 export const tutorialCartaDataContent = {
   title: "Informações da sua Carta",
   description:
-    "Confira as informações da sua Carta. Copie os campos de texto preenchidos e selecione manualmente as opções correspondentes na plataforma oficial.",
+    "Confira as informações da sua Carta. Copie os textos preenchidos e, nos campos de seleção, marque a mesma opção na plataforma oficial.",
+  /* Highlight card, always shown (complete or incomplete Carta). */
+  tip: {
+    label: "Dica importante",
+    title: "Publique primeiro e complemente depois",
+    text: "O Paraíba Digital tem um tempo máximo para inserir as informações. Se esse tempo acabar, você pode perder o que já preencheu. Por isso, não cadastre tudo de uma vez: publique a Carta com as primeiras informações e depois edite para completar o restante.",
+  },
   projection: {
     owner: "feature-012",
     source: "carta-v3",
@@ -40,8 +46,6 @@ export const tutorialCartaDataContent = {
   copyActionLabelTemplate: "Copiar {field}",
   emptyTextValue: "Não informado",
   emptyCollectionValue: "Nenhum item informado",
-  manualChoiceNotice:
-    "As opções escolhidas devem ser selecionadas manualmente na plataforma oficial.",
 } as const;
 
 export const tutorialParaibaDigitalContent = {
@@ -58,7 +62,7 @@ export const tutorialParaibaDigitalContent = {
   /* Part of the title shown in the accent color. */
   titleHighlight: "Carta de Serviço",
   description:
-    "Consulte as seis etapas para preparar e transferir manualmente as informações da Carta. Os passos da plataforma precisam ser confirmados com a equipe responsável.",
+    "Siga as seis etapas para cadastrar as informações da sua Carta no Paraíba Digital. Em caso de dúvida sobre a plataforma, fale com a equipe responsável.",
   progress: {
     title: "Progresso do tutorial",
     totalSteps: 6,
@@ -71,23 +75,27 @@ export const tutorialParaibaDigitalContent = {
   },
   steps: [
     {
-      id: "prepare-data",
+      id: "access-platform",
       number: 1,
       percentage: 17,
-      title: "Prepare as informações",
-      description:
-        "Revise a Carta com a equipe responsável pelo serviço. Este guia e os dados preparados ajudam no preenchimento manual; não enviam informações à plataforma.",
-      platformPreview,
+      title: "Acesse a plataforma",
+      description: "Clique na imagem abaixo para abrir o Paraíba Digital.",
+      /* The picture is the link to officialPlatformUrl (new tab). */
+      accessImage: { alt: "Abrir o Paraíba Digital" },
       actions: [{ label: "Próxima etapa", kind: "next" }] satisfies readonly TutorialAction[],
     },
     {
-      id: "access-platform",
+      id: "log-in",
       number: 2,
       percentage: 33,
-      title: "Acesse a plataforma",
-      description: "Confirme com a equipe responsável o endereço administrativo e as permissões necessárias. Use suas credenciais institucionais apenas no ambiente oficial.",
-      instructionsTitle: "Acesso institucional",
-      instructions: ["A equipe responsável deve confirmar o endereço e o perfil de acesso do seu órgão.", "Não compartilhe suas credenciais neste tutorial nem em canais não oficiais."],
+      title: "Faça login",
+      description: "Use suas credenciais institucionais para acessar o sistema.",
+      instructionsTitle: "Como fazer",
+      instructions: [
+        "Informe seu usuário institucional no campo correspondente.",
+        'Digite sua senha e clique em "Entrar".',
+        "Aguarde o redirecionamento para a página de Carta de Serviços.",
+      ],
       platformPreview,
       actions: [
         { label: "Voltar", kind: "previous" },
@@ -99,7 +107,13 @@ export const tutorialParaibaDigitalContent = {
       number: 3,
       percentage: 50,
       title: "Localize o cadastro",
-      description: "Os nomes dos menus podem variar conforme o perfil e a versão da plataforma. Peça à equipe responsável o caminho atualizado para iniciar ou localizar o cadastro da Carta.",
+      description: "Encontre a seção de cadastro de novos serviços no menu interno.",
+      instructionsTitle: "Como fazer",
+      instructions: [
+        'No painel esquerdo, clique em "Carta de Serviços" para expandir o menu.',
+        'Clique em "Serviços" para abrir a página de cadastro.',
+        'Clique no botão "Novo Serviço" para começar o cadastro.',
+      ],
       platformPreview,
       actions: [
         { label: "Voltar", kind: "previous" },
@@ -124,7 +138,13 @@ export const tutorialParaibaDigitalContent = {
       number: 5,
       percentage: 83,
       title: "Confira as informações",
-      description: "Compare os dados transferidos com a Carta e confirme manualmente as opções e listas na interface oficial. Procure a equipe responsável se encontrar divergências.",
+      description: "Antes de finalizar, revise todos os dados cadastrados. Erros de redação e links quebrados dificultam o acesso do público ao serviço.",
+      instructionsTitle: "Como fazer",
+      instructions: [
+        "Verifique se o nome e a descrição do serviço estão claros e seguem as diretrizes do guia.",
+        "Revise os documentos necessários e as etapas do serviço: devem estar completos, na ordem certa e em linguagem simples.",
+        "Confira os prazos, os canais de atendimento e se os links funcionam.",
+      ],
       platformPreview,
       actions: [
         { label: "Voltar", kind: "previous" },
@@ -135,13 +155,14 @@ export const tutorialParaibaDigitalContent = {
       id: "publish-service",
       number: 6,
       percentage: 100,
-      title: "Siga o fluxo oficial",
-      description:
-        "As ações disponíveis depois da conferência dependem do fluxo oficial e das permissões do seu órgão. Confirme com a equipe responsável se a ação salva, envia para análise ou publica o serviço.",
+      title: "Envie para análise",
+      description: "Esta é a etapa final. Ao salvar, as informações vão para a equipe de Serviços Digitais, que analisa e publica o serviço no Paraíba Digital.",
       instructionsTitle: "Como fazer",
       instructions: [
-        "Siga as instruções confirmadas pela equipe responsável para concluir o cadastro.",
-        "Não considere o serviço salvo, enviado para análise ou publicado sem confirmação na própria plataforma.",
+        'Clique em "Salvar", no canto inferior direito da plataforma.',
+        "Aguarde a análise. Se forem necessários ajustes, você receberá orientações.",
+        'Para editar ou completar as informações, encontre o serviço na lista, clique nos três pontinhos em "Ações" e depois em "Editar".',
+        "Após a aprovação, a equipe de Serviços Digitais publica o serviço.",
       ],
       platformPreview,
       actions: [

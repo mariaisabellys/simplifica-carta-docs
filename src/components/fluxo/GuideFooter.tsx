@@ -18,26 +18,21 @@ type GuideFooterProps = {
   current: GuideStepId;
   /* Why the step is not complete yet (only locks on "Iniciar guia"); undefined when complete. */
   lockedHint?: string;
-  /* Last step of the guide only: "Concluir guia" (same rule: locked while lockedHint is set). */
-  onFinish?: () => void;
   extra?: ReactNode;
   className?: string;
 };
 
 /* Page footer of a step page. Left: "Voltar para {página}" (previous guide step, or "Explorar por etapas").
-   Right: the next step (see stepNextAction); on the guide's last step, "Concluir guia". */
-export function GuideFooter({ current, lockedHint, onFinish, extra, className }: GuideFooterProps) {
+   Right: the next step (see stepNextAction); none on the last step. */
+export function GuideFooter({ current, lockedHint, extra, className }: GuideFooterProps) {
   const back = pageBackLink(getStep(current).path, current);
-  const finish = readFluxo() === "guia" && onFinish && !adjacentSteps(current).next
-    ? { onClick: onFinish, label: navegacaoEtapasContent.finishGuide, disabledHint: lockedHint }
-    : undefined;
   return (
     <FooterNav
       label="Navegação entre etapas"
       className={className}
       back={{ href: back.href, label: back.label }}
       extra={extra}
-      next={stepNextAction(current, lockedHint) ?? finish}
+      next={stepNextAction(current, lockedHint)}
     />
   );
 }

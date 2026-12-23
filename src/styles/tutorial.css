@@ -29,12 +29,12 @@
   .tutorial-completion-actions { flex-direction: column; gap: var(--space-3); }
 }
 .tutorial-progress-label { display: flex; justify-content: space-between; gap: 12px; color: var(--cinza-texto); text-transform: uppercase; font-size: .75rem; font-weight: 700; }
-/* Etapa 4 (Publicar) = roxo: "ETAPA X DE 6" and the progress bar. */
-.tutorial-progress-label span:first-child { color: var(--roxo); }
+/* Exceção ao roxo da Etapa 4: "ETAPA X DE 6" e a barra de progresso usam o ciano principal. */
+.tutorial-progress-label span:first-child { color: var(--ciano); }
 .tutorial-panel progress { width: 100%; height: 8px; display: block; appearance: none; border: 0; border-radius: 20px; overflow: hidden; margin: 10px 0 32px; background: var(--color-neutral-200); }
 .tutorial-panel progress::-webkit-progress-bar { background: var(--color-neutral-200); }
-.tutorial-panel progress::-webkit-progress-value { background: var(--roxo); border-radius: 20px; }
-.tutorial-panel progress::-moz-progress-bar { background: var(--roxo); }
+.tutorial-panel progress::-webkit-progress-value { background: var(--ciano); border-radius: 20px; }
+.tutorial-panel progress::-moz-progress-bar { background: var(--ciano); }
 .tutorial-panel h2 { display: flex; align-items: center; gap: 12px; font-size: 1.8rem; margin-bottom: 24px; scroll-margin-top: 120px; }
 .tutorial-title-icon { display: grid; place-items: center; color: var(--laranja); background: var(--laranja-claro); border-radius: var(--radius-md); padding: var(--space-2); flex: 0 0 40px; width: 40px; height: 40px; }
 .tutorial-title-icon svg { width: 24px; height: 24px; }
@@ -48,10 +48,12 @@
 @media (prefers-reduced-motion: reduce) { .tutorial-button:not(.tutorial-button--secondary) { transition: none; } }
 .tutorial-button:disabled { opacity: .65; cursor: default; }
 .tutorial-button--secondary { background: var(--color-white); color: var(--cinza-texto); border-color: var(--cinza-borda); }
-.tutorial-instructions h3, .tutorial-data h4 { font-size: .8rem; color: var(--tutorial-cyan); text-transform: uppercase; }
+.tutorial-data h4 { font-size: .8rem; color: var(--tutorial-cyan); text-transform: uppercase; }
+/* Section label above the numbered list: same style as "ETAPAS" in the side card (.organize-topics__title). */
+.tutorial-instructions h3 { color: var(--azul-escuro); font-size: .8125rem; font-weight: 700; letter-spacing: .08em; line-height: 1.3; text-transform: uppercase; }
 .tutorial-instructions ol { list-style: none; padding: 0; display: grid; gap: 8px; margin: 12px 0 24px; }
 .tutorial-instructions li { display: flex; align-items: baseline; gap: 12px; padding: 12px; background: var(--color-neutral-50); border-radius: 8px; font-size: .875rem; line-height: 1.5; }
-.tutorial-instructions li span { background: var(--azul-escuro); color: var(--color-white); border-radius: 50%; flex: 0 0 20px; text-align: center; font-size: .75rem; }
+.tutorial-instructions li span { background: var(--azul-escuro); color: var(--color-white); border-radius: 50%; flex: 0 0 20px; height: 20px; line-height: 20px; text-align: center; font-size: .75rem; }
 .tutorial-access-link { display: block; width: fit-content; max-width: 100%; margin-inline: auto; cursor: pointer; border-radius: var(--radius-md); }
 .tutorial-access-link:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; }
 .tutorial-access-illustration { display: block; width: auto; max-width: 100%; height: auto; max-height: min(38vh, 360px); object-fit: contain; margin-inline: auto; }
@@ -61,19 +63,33 @@
 .tutorial-preview-body img { width: 48px; height: 48px; margin-bottom: 16px; }
 .tutorial-preview-body h3 { font-size: 1rem; }
 .tutorial-preview-body p { line-height: 1.6; margin-bottom: 0; }
-.tutorial-notice { display: flex; align-items: center; gap: var(--space-2); background: var(--amarelo-claro); border: 1px solid var(--amarelo); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); color: var(--azul-escuro); line-height: 1.5; font-size: .875rem; margin-block: var(--space-4); }
-.tutorial-notice-icon { flex-shrink: 0; color: var(--amarelo); }
-.tutorial-notice-content { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+/* "Sua Carta ainda está incompleta": white card with the border and corners of the data cards (.tutorial-data-row). */
+.tutorial-notice { display: flex; align-items: flex-start; gap: var(--space-2); margin: 0; padding: 14px 16px; background: var(--color-white); border: 1px solid var(--cinza-borda); border-radius: var(--radius-md); }
+.tutorial-notice + .tutorial-mini-stepper { margin-top: 20px; }
+/* "Dica importante": compact tip card (.organize-tip, globals.css), between the "Editar na minha Carta" line and the subtopic buttons, 24px above and below. */
+.tutorial-tip.organize-tip.cta-banner { margin: 24px 0; }
+.tutorial-tip.organize-tip .cta-banner__label { margin-bottom: 4px; }
+.tutorial-tip.organize-tip .cta-banner__title { margin-bottom: 6px; }
+.tutorial-panel .tutorial-tip + .subtopic-nav { margin-top: 24px; }
+.tutorial-notice-icon { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border-radius: 50%; background: #FEF6DC; color: var(--amarelo-texto); }
+/* Title and link on one line; when they do not fit, the link wraps below the title. */
+.tutorial-notice-content { display: flex; flex: 1; flex-wrap: wrap; justify-content: space-between; column-gap: var(--space-4); min-width: 0; color: var(--azul-escuro); font-size: .9375rem; line-height: 32px; }
+.tutorial-notice-content p { margin: 0; font-weight: 700; }
 .tutorial-notice-content a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .15em; }
-.tutorial-edit { margin: 32px 0 0; color: var(--cinza-texto); font-size: .8rem; line-height: 1.6; }
+.tutorial-edit { margin: 12px 0 0; color: var(--cinza-texto); font-size: .875rem; line-height: 1.6; }
 .tutorial-edit a { color: var(--azul-escuro); font-weight: 700; }
 .tutorial-data section { margin-top: 24px; }
 .tutorial-data-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4); align-items: center; background: var(--color-neutral-50); color: var(--color-text-primary); border: 1px solid var(--cinza-borda); border-radius: var(--radius-md); padding: var(--space-4); margin: 12px 0; }
 .tutorial-data-value { min-width: 0; }
 .tutorial-data-row > dl { grid-column: 1 / -1; }
-.tutorial-data-row label, .tutorial-data-row dt { display: block; color: var(--tutorial-cyan); text-transform: uppercase; font-size: .75rem; font-weight: 700; margin-bottom: 6px; }
+.tutorial-data-row label, .tutorial-data-row dt { display: block; color: var(--ciano-texto); text-transform: uppercase; font-size: .75rem; font-weight: 700; margin-bottom: 6px; }
 .tutorial-data-row dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-.tutorial-data-row textarea { display: block; width: 100%; min-height: 1.5em; resize: vertical; border: 0; padding: 0; color: var(--color-text-primary); background: transparent; line-height: 1.5; }
+/* The textarea is as tall as its text: an invisible copy of the value (::after) in the same grid cell sets the height,
+   at any width and with no scrollbar. Both need the same font, line height and wrapping. */
+.tutorial-data-text { display: grid; }
+.tutorial-data-text::after { content: attr(data-value) " "; visibility: hidden; }
+.tutorial-data-text::after, .tutorial-data-text textarea { grid-area: 1 / 1; min-width: 0; width: 100%; margin: 0; border: 0; padding: 0; font: inherit; line-height: 1.5; letter-spacing: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tutorial-data-text textarea { display: block; height: 100%; min-height: 1.5em; resize: none; overflow: hidden; color: var(--color-text-primary); background: transparent; }
 .tutorial-data-row button { justify-self: end; background: var(--color-background-default); }
 .tutorial-data-row button svg { flex-shrink: 0; }
 .tutorial-data-row p { grid-column: 1 / -1; font-size: .8rem; margin: 8px 0 0; }
@@ -100,7 +116,7 @@
 .tutorial-internal-progress { min-width: 0; }
 .tutorial-internal-context { color: var(--cinza-texto); font-size: .75rem; line-height: 1.5; margin: var(--space-2) 0 0; }
 .tutorial-mini-stepper-track { position: relative; min-width: 0; height: var(--space-1); border-radius: var(--radius-sm); background: var(--cinza-borda); }
-.tutorial-mini-stepper-position { position: absolute; top: 0; left: 0; height: 100%; border-radius: inherit; background: var(--roxo); }
+.tutorial-mini-stepper-position { position: absolute; top: 0; left: 0; height: 100%; border-radius: inherit; background: var(--laranja); }
 .tutorial-mini-stepper-panel:not([hidden]) { display: grid; gap: var(--space-3); }
 .tutorial-mini-stepper .tutorial-data-row { margin: 0; min-width: 0; }
 .tutorial-mini-stepper .tutorial-data-row dl { margin: 0; }
@@ -123,3 +139,54 @@
   .tutorial-sidebar .tutorial-sidebar__current strong { color: var(--laranja); }
   .tutorial-sidebar ol { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* End of "Iniciar guia" (<GuideCompletionDialog>): the <dialog> is a transparent full-screen layer (a click on it is a
+   click outside the card); all movement is inside prefers-reduced-motion: no-preference;
+   without it the bar only follows the seconds. */
+.guide-completion { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 16px; border: 0; background: transparent; overflow: hidden; }
+.guide-completion[open] { display: grid; }
+.guide-completion::backdrop { background: color-mix(in srgb, var(--azul-escuro) 60%, transparent); }
+.guide-completion__card { position: relative; isolation: isolate; width: 100%; max-width: 480px; max-height: calc(100dvh - 32px); margin: auto; padding: var(--space-8) var(--space-6); overflow-y: auto; overscroll-behavior: contain; background: var(--color-white); border-radius: var(--radius-xl); box-shadow: 0 16px 40px rgba(0, 57, 91, .24); color: var(--cinza-texto); font-family: var(--font-body); text-align: center; }
+/* Confetti: each <i> is a column as tall as the card that slides down; its ::before is the small piece. Below the content, above
+   the white background. */
+.guide-completion__confetti { display: none; position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.guide-completion__confetti i { position: absolute; top: 0; width: 7px; height: 100%; opacity: 0; }
+.guide-completion__confetti i::before { content: ""; display: block; width: 7px; height: 10px; border-radius: 2px; background: currentColor; }
+.guide-completion__image { display: block; width: 240px; max-width: 100%; height: auto; margin: 0 auto var(--space-5); }
+.guide-completion__title { margin: 0 0 var(--space-3); color: var(--azul-escuro); font-size: clamp(1.375rem, 4vw, 1.75rem); line-height: 1.2; }
+.guide-completion__title:focus { outline: none; }
+.guide-completion__text { margin: 0; line-height: 1.6; }
+.guide-completion__countdown { margin: var(--space-6) 0; }
+.guide-completion__countdown p { margin: var(--space-2) 0 0; font-size: .875rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.guide-completion__track { height: 4px; border-radius: 4px; overflow: hidden; background: var(--color-neutral-200); }
+.guide-completion__track span { display: block; height: 100%; border-radius: inherit; background: var(--ciano); transform: scaleX(var(--left)); transform-origin: left; }
+.guide-completion__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+.guide-completion__stay { min-height: 44px; padding: 12px 20px; border-width: 1px; border-radius: var(--radius-md); font-family: inherit; font-size: .875rem; line-height: 1.5; cursor: pointer; }
+.guide-completion__stay:hover { background: var(--color-neutral-100); }
+.guide-completion__stay:focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .guide-completion__card { padding: var(--space-6) var(--space-5); }
+  .guide-completion__image { width: 180px; }
+  .guide-completion__actions { flex-direction: column; }
+  .guide-completion__actions .button-link { width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide-completion::backdrop { animation: guide-completion-fade .3s ease-out; }
+  .guide-completion__card { animation: guide-completion-enter .3s ease-out; }
+  .guide-completion__track span { animation: guide-completion-countdown 8s linear forwards; }
+  .guide-completion__card.is-paused .guide-completion__track span { animation-play-state: paused; }
+  .guide-completion__confetti { display: block; }
+  .guide-completion__confetti i { animation: guide-completion-fall 1.5s ease-in var(--delay) 1; }
+  .guide-completion__confetti i::before { animation: guide-completion-turn 1.5s linear var(--delay) 1; }
+  .guide-completion__image { animation: guide-completion-pop .5s cubic-bezier(.34, 1.56, .64, 1) .25s backwards; }
+}
+@keyframes guide-completion-fade { from { opacity: 0; } }
+@keyframes guide-completion-enter { from { opacity: 0; transform: scale(.94); } }
+@keyframes guide-completion-countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes guide-completion-fall {
+  0% { opacity: 0; transform: translate(0, -12px); }
+  10%, 60% { opacity: .9; }
+  100% { opacity: 0; transform: translate(var(--drift), 95%); }
+}
+@keyframes guide-completion-turn { to { transform: rotate(var(--turn)); } }
+@keyframes guide-completion-pop { from { opacity: 0; transform: translateY(12px) scale(.85); } }

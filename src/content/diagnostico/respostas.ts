@@ -21,7 +21,7 @@ export const respostasDiagnostico = [
   {
     id: "nao-e-servico",
     tone: "negativo",
-    badge: "Não é um serviço",
+    badge: "Fora dos critérios",
     title: "Não é um serviço",
     conclusion: "Não deve ser cadastrada como serviço.",
     description:
@@ -30,7 +30,7 @@ export const respostasDiagnostico = [
   {
     id: "analisar-melhor",
     tone: "atencao",
-    badge: "Atenção",
+    badge: "Resultado inconclusivo",
     title: "Precisamos analisar melhor",
     conclusion: "Ainda não dá para confirmar se é um serviço.",
     description:
@@ -39,7 +39,7 @@ export const respostasDiagnostico = [
   {
     id: "servico-publico",
     tone: "positivo",
-    badge: "Sim, pode ser cadastrado",
+    badge: "Dentro dos critérios",
     title: "É um serviço",
     conclusion: "Pode ser cadastrado como serviço.",
     description:

@@ -27,7 +27,5 @@ export const camposObrigatoriosCarta = [
   "publicoRequisitos.perfisUsuario",
   "publicoRequisitos.quemPodeUtilizar",
   "publicoRequisitos.custo.tipo",
-  "publicoRequisitos.prazo.maximo",
-  "publicoRequisitos.prazo.tipo",
   "atendimento.exigeAgendamento",
 ] as const;

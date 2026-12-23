@@ -25,8 +25,8 @@ export function validarCartaObrigatoria(carta: CartaServico): ValidacaoCarta[] {
   addRequired(carta.publicoRequisitos.perfisUsuario, "publicoRequisitos.perfisUsuario", "audience-requirements", "carta-user-profile", "Perfil do usuário");
   addRequired(carta.publicoRequisitos.quemPodeUtilizar, "publicoRequisitos.quemPodeUtilizar", "audience-requirements", "carta-who-can-use", "Quem pode utilizar");
   addRequired(carta.publicoRequisitos.custo.tipo, "publicoRequisitos.custo.tipo", "audience-requirements", "carta-costs", "Custos e taxas");
-  addRequired(carta.publicoRequisitos.prazo.maximo, "publicoRequisitos.prazo.maximo", "audience-requirements", "carta-deadline", "Prazo máximo");
-  addRequired(carta.publicoRequisitos.prazo.tipo, "publicoRequisitos.prazo.tipo", "audience-requirements", "carta-deadline-type", "Tipo de prazo");
+  /* Prazo (manual Gesed): optional, "se não houver prazo máximo, deixe o campo em branco". With a number, the type is required. */
+  if (carta.publicoRequisitos.prazo.maximo.trim()) addRequired(carta.publicoRequisitos.prazo.tipo, "publicoRequisitos.prazo.tipo", "audience-requirements", "carta-deadline-type", "Tipo de prazo");
   addRequired(carta.atendimento.exigeAgendamento, "atendimento.exigeAgendamento", "service-attendance", "carta-requires-scheduling", "Necessita de agendamento?");
 
   if (significantCount(carta.sobreServico.descricao) > 20) {
@@ -53,7 +53,7 @@ export function validarCartaObrigatoria(carta: CartaServico): ValidacaoCarta[] {
     errors.push(issue("publicoRequisitos.custo.detalhe", "Informe o valor, uma orientação ou o link para consulta.", "audience-requirements", "carta-cost-detail", "Valor ou link para consulta"));
   }
   if (carta.publicoRequisitos.prazo.maximo.trim() && !/^[1-9]\d*$/.test(carta.publicoRequisitos.prazo.maximo.trim())) {
-    errors.push(issue("publicoRequisitos.prazo.maximo", "Informe um inteiro positivo, sem sinal, decimal ou zeros à esquerda.", "audience-requirements", "carta-deadline", "Prazo máximo"));
+    errors.push(issue("publicoRequisitos.prazo.maximo", "Use só números, sem “até”, sinal, decimal ou zeros à esquerda.", "audience-requirements", "carta-deadline", "Prazo máximo"));
   }
 
   if (!carta.etapas.length) {

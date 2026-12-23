@@ -12,13 +12,13 @@ import { charterFormPageContent } from "../content/pages/formulario-carta";
 import { GuidancePanel, GuidanceToggle } from "../components/orientacao/GuidancePanel";
 import { organizeInformationPageContent, type PreparationInformationId } from "../content/pages/organizar-informacoes";
 import { languageMessages } from "../content/validation/linguagem-simples";
-import { sugerirNomeServico } from "../features/carta/carta.suggestions";
 import { categoriasServico, modalidadesEtapa, perfisUsuario, publicosEspecificos, subcategoriasPorCategoria, tiposPrazo } from "../features/carta/carta.catalogs";
 import { criarModeloPreviaCarta } from "../features/carta/carta.preview";
 import { adicionarDocumento, adicionarEtapa, moverEtapa as moverEtapaNaCarta, removerDocumento as removerDocumentoDaCarta, removerEtapa as removerEtapaDaCarta, selecionarCategoria } from "../features/carta/carta.operations";
 import { useCartaSession } from "../features/carta/CartaSessionProvider";
 import { validarCartaObrigatoria, type CharterPartId, type ValidacaoCarta } from "../features/carta/carta.validation";
 import { analisarLinguagemSimples, criarRevisaoNaoAnalisada, explicacaoJargaoValida } from "../features/carta/carta.language";
+import { chaveGramatica, juntarRevisaoGramatical, verificarGramatica, type CorrecaoGramatical } from "../features/carta/carta.gramatica";
 import { medirParagrafosDoControle } from "../features/carta/carta.language.geometry";
 import { criarAlvosLinguagem } from "../features/carta/carta.language.targets";
 import type { LanguageChecklist, LanguageGeometry, LanguageManualAnswer, LanguageOccurrence, LanguageReview, LanguageTargetReview } from "../features/carta/carta.language.types";
@@ -67,6 +67,8 @@ export function FormularioCartaPage() {
   const [resolvedJargon, setResolvedJargon] = useState(() => new Set<string>());
   const [explanationDrafts, setExplanationDrafts] = useState<Record<string, string>>({});
   const [announcement, setAnnouncement] = useState("");
+  /* Grammar findings (LanguageTool), by field and text; merged into every re-analysis while the text is the same. */
+  const grammar = useRef(new Map<string, CorrecaoGramatical[]>());
   const partIndex = parts.findIndex((item) => item.id === partId);
   const part = parts[partIndex];
   const currentIssues = useMemo(() => validarCartaObrigatoria(carta), [carta]);
@@ -119,7 +121,7 @@ export function FormularioCartaPage() {
 
   useEffect(() => {
     if (!languageReview || languageReview.status === "nao-analisado") return;
-    setLanguageReview(analisarLinguagemSimples(carta, { textRevision: revision, checklist: languageChecklist, geometry: languageGeometry, resolvedJargonOccurrenceIds: resolvedJargon }));
+    setLanguageReview(analyzeLanguage());
   }, [languageGeometry]);
 
   useEffect(() => {
@@ -148,13 +150,29 @@ export function FormularioCartaPage() {
     setLanguageGeometry(geometry);
     setLanguageReview(editorial);
     setLanguageReviewedPaths(new Set(editorial.targetReviews.map((target) => target.fieldPath)));
+    checkGrammar(editorial.targetReviews);
     announce(`${result.status === "complete" ? "Informações obrigatórias concluídas." : result.status === "failed" ? "Não foi possível concluir a revisão estrutural." : "Ainda há informações obrigatórias para revisar."} ${editorial.message}`);
     if (result.issues.length) focusIssue(result.issues[0]);
     else if (editorial.occurrences.length) focusLanguageTarget(editorial.targetReviews.find((target) => target.fieldPath === editorial.occurrences[0].fieldPath)!);
   }
 
   function analyzeLanguage(checklist = languageChecklist, geometry = languageGeometry, resolved = resolvedJargon) {
-    return analisarLinguagemSimples(carta, { textRevision: revision, checklist, geometry, resolvedJargonOccurrenceIds: resolved });
+    const local = analisarLinguagemSimples(carta, { textRevision: revision, checklist, geometry, resolvedJargonOccurrenceIds: resolved });
+    return juntarRevisaoGramatical(local, grammar.current);
+  }
+
+  /* Grammar and agreement check online, after the local review, for fields not checked yet with this text.
+     If it fails, the local review stays as it is. */
+  function checkGrammar(targets: readonly LanguageTargetReview[]) {
+    const pending = targets.filter((target) => !grammar.current.has(chaveGramatica(target)));
+    if (!pending.length) return;
+    verificarGramatica(pending)
+      .then((correcoes) => {
+        correcoes.forEach((value, key) => grammar.current.set(key, value));
+        setLanguageReview((current) => current ? juntarRevisaoGramatical(current, correcoes) : current);
+        if ([...correcoes.values()].some((list) => list.length)) announce("A correção gramatical encontrou pontos para revisar.");
+      })
+      .catch(() => announce("Não foi possível verificar a gramática agora. As outras sugestões continuam valendo."));
   }
 
   function collectMountedGeometry(current: LanguageGeometry): LanguageGeometry {
@@ -197,7 +215,9 @@ export function FormularioCartaPage() {
       : languageGeometry;
     setLanguageReviewedPaths((current) => new Set(current).add(match.target.fieldPath));
     setLanguageGeometry(geometry);
-    setLanguageReview(analyzeLanguage(languageChecklist, geometry, resolvedJargon));
+    const editorial = analyzeLanguage(languageChecklist, geometry, resolvedJargon);
+    setLanguageReview(editorial);
+    checkGrammar(editorial.targetReviews.filter((target) => target.fieldPath === match.target.fieldPath));
   }
 
   function answerChecklist(fieldPath: string, key: keyof NonNullable<LanguageChecklist[string]>, answer: LanguageManualAnswer) {
@@ -334,9 +354,9 @@ export function FormularioCartaPage() {
 }
 
 type CommonPartProps = { carta: CartaServico; update: (mutate: (next: CartaServico) => void | CartaServico) => void; errorFor: (path: string) => ValidacaoCarta | undefined; touch: (path: string) => void };
-type FieldProps = { label: string; id: string; path: string; value: string; onChange: (value: string) => void; touch: (path: string) => void; issue?: ValidacaoCarta; help?: string; type?: "text" | "url"; guidance?: PreparationInformationId; guidanceNote?: string; required?: boolean; extra?: ReactNode };
+type FieldProps = { label: string; id: string; path: string; value: string; onChange: (value: string) => void; touch: (path: string) => void; issue?: ValidacaoCarta; help?: string; type?: "text" | "url"; guidance?: PreparationInformationId; guidanceNote?: string; required?: boolean; extra?: ReactNode; /* Only digits (numeric keyboard on mobile). */ numeric?: boolean };
 
-function Field({ label, id, path, value, onChange, touch, issue, help, type = "text", guidance, guidanceNote, required, extra }: FieldProps) {
+function Field({ label, id, path, value, onChange, touch, issue, help, type = "text", guidance, guidanceNote, required, extra, numeric }: FieldProps) {
   const descriptionId = `${id}-description`;
   const language = useContext(LanguageReviewContext);
   const editorial = language.review?.occurrences.filter((item) => item.fieldPath === path) ?? [];
@@ -344,7 +364,7 @@ function Field({ label, id, path, value, onChange, touch, issue, help, type = "t
   const reviewed = language.review?.status !== "nao-analisado" && language.reviewedPaths.has(path) && !!targetReview;
   const editorialId = `${id}-editorial`;
   const describedBy = [help || issue ? descriptionId : "", reviewed ? editorialId : ""].filter(Boolean).join(" ") || undefined;
-  return <FieldShell label={label} htmlFor={id} guidance={guidance} guidanceNote={guidanceNote} required={required} filled={!!value.trim()} extra={extra}><input id={id} type={type} value={value} aria-required={required || undefined} onChange={(event) => onChange(event.target.value)} onBlur={() => touch(path)} aria-invalid={issue ? true : undefined} aria-describedby={describedBy} />{help || issue ? <small id={descriptionId} className={issue ? "charter-error" : undefined}>{issue?.mensagem ?? help}</small> : null}{reviewed ? <LanguageFieldFeedback id={editorialId} target={targetReview} occurrences={editorial} apply={(suggestion) => { onChange(suggestion); focusAfterRender(id); }} /> : null}</FieldShell>;
+  return <FieldShell label={label} htmlFor={id} guidance={guidance} guidanceNote={guidanceNote} required={required} filled={!!value.trim()} extra={extra}><input id={id} type={type} value={value} lang="pt-BR" spellCheck={type === "text" && !numeric} inputMode={numeric ? "numeric" : undefined} pattern={numeric ? "[0-9]*" : undefined} aria-required={required || undefined} onChange={(event) => onChange(event.target.value)} onBlur={() => touch(path)} aria-invalid={issue ? true : undefined} aria-describedby={describedBy} />{help || issue ? <small id={descriptionId} className={issue ? "charter-error" : undefined}>{issue?.mensagem ?? help}</small> : null}{reviewed ? <LanguageFieldFeedback id={editorialId} target={targetReview} occurrences={editorial} apply={(suggestion) => { onChange(suggestion); focusAfterRender(id); }} /> : null}</FieldShell>;
 }
 
 function TextArea(props: FieldProps) {
@@ -356,23 +376,24 @@ function TextArea(props: FieldProps) {
   const reviewed = language.review?.status !== "nao-analisado" && language.reviewedPaths.has(path) && !!targetReview;
   const editorialId = `${id}-editorial`;
   const describedBy = [help || issue ? descriptionId : "", reviewed ? editorialId : ""].filter(Boolean).join(" ") || undefined;
-  return <FieldShell label={label} htmlFor={id} guidance={guidance} guidanceNote={guidanceNote} required={required} filled={!!value.trim()} extra={extra}><textarea id={id} value={value} aria-required={required || undefined} onChange={(event) => onChange(event.target.value)} onBlur={() => touch(path)} rows={5} aria-invalid={issue ? true : undefined} aria-describedby={describedBy} />{help || issue ? <small id={descriptionId} className={issue ? "charter-error" : undefined}>{issue?.mensagem ?? help}</small> : null}{reviewed ? <LanguageFieldFeedback id={editorialId} target={targetReview} occurrences={editorial} apply={(suggestion) => { onChange(suggestion); focusAfterRender(id); }} /> : null}</FieldShell>;
+  return <FieldShell label={label} htmlFor={id} guidance={guidance} guidanceNote={guidanceNote} required={required} filled={!!value.trim()} extra={extra}><textarea id={id} value={value} lang="pt-BR" spellCheck aria-required={required || undefined} onChange={(event) => onChange(event.target.value)} onBlur={() => touch(path)} rows={5} aria-invalid={issue ? true : undefined} aria-describedby={describedBy} />{help || issue ? <small id={descriptionId} className={issue ? "charter-error" : undefined}>{issue?.mensagem ?? help}</small> : null}{reviewed ? <LanguageFieldFeedback id={editorialId} target={targetReview} occurrences={editorial} apply={(suggestion) => { onChange(suggestion); focusAfterRender(id); }} /> : null}</FieldShell>;
 }
 
 function LanguageFieldFeedback({ id, target, occurrences, apply }: { id: string; target: LanguageTargetReview; occurrences: readonly LanguageOccurrence[]; apply: (suggestion: string) => void }) {
   const language = useContext(LanguageReviewContext);
   const answers = language.checklist[target.fieldPath] ?? {};
   const prose = target.ruleResults.some(({ ruleId }) => ruleId === "information-hierarchy");
-  const suggestion = target.definitionId === "service-name" && target.ruleResults.some(({ ruleId, status }) => ruleId === "service-name-action" && status === "review") ? sugerirNomeServico(target.text) : null;
-  const unresolved = target.ruleResults.some(({ status }) => status === "review" || status === "pending" || status === "unknown" || status === "error");
-  const success = !unresolved && occurrences.length === 0;
-  if (success) return <div id={id} className="field-suggestion field-suggestion--success" role="status">
-    <p className="field-suggestion__title"><CheckCircle2 size={16} aria-hidden="true" />{languageMessages.fieldApproved}</p>
-  </div>;
-  const unknown = target.ruleResults.find(({ status }) => status === "unknown");
+  /* Whole text already corrected (spelling, grammar, service-name rules), from the analysis. */
+  const suggestion = target.suggestion ?? null;
+  /* "Sugestão de melhoria" only appears when there is something to improve: an occurrence or a corrected text. */
+  if (!occurrences.length && !suggestion) {
+    const clean = !target.ruleResults.some(({ status }) => status === "review" || status === "pending" || status === "unknown" || status === "error");
+    return clean ? <div id={id} className="field-suggestion field-suggestion--success" role="status">
+      <p className="field-suggestion__title"><CheckCircle2 size={16} aria-hidden="true" />{languageMessages.fieldApproved}</p>
+    </div> : null;
+  }
   return <div id={id} className="field-suggestion" role="status">
     <p className="field-suggestion__title"><img src={sparklesIcon} alt="" />Sugestão de melhoria</p>
-    {unknown ? <p>{languageMessages.inconclusive(unknown.reason ?? "geometria indisponível")}</p> : occurrences.length === 0 ? <p>{target.ruleResults.some(({ status }) => status === "review") ? languageMessages.review : languageMessages.noAutomaticOccurrence}</p> : null}
     {occurrences.length ? <ul className="field-suggestion__messages">{occurrences.map((item) => <li key={item.id}>{item.message}{item.excerpt ? <span className="field-suggestion__value"><span className="sr-only">Trecho que precisa de revisão: </span>{item.excerpt}</span> : null}</li>)}</ul> : null}
     {suggestion ? <p className="field-suggestion__value"><span className="sr-only">Sugestão: </span>{suggestion}</p> : null}
     <div className="field-suggestion__actions">{suggestion ? <button type="button" className="field-suggestion__apply" onClick={() => apply(suggestion)}>Aplicar sugestão</button> : null}<a href={withFluxo("/linguagem-simples")}>Ver mais sobre Linguagem simples<ForwardArrow /></a></div>
@@ -443,7 +464,7 @@ function Audience({ carta, update, errorFor, touch, addDocument, removeDocument 
     <Field label="Quem pode utilizar" id="carta-who-can-use" path="publicoRequisitos.quemPodeUtilizar" value={carta.publicoRequisitos.quemPodeUtilizar} onChange={(value) => update((next) => { next.publicoRequisitos.quemPodeUtilizar = value; })} touch={touch} issue={errorFor("publicoRequisitos.quemPodeUtilizar")} required guidance="audience" guidanceNote="Selecione até dois públicos específicos, ao menos um perfil e descreva as condições de acesso." />
     <fieldset className="charter-fieldset charter-fieldset--wide"><legend><span className="charter-field__label-row">Documentos necessários{documentsGuide.toggle}</span><small>Se nenhum documento for exigido, mantenha a lista vazia.</small></legend>{carta.publicoRequisitos.documentos.map((document, index) => <div className="charter-collection-row" key={document.id}><Field label={`Documento ${index + 1}`} id={`carta-document-${document.id}-name`} path={`publicoRequisitos.documentos.${document.id}.nome`} value={document.nome} onChange={(value) => update((next) => { const item = next.publicoRequisitos.documentos.find((entry) => entry.id === document.id); if (item) item.nome = value; })} touch={touch} issue={errorFor(`publicoRequisitos.documentos.${document.id}.nome`)} required /><button type="button" className="charter-remove" onClick={() => removeDocument(document.id)}><Trash2 size={16} aria-hidden="true" />Remover documento {index + 1}</button></div>)}<button id="carta-add-document" type="button" className="button-link button-link--outline-navy" onClick={addDocument}><Plus size={16} aria-hidden="true" />Adicionar documento</button>{documentsGuide.panel}</fieldset>
     <fieldset id="carta-costs" className="charter-fieldset" tabIndex={-1}><legend><span className="charter-field__label-row">Custos e taxas{costsGuide.toggle}</span></legend><div className="charter-options">{([['gratuito','Gratuito'],['sob-consulta','Sob consulta'],['com-taxa','Com taxa']] as const).map(([id, label]) => <label key={id}><input type="radio" name="carta-cost" checked={cost.tipo === id} onBlur={() => touch("publicoRequisitos.custo.tipo")} onChange={() => update((next) => { next.publicoRequisitos.custo.tipo = id; })} />{label}</label>)}</div>{errorFor("publicoRequisitos.custo.tipo") ? <small className="charter-error">{errorFor("publicoRequisitos.custo.tipo")!.mensagem}</small> : null}{cost.tipo && cost.tipo !== "gratuito" ? <Field label="Valor, orientação ou link para consulta" id="carta-cost-detail" path="publicoRequisitos.custo.detalhe" value={cost.detalhe} onChange={(value) => update((next) => { next.publicoRequisitos.custo.detalhe = value; })} touch={touch} issue={errorFor("publicoRequisitos.custo.detalhe")} /> : null}{costsGuide.panel}</fieldset>
-    <div className="charter-inline-fields"><Field label="Prazo máximo" id="carta-deadline" path="publicoRequisitos.prazo.maximo" value={carta.publicoRequisitos.prazo.maximo} onChange={(value) => update((next) => { next.publicoRequisitos.prazo.maximo = value; })} touch={touch} issue={errorFor("publicoRequisitos.prazo.maximo")} help="Use um inteiro positivo, sem zeros à esquerda." guidance="deadline" required /><FieldShell label="Tipo de prazo" htmlFor="carta-deadline-type" required filled={!!carta.publicoRequisitos.prazo.tipo}><select id="carta-deadline-type" aria-required="true" value={carta.publicoRequisitos.prazo.tipo ?? ""} onBlur={() => touch("publicoRequisitos.prazo.tipo")} onChange={(event) => update((next) => { next.publicoRequisitos.prazo.tipo = (event.target.value || null) as CartaServico["publicoRequisitos"]["prazo"]["tipo"]; })}><option value="">Selecione</option>{tiposPrazo.map((item) => <option key={item}>{item}</option>)}</select>{errorFor("publicoRequisitos.prazo.tipo") ? <small className="charter-error">{errorFor("publicoRequisitos.prazo.tipo")!.mensagem}</small> : null}</FieldShell></div>
+    <div className="charter-inline-fields"><Field label="Prazo máximo" id="carta-deadline" path="publicoRequisitos.prazo.maximo" value={carta.publicoRequisitos.prazo.maximo} onChange={(value) => update((next) => { next.publicoRequisitos.prazo.maximo = value.replace(/\D/gu, "").replace(/^0+/u, ""); })} touch={touch} issue={errorFor("publicoRequisitos.prazo.maximo")} help="Só números. Se não houver prazo máximo, deixe em branco." guidance="deadline" numeric /><FieldShell label="Tipo de prazo" htmlFor="carta-deadline-type" required={!!carta.publicoRequisitos.prazo.maximo.trim()} filled={!!carta.publicoRequisitos.prazo.tipo}><select id="carta-deadline-type" aria-required={carta.publicoRequisitos.prazo.maximo.trim() ? true : undefined} value={carta.publicoRequisitos.prazo.tipo ?? ""} onBlur={() => touch("publicoRequisitos.prazo.tipo")} onChange={(event) => update((next) => { next.publicoRequisitos.prazo.tipo = (event.target.value || null) as CartaServico["publicoRequisitos"]["prazo"]["tipo"]; })}><option value="">Selecione</option>{tiposPrazo.map((item) => <option key={item}>{item}</option>)}</select>{errorFor("publicoRequisitos.prazo.tipo") ? <small className="charter-error">{errorFor("publicoRequisitos.prazo.tipo")!.mensagem}</small> : null}</FieldShell></div>
   </div>;
 }
 
