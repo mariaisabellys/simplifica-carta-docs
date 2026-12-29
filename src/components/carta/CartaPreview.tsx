@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import type { CartaPreviewField, CartaPreviewModel } from "../../features/carta/carta.preview";
 import { cartaPreviewDomId } from "../../features/carta/carta.preview";
@@ -29,5 +30,5 @@ export function CartaPreview({ model, idPrefix, headingLevel = 2, headerAction, 
 }
 
 function PreviewField({ field, id }: { field: CartaPreviewField; id: string }) {
-  return <div className={`carta-preview-field${field.value.kind === "missing" ? " is-missing" : ""}`} id={id}><dt>{field.label}</dt><dd>{field.value.kind === "missing" ? previaCartaContent.missingValue : field.value.kind === "list" ? <ul>{field.value.items.map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}</ul> : field.value.text}</dd></div>;
+  return <div className={`carta-preview-field${field.value.kind === "missing" ? " is-missing" : ""}`} id={id}><dt>{field.label}{field.value.kind === "missing" ? null : <><Check className="carta-preview-field__check" size={12} strokeWidth={3} aria-hidden="true" /><span className="sr-only"> (preenchido)</span></>}</dt><dd>{field.value.kind === "missing" ? previaCartaContent.missingValue : field.value.kind === "list" ? <ul>{field.value.items.map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}</ul> : field.value.text}</dd></div>;
 }

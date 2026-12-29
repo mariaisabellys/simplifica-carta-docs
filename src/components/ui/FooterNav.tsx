@@ -37,7 +37,7 @@ function FooterNavButton({ action, kind }: { action: FooterNavAction; kind: "bac
   const className = kind === "back" && action.scope !== "section"
     ? "button-link button-link--outline-navy footer-nav__page-back"
     : kind === "back" ? "button-link button-link--subtopic-back footer-nav__back"
-    : action.tone === "action" ? "button-link footer-nav__next footer-nav__next--action" : "button-link footer-nav__next";
+    : action.tone === "action" ? "button-link footer-nav__next footer-nav__next--action" : "button-link button-link--forward footer-nav__next";
   const content = <>{kind === "back" && arrow ? action.icon ?? <BackArrow /> : null}{action.label}{kind === "next" && arrow ? action.icon ?? <ForwardArrow /> : null}</>;
   if (kind === "next" && action.disabledHint) {
     return <>

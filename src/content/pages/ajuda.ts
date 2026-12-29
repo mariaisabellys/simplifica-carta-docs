@@ -15,9 +15,8 @@ export type FaqItem = {
 };
 
 export const helpPageContent = {
-  title: "Uma resposta",
-  titleHighlight: "quando você precisa.",
-  tagline: "Dúvidas frequentes",
+<  title: "Dúvidas frequentes",
+  tagline: "Uma resposta quando você precisa.",
   description:
     "Encontre respostas rápidas para dúvidas que podem surgir durante o cadastro dos serviços.",
   primaryAction: {
@@ -62,7 +61,6 @@ export const helpPageContent = {
     id: "precisa-de-apoio",
     sectionTitle: "Precisa de apoio?",
     title: support.title,
-    notice: support.notice,
     description:
       "Receba orientações caso sua dúvida não tenha sido esclarecida pelo Manual Simplifica Carta.",
     action: support.action,

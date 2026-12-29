@@ -15,11 +15,7 @@ export function AjudaPage() {
       <div className="help-page__layout">
         <header className="help-page__intro">
           <p className="eyebrow">{content.tagline}</p>
-         <h1>
-            {helpPageContent.title}
-            <br />
-             <span>{helpPageContent.titleHighlight}</span>
-        </h1>
+          <h1>{content.title}</h1>
           <p>{content.description}</p>
           <a className="help-page__support-link" href={content.primaryAction.href}>
             {content.primaryAction.label}
@@ -37,7 +33,6 @@ export function AjudaPage() {
         label={content.support.sectionTitle}
         title={content.support.title}
         description={content.support.description}
-        notice={content.support.notice}
         actionLabel={content.support.action.label.replace(/\s*->$/, "")}
         actionHref={content.support.action.href}
       />

@@ -55,6 +55,8 @@ export const tutorialParaibaDigitalContent = {
   officialPlatformUrl: "https://gestor.paraibadigital.pb.gov.br/",
   eyebrow: "Passo a passo",
   title: "Publique sua Carta de Serviço",
+  /* Part of the title shown in the accent color. */
+  titleHighlight: "Carta de Serviço",
   description:
     "Consulte as seis etapas para preparar e transferir manualmente as informações da Carta. Os passos da plataforma precisam ser confirmados com a equipe responsável.",
   progress: {

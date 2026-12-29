@@ -57,6 +57,18 @@ test("LS03 compara construções inteiras, NFC/NFD, caixa e sobreposição", () 
   assert.deepEqual(detectarJargoes("ex. vi efetuaríamos inefetuar").map(({ entry }) => entry), []);
 });
 
+test("LS07 exige verbo de ação no infinitivo no início do nome do serviço", () => {
+  const carta = criarCartaServicoInicial();
+  carta.sobreServico.nome = "Solicitação de declaração";
+  let review = analisarLinguagemSimples(carta, { checklist: { "sobreServico.nome": { otherJargon: "nao" } } });
+  assert.ok(review.occurrences.some(({ ruleId }) => ruleId === "service-name-action"));
+  assert.equal(review.status, "revisao-necessaria");
+  carta.sobreServico.nome = "Solicitar declaração";
+  review = analisarLinguagemSimples(carta, { checklist: { "sobreServico.nome": { otherJargon: "nao" } } });
+  assert.equal(review.occurrences.some(({ ruleId }) => ruleId === "service-name-action"), false);
+  assert.equal(review.status, "aprovado");
+});
+
 test("LS04/LS05 são guidance, mas checklist manual continua necessário", () => {
   const carta = criarCartaServicoInicial();
   carta.publicoRequisitos.quemPodeUtilizar = "Os documentos deverão ser encaminhados pelo requerente.";
@@ -92,18 +104,19 @@ test("confirmação de jargão exige explicação na mesma frase ou imediatament
 test("catálogo ausente/incompatível e confirmação de revisão antiga nunca aprovam", () => {
   const carta = criarCartaServicoInicial(); carta.sobreServico.nome = "Efetuar pedido";
   assert.equal(analisarLinguagemSimples(carta, { catalogVersion: null }).status, "inconclusivo");
-  assert.equal(analisarLinguagemSimples(carta, { catalogVersion: "ls-pt-BR-v2" }).status, "inconclusivo");
+  assert.equal(analisarLinguagemSimples(carta, { catalogVersion: "ls-pt-BR-v1" }).status, "inconclusivo");
   const first = analisarLinguagemSimples(carta, { textRevision: 1, checklist: { "sobreServico.nome": { otherJargon: "nao" } } });
   const oldId = first.occurrences[0].id;
   const second = analisarLinguagemSimples(carta, { textRevision: 2, checklist: { "sobreServico.nome": { otherJargon: "nao" } }, resolvedJargonOccurrenceIds: new Set([oldId]) });
-  assert.equal(second.occurrences.length, 1);
-  assert.notEqual(second.occurrences[0].id, oldId);
+  const jargon = second.occurrences.find(({ ruleId }) => ruleId === "unexplained-jargon");
+  assert.ok(jargon);
+  assert.notEqual(jargon.id, oldId);
 });
 
 test("estado agregado diferencia não aplicável, inconclusivo, pendente e aprovado", () => {
   const empty = criarCartaServicoInicial();
   assert.equal(analisarLinguagemSimples(empty).status, "nao-aplicavel");
-  empty.sobreServico.nome = "Serviço direto";
+  empty.sobreServico.nome = "Solicitar serviço";
   assert.equal(analisarLinguagemSimples(empty).status, "revisao-necessaria");
   assert.equal(analisarLinguagemSimples(empty, { checklist: { "sobreServico.nome": { otherJargon: "nao" } } }).status, "aprovado");
   const prose = criarCartaServicoInicial(); prose.sobreServico.descricao = "Explique o serviço.";

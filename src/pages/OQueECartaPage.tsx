@@ -1,9 +1,11 @@
+import { Check } from "lucide-react";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
+import { highlightTitle } from "../components/ui/PageHeader";
 import { LegalReferenceItem } from "../components/o-que-e-carta/LegalReferenceItem";
 import { ServiceInformationCard } from "../components/o-que-e-carta/ServiceInformationCard";
-import { aboutCharterPageContent } from "../content/pages/o-que-e-carta";
+import { aboutCharterPageContent, type ServiceInformationFieldId } from "../content/pages/o-que-e-carta";
+import type { PreparationTopicId } from "../content/pages/organizar-informacoes";
 import citizenIcon from "../assets/o-que-e-carta-servico/para-o-cidadao.svg";
-import importanceIcon from "../assets/o-que-e-carta-servico/importancia.svg";
 import agencyIcon from "../assets/o-que-e-carta-servico/para-o-orgao-publico.svg";
 import nameIcon from "../assets/o-que-e-carta-servico/nome-do-servico.svg";
 import descriptionIcon from "../assets/o-que-e-carta-servico/o-que-e.svg";
@@ -15,6 +17,16 @@ import costsIcon from "../assets/o-que-e-carta-servico/custos.svg";
 import channelsIcon from "../assets/o-que-e-carta-servico/canais-de-atendimento.svg";
 import schedulingIcon from "../assets/o-que-e-carta-servico/agendamento.svg";
 import additionalIcon from "../assets/o-que-e-carta-servico/informacoes-adicionais.svg";
+
+/* Topic of each field, as in "Organizar informações" (icon color per topic: verde, ciano, roxo). */
+const fieldTopics: Record<ServiceInformationFieldId, PreparationTopicId> = {
+  name: "about-service", description: "about-service", audience: "about-service", "additional-information": "about-service",
+  documents: "requirements", costs: "requirements",
+  steps: "service-flow", deadline: "service-flow", channels: "service-flow", scheduling: "service-flow",
+};
+
+/* Part of the title in the accent color. */
+const titleHighlight = "Carta de Serviço";
 
 const informationIcons = [nameIcon, descriptionIcon, audienceIcon, documentsIcon, stepsIcon, deadlineIcon, costsIcon, channelsIcon, schedulingIcon, additionalIcon] as const;
 
@@ -28,15 +40,15 @@ export function OQueECartaPage() {
         <div className="page-container charter-intro__grid">
           <div className="charter-intro__copy">
             <p className="eyebrow">Conceito</p>
-            <h1>{aboutCharterPageContent.title}</h1>
+            <h1>{highlightTitle(aboutCharterPageContent.title, titleHighlight)}</h1>
             <p>{aboutCharterPageContent.description}</p>
           </div>
           <aside className="importance-panel" aria-labelledby="importance-title">
             <h2 id="importance-title">{aboutCharterPageContent.importance.title}</h2>
             <ul>
-              {aboutCharterPageContent.importance.items.map((item, index) => (
+              {aboutCharterPageContent.importance.items.map((item) => (
                 <li key={item.id}>
-                  <img src={[citizenIcon, importanceIcon, importanceIcon][index]} alt="" aria-hidden="true" />
+                  <span className="importance-panel__check" aria-hidden="true"><Check size={16} strokeWidth={3} /></span>
                   <div><h3>{item.title}</h3><p>{item.description}</p></div>
                 </li>
               ))}
@@ -66,7 +78,7 @@ export function OQueECartaPage() {
           <p>{aboutCharterPageContent.information.description}</p>
         </div>
         <div className="service-information-grid">
-          {aboutCharterPageContent.information.fields.map((item, index) => <ServiceInformationCard key={item.id} item={item} icon={informationIcons[index]} />)}
+          {aboutCharterPageContent.information.fields.map((item, index) => <ServiceInformationCard key={item.id} item={item} icon={informationIcons[index]} topic={fieldTopics[item.id]} />)}
         </div>
       </section>
 

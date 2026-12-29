@@ -36,7 +36,6 @@ export function MainNavigation({ currentPath, onNavigate }: MainNavigationProps)
           return (
             <a
               aria-current={active ? "page" : undefined}
-              className={item.kind === "help" ? "site-nav__help" : undefined}
               href={item.href}
               key={item.href}
               onClick={(event) => handleClick(event, item.href)}

@@ -5,7 +5,7 @@ import { TutorialCartaData } from "../components/tutorial/TutorialCartaData";
 import acessarPlataformaIllustration from "../assets/tutorial/acessar-plataforma.png";
 import computer from "../assets/tutorial/computer.svg";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
-import { PageHeader } from "../components/ui/PageHeader";
+import { PageHeader, highlightTitle } from "../components/ui/PageHeader";
 import { GuideStepper } from "../components/diagnostico/GuideStepper";
 import { withFluxo } from "../features/fluxo/fluxo";
 import { FlowStepBadge } from "../components/fluxo/StepBadge";
@@ -75,7 +75,7 @@ export function TutorialParaibaDigitalPage() {
         <Breadcrumb path="/tutorial-paraiba-digital" />
         {/* Same as every step page: stepper on the guide flow, "ETAPA 4" badge on "Explorar por etapas". */}
         <GuideStepper current="publicar" /><FlowStepBadge step="publicar" />
-        <PageHeader eyebrow={content.eyebrow} title={content.title} description={content.description} />
+        <PageHeader eyebrow={content.eyebrow} title={highlightTitle(content.title, content.titleHighlight)} description={content.description} />
       </div>
       <div className="page-container tutorial-workspace">
         <nav className="tutorial-sidebar" aria-label={content.progress.title}>

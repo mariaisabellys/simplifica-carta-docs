@@ -12,6 +12,13 @@ type PageHeaderProps = {
   className?: string;
 };
 
+/* Title with one part in the accent color (header pattern: orange label + one word of the H1 in cyan). */
+export function highlightTitle(title: string, highlight: string): ReactNode {
+  const index = title.indexOf(highlight);
+  if (index < 0) return title;
+  return <>{title.slice(0, index)}<span className="page-title-highlight">{highlight}</span>{title.slice(index + highlight.length)}</>;
+}
+
 /* Header of every step page: eyebrow + H1 + description, with the same size and spacing everywhere
    (tokens --page-* in tokens.css, rules .page-heading in globals.css). */
 export function PageHeader({ className, description, eyebrow, title, titleId }: PageHeaderProps) {

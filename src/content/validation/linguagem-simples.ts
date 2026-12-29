@@ -1,6 +1,6 @@
 export const languageLimits = { maxSignificantWordsPerSentence: 20, sentenceReviewFromSignificantWords: 21, paragraphReviewFromVisualLines: 5 } as const;
-export const languageRuleVersion = "ls-pt-BR-v1";
-export const messageVersion = "msg-pt-BR-v1";
+export const languageRuleVersion = "ls-pt-BR-v2";
+export const messageVersion = "msg-pt-BR-v2";
 export const jargonCatalog = [
   ["utente", "cidadão ou você"], ["munícipe", "cidadão ou você"], ["cominar", "aplicar ou determinar"], ["cominado", "aplicar ou determinar"],
   ["ex vi", "remover ou explicar de forma simples"], ["a quo", "remover ou explicar de forma simples"], ["ad referendum", "remover ou explicar de forma simples"], ["preambularmente", "primeiramente ou inicialmente"],
@@ -15,7 +15,7 @@ export const languageMessages = {
   jargon: (term: string, suggestion: string) => `Revise “${term}”. Sugestão contextual: ${suggestion}. Adapte a frase sem mudar seu sentido.`,
   passiveVoice: "Este trecho pode estar na voz passiva. Verifique se é possível dizer quem faz a ação.",
   directAddress: "Considere falar diretamente com o cidadão ou usar uma orientação direta.",
-  hierarchy: "A primeira frase apresenta a informação principal deste campo?",
+  hierarchy: "A primeira frase já conta o que a pessoa precisa saber?",
   noAutomaticOccurrence: "Não encontramos ocorrências automáticas nas regras avaliadas. Conclua a revisão manual.",
   approved: "Revisão editorial concluída para os textos avaliados. Isso não comprova completude ou aprovação da Carta.",
   failed: "Não foi possível concluir esta análise. Tente revisar novamente; você pode continuar preenchendo.",
@@ -23,8 +23,9 @@ export const languageMessages = {
   changed: "O texto mudou. Revise novamente para atualizar o resultado.",
   review: "Ainda há pontos para revisar. As sugestões não impedem continuar.",
   notApplicable: "Não há texto aplicável a esta revisão.",
-  otherJargon: "Há termos técnicos sem explicação clara neste campo?",
-  serviceNameInfinitive: "O nome do serviço deve começar, preferencialmente, com um verbo no infinitivo.",
-  activeVoice: "A voz usada está adequada e deixa claro quem faz a ação?",
-  clearAddress: "O texto se dirige ao público de forma clara e adequada ao campo?",
+  otherJargon: "Tem alguma palavra difícil ou técnica sem explicação?",
+  serviceNameInfinitive: "A primeira palavra do nome do serviço deve ser um verbo de ação no infinitivo, terminado em “ar”, “er” ou “ir”.",
+  fieldApproved: "Parabéns, o texto está em linguagem simples.",
+  activeVoice: "Dá para saber quem faz cada ação?",
+  clearAddress: "A pessoa que vai usar o serviço entende o que precisa fazer?",
 } as const;

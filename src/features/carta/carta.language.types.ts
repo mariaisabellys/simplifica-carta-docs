@@ -1,6 +1,6 @@
 import type { CharterPartId } from "./carta.validation.ts";
 
-export type LanguageRuleId = "sentence-length" | "paragraph-lines" | "unexplained-jargon" | "active-voice" | "direct-address" | "information-hierarchy";
+export type LanguageRuleId = "sentence-length" | "paragraph-lines" | "unexplained-jargon" | "active-voice" | "direct-address" | "information-hierarchy" | "service-name-action";
 export type LanguageSeverity = "guidance" | "review";
 export type LanguageStatus = "aprovado" | "revisao-necessaria" | "falha" | "inconclusivo" | "nao-analisado" | "nao-aplicavel";
 export type LanguageRuleStatus = "ok" | "guidance" | "review" | "pending" | "unknown" | "error" | "not-applicable";

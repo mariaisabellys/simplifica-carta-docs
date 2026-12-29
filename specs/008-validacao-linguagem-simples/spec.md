@@ -1,7 +1,7 @@
 # Spec: Validação em linguagem simples
 
-> Contrato editorial reconciliado em 19 de outubro de 2026 pela T007 documental. Substitui a regra
-> provisória de 240 caracteres e o vocabulário legado.
+> Contrato editorial `ls-pt-BR-v2` / `msg-pt-BR-v2`, atualizado em 16/12/2026.
+> Preserva LS01–LS06 e acrescenta LS07 para o nome do serviço.
 
 ## Objetivo
 
@@ -23,7 +23,7 @@ usar motor separado e nunca alterar o texto do usuário.
 
 Aplicar a matriz de 25 campos do [contrato operacional](contrato-validacao-editorial.md),
 fonte dos perfis, detecção, mensagens MSG01–MSG17, estados, checklist, medição
-e fixtures VE01–VE18. Prazo máximo/unidade e seletores não recebem regras
+e fixtures VE01–VE19. Prazo máximo/unidade e seletores não recebem regras
 editoriais; palavras-chave recebem apenas LS03. Custos mistos exigem classificação.
 Não analisar labels, exemplos, placeholders, enums ou URLs como prosa.
 
@@ -123,6 +123,17 @@ campo, como finalidade, prazo ou custo. Como relevância semântica não é segu
 por regex, esta regra será checklist de revisão humana até existir classificador
 validado.
 
+### LS07 — Nome do serviço como ação
+
+- Aplicar somente ao campo `service-name`.
+- A primeira palavra deve ser um **verbo que indique uma ação**, estar no
+  infinitivo e terminar em `ar`, `er` ou `ir`.
+- A terminação isolada não comprova que a palavra seja verbo. Validar contra o
+  catálogo versionado de verbos de ação; por exemplo, “Mulher” não passa.
+- Forma inválida gera revisão necessária. Oferecer correção determinística
+  apenas quando segura, sempre aplicada por ação explícita do usuário.
+- LS03 e a confirmação humana de termos técnicos continuam aplicáveis.
+
 ## Estados e decisão
 
 | Estado | Condição | Efeito |
@@ -178,6 +189,7 @@ operacional. LS04/LS05 não são classificadores gramaticais completos; LS06 é 
 | CA16 | Dois parágrafos curtos ou campo com padding/altura mínima. | Medir cada bloco; não usar altura total como número de linhas. |
 | CA17 | Seletor, palavras-chave, custo misto e prazo estruturado. | Aplicar apenas regras da matriz; classificação ambígua fica inconclusiva. |
 | CA18 | Catálogo ausente/versão incompatível, flexões ou construções sobrepostas. | Resultado inconclusivo sem catálogo aprovado carregado; comparação e deduplicação conforme contrato. |
+| CA19 | Verbo de ação reconhecido no infinitivo no início do nome do serviço. | LS07 aprovada para a regra; substantivo/adjetivo terminado em ar/er/ir ou forma verbal não infinitiva gera revisão. |
 
 ## Dependências
 

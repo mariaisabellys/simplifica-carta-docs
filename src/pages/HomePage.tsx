@@ -1,4 +1,4 @@
-import { CircleHelp, Play } from "lucide-react";
+import { CircleHelp, Lock, MessageCircleMore, Play } from "lucide-react";
 import { ButtonLink } from "../components/ui/ButtonLink";
 import { CtaBanner } from "../components/ui/CtaBanner";
 import { homeContent } from "../content/pages/home";
@@ -24,7 +24,13 @@ export function HomePage() {
               ))}
             </div>
           </div>
-          <img className="home-hero__image" src={heroImage} alt="Ilustração de uma Carta de Serviços" />
+          {/* Two of the floating icons of the illustration redrawn on top of it, in the secondary colors:
+              the chat bubble in roxo (support) and the lock in verde. Positions are % of the image. */}
+          <div className="home-hero__visual">
+            <img className="home-hero__image" src={heroImage} alt="Ilustração de uma Carta de Serviços" />
+            <span className="home-hero__float home-hero__float--support" aria-hidden="true"><MessageCircleMore strokeWidth={2.25} /></span>
+            <span className="home-hero__float home-hero__float--done" aria-hidden="true"><Lock strokeWidth={2.25} /></span>
+          </div>
         </div>
       </section>
 
@@ -37,7 +43,7 @@ export function HomePage() {
           {homeContent.process.steps.map((step) => (
             <li className="process-step" key={step.id}>
               <a className="process-step__link" href={step.href}>
-                <span className="process-step__number" aria-hidden="true">
+                <span className="process-step__number anel-azul-escuro" aria-hidden="true">
                   {step.number}
                 </span>
                 <p className="process-step__eyebrow">{step.eyebrow}</p>

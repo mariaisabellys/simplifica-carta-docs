@@ -1,6 +1,8 @@
 export const previaCartaContent = {
   eyebrow: "Revisar Carta",
   title: "Prévia da Carta de Serviço",
+  /* Part of the title shown in the accent color. */
+  titleHighlight: "Carta de Serviço",
   description: "Confira como as informações serão apresentadas antes de seguir para a publicação.",
   cardTitle: "Pré-visualização ao vivo",
   emptyTitle: "Sua Carta ainda não tem informações",

@@ -22,6 +22,17 @@ const substantivos: Record<string, string> = {
 /* "Emissão da carteira" → "Emitir a carteira"; "Solicitação de 2ª via" → "Solicitar 2ª via". */
 const conectores: Record<string, string> = { de: "", da: "a", do: "o", das: "as", dos: "os", para: "" };
 
+const verbosDeAcaoNoInfinitivo = new Set([
+  ...Object.values(imperativos),
+  ...Object.values(substantivos),
+].filter((verbo) => /(?:ar|er|ir)$/u.test(verbo)));
+
+export function nomeServicoComecaComInfinitivo(nome: string): boolean {
+  const primeiraPalavra = nome.trim().split(/\s+/u)[0] ?? "";
+  const normalizada = primeiraPalavra.normalize("NFC").toLocaleLowerCase("pt-BR");
+  return /(?:ar|er|ir)$/u.test(normalizada) && verbosDeAcaoNoInfinitivo.has(normalizada);
+}
+
 export function sugerirNomeServico(nome: string): string | null {
   const texto = nome.trim().replace(/\s+/g, " ");
   if (!texto) return null;
