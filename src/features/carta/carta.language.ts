@@ -1,6 +1,7 @@
 import { jargonCatalog, languageLimits, languageMessages, languageRuleVersion, significantExclusions } from "../../content/validation/linguagem-simples.ts";
 import { criarAlvosLinguagem } from "./carta.language.targets.ts";
-import { nomeServicoComecaComInfinitivo } from "./carta.suggestions.ts";
+import { nomeServicoComecaComInfinitivo, normalizarMaiusculasNomeServico, sugerirNomeServicoCompleto } from "./carta.suggestions.ts";
+import { corrigirTexto, mensagensCorrecao } from "./carta.ortografia.ts";
 import type { CartaServico } from "./carta.types.ts";
 import type {
   LanguageAnalysisOptions, LanguageChecklistAnswers, LanguageOccurrence, LanguageReview,
@@ -117,7 +118,8 @@ function occurrence(ruleId: LanguageRuleId, target: LanguageTarget, message: str
 
 const result = (ruleId: LanguageRuleId, status: LanguageRuleResult["status"], reason?: LanguageUnknownReason): LanguageRuleResult => ({ ruleId, status, ...(reason ? { reason } : {}) });
 const checklistStatus = (answer: LanguageChecklistAnswers[keyof LanguageChecklistAnswers], positive: LanguageManualAnswer): LanguageRuleResult["status"] =>
-  answer === positive ? "ok" : answer === undefined || answer === "revisar" ? "pending" : "review";
+  /* Manual questions are optional: unanswered = ok; "A revisar" = pending; the negative answer = review. */
+  answer === positive || answer === undefined ? "ok" : answer === "revisar" ? "pending" : "review";
 type LanguageManualAnswer = "sim" | "nao" | "revisar";
 
 function classifyMixedTarget(target: LanguageTarget): "N" | "P" | "X" | "unknown" {
@@ -143,7 +145,35 @@ function analyzeTarget(target: LanguageTarget, options: Required<Pick<LanguageAn
     if (!valid) occurrences.push(occurrence("service-name-action", target, languageMessages.serviceNameInfinitive, primeiraPalavra, "review", revision,
       { start: target.text.indexOf(primeiraPalavra), end: target.text.indexOf(primeiraPalavra) + primeiraPalavra.length }));
     ruleResults.push(result("service-name-action", valid ? "ok" : "review"));
+    const capitalsOk = normalizarMaiusculasNomeServico(target.text) === target.text.trim().replace(/\s+/g, " ");
+    if (!capitalsOk) occurrences.push(occurrence("service-name-capitals", target, languageMessages.serviceNameCapitals, target.text.trim(), "review", revision));
+    ruleResults.push(result("service-name-capitals", capitalsOk ? "ok" : "review"));
   }
+
+  /* Spelling and grammar (every text field). Prose also gets a capital letter at the start of each sentence. */
+  const corrected = corrigirTexto(target.text, { prosa: profile === "P" });
+  mensagensCorrecao(corrected.correcoes).forEach((message) => occurrences.push(occurrence("spelling-grammar", target, message, "", "review", revision, undefined, message)));
+  ruleResults.push(result("spelling-grammar", corrected.correcoes.length ? "review" : "ok"));
+
+  /* "Quem pode utilizar" (manual Gesed): no loose word or generic term, list only with 3+ groups, ideally up to 20 words. */
+  if (target.definitionId === "who-can-use") {
+    const before = occurrences.length;
+    const text = target.text.trim();
+    const words = significantCount(text);
+    const generic = /(?<![\p{L}\p{M}])(público em geral|qualquer pessoa|pessoas interessadas|interessados|cidadãos|todos)(?![\p{L}\p{M}])/iu.exec(text);
+    const listItems = text.split(/\r?\n/u).filter((line) => /^\s*(?:[-•*–]|\d+[.)])\s+/u.test(line)).length;
+    if (words <= 2 && !generic) occurrences.push(occurrence("audience-rules", target, languageMessages.audienceLoneWord, text, "review", revision));
+    if (generic && words <= 4) occurrences.push(occurrence("audience-rules", target, languageMessages.audienceGeneric(generic[1]), generic[1], "review", revision));
+    if (listItems > 0 && listItems < 3) occurrences.push(occurrence("audience-rules", target, languageMessages.audienceShortList, "", "review", revision));
+    if (!listItems && words > 20) occurrences.push(occurrence("audience-rules", target, languageMessages.audienceTooLong(words), "", "guidance", revision));
+    const found = occurrences.slice(before);
+    ruleResults.push(result("audience-rules", found.some(({ severity }) => severity === "review") ? "review" : found.length ? "guidance" : "ok"));
+  }
+
+  /* Whole text already corrected, for "Aplicar sugestão". Service name: verb + capitals + spelling. */
+  const suggestion = target.definitionId === "service-name"
+    ? sugerirNomeServicoCompleto(target.text, (value) => corrigirTexto(value).texto) ?? undefined
+    : corrected.texto !== target.text ? corrected.texto : undefined;
 
   if (profile === "P") {
     const sentences = segmentarFrases(target.text, options.segmenterAvailable !== false);
@@ -201,7 +231,7 @@ function analyzeTarget(target: LanguageTarget, options: Required<Pick<LanguageAn
     ruleResults.push(result("direct-address", directManual === "ok" && direct ? "guidance" : directManual));
     ruleResults.push(result("information-hierarchy", checklistStatus(checklist?.hierarchy, "sim")));
   }
-  return { ...target, ruleResults, occurrences };
+  return { ...target, ruleResults, occurrences, ...(suggestion ? { suggestion } : {}) };
 }
 
 export function analisarLinguagemSimples(carta: CartaServico, options: LanguageAnalysisOptions = {}): LanguageReview {

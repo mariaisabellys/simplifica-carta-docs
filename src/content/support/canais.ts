@@ -2,7 +2,7 @@ import { resolveSupportPresentation } from "./apresentacao";
 import { supportContacts } from "./contatos";
 
 export const supportDestinations = {
-  "atendimento-agendado": "/ajuda/atendimento-agendado",
+  "atendimento-agendado": "/preciso-de-ajuda",
   "suporte-email": "/ajuda/suporte-email",
 } as const;
 

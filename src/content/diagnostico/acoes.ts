@@ -14,7 +14,7 @@ export type AcoesResultadoDiagnostico = {
 /* Why the page's "next step" button is disabled: diagnostic not finished yet, or a result that is not a service. */
 export const diagnosticoNextHints = {
   notFinished: "Conclua o diagnóstico para continuar",
-  notAService: "Disponível apenas para serviços ao cidadão",
+  notAService: "Disponível apenas para serviços públicos",
 } as const;
 
 export const acaoRefazerDiagnostico = {
@@ -27,28 +27,19 @@ export const acaoVoltarInicioDiagnostico = {
 } as const satisfies AcaoNavegavelDiagnostico;
 
 export const acoesResultadoDiagnosticoPorId = {
-  "etapa-de-outro-servico": {
+  "nao-e-servico": {
     cardPrimary: {
       label: "Consultar ajuda",
-      href: "/ajuda",
-    },
-  },
-  "processo-interno": {
-    cardPrimary: {
-      label: "Consultar ajuda",
-      href: "/ajuda",
+      href: "/preciso-de-ajuda",
     },
   },
   "servico-publico": {
     continueGuide: true,
   },
-  autosservico: {
-    continueGuide: true,
-  },
   "analisar-melhor": {
     cardPrimary: {
       label: "Consultar ajuda",
-      href: "/ajuda",
+      href: "/preciso-de-ajuda",
     },
   },
 } as const satisfies Record<RespostaDiagnosticoId, AcoesResultadoDiagnostico>;

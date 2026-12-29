@@ -23,7 +23,7 @@ export const homeContent = {
   hero: {
     title: "Menos burocracia, mais praticidade.",
     description:
-      "Selecione a experiência que melhor atende às suas necessidades: um guia completo do início ao fim ou acesso livre às seções da Carta de Serviço.",
+      "Selecione a experiência que melhor atende às suas necessidades: um guia completo do início ao fim ou acesso livre às etapas de construção da Carta\u00A0de\u00A0Serviço.",
     actions: [
       {
         label: "Iniciar guia",

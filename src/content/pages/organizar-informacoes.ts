@@ -19,26 +19,45 @@ export type PreparationInformationId =
   | "additional-information";
 
 export type PreparationExampleItem = {
-  /* Name of the part, e.g. "Categoria:" (absent for a line of plain text). */
+  /* Name of the part, e.g. "Categoria:" or "1. Agendar atendimento" (absent for a line of plain text). */
   label?: string;
   value: string;
+  /* Small tag next to the label, e.g. the type of a step ("Online", "Presencial", "Híbrida").
+     Items with a tag are shown stacked: label + tag on the first line, value below. */
+  tag?: string;
+  /* A line of context above the filled fields (plain text, not a field). */
+  note?: boolean;
 };
+
+/* One option inside "Como identificar?", e.g. "Gratuito" + its explanation. May have sub-options. */
+export type GuidanceOption = {
+  label: string;
+  text: string;
+  children?: readonly GuidanceOption[];
+};
+
+/* A block of "Como identificar?": a paragraph, or a list of options with an optional lead-in sentence. */
+export type GuidanceBlock = string | { intro?: string; options: readonly GuidanceOption[] };
 
 export type PreparationInformation = {
   id: PreparationInformationId;
   topicId: PreparationTopicId;
   title: string;
   summary: string;
-  howToIdentify: readonly string[];
+  howToIdentify: readonly GuidanceBlock[];
   avoid?: string;
   prefer?: string;
   /* One part: a string. Several parts (e.g. "Categoria: … / Subcategoria: …"): one item per line. */
   example?: string | readonly PreparationExampleItem[];
+  /* Extra subtopic in the "Ver orientação" panel (e.g. "Como usar letras maiúsculas e minúsculas?"),
+     with the same layout as "Como identificar?": paragraphs, then an optional Prefira / Evite pair. */
   additionalGuidance?: {
     title: string;
     paragraphs: readonly string[];
-    examples?: readonly string[];
+    prefer?: string;
+    avoid?: string;
   };
+  /* Each tip is a full sentence, ending with a period. */
   tips: readonly string[];
 };
 
@@ -64,7 +83,10 @@ export const organizeInformationPageContent = {
   card: {
     pending: "Já tenho essa informação",
     marked: "Informação reunida",
-    exampleLabel: "Exemplo:",
+    exampleLabel: "Exemplo de preenchimento",
+    /* Button that opens the example popup, and the popup close button (screen readers). */
+    exampleButton: "Ver exemplo",
+    exampleClose: "Fechar exemplo",
   },
   /* Tip at the end of the page. */
   tip: {
@@ -83,36 +105,34 @@ export const organizeInformationPageContent = {
     { id: "requirements", title: "O que é necessário" },
     { id: "service-flow", title: "Como o serviço funciona" },
   ] as const,
+  /* Running example of every field: the Carteira de Identidade Nacional (CIN).
+     Rules: "Guia de Carta de Serviço para Gesedianos". Examples without quotation marks. */
   information: [
     {
       id: "service-name",
       topicId: "about-service",
       title: "Nome do serviço",
       summary: "Defina qual ação o público poderá realizar no serviço.",
-      example: "Solicitar segunda via do certificado do Supletivo",
+      example: "Emitir Carteira de Identidade Nacional (CIN)",
       howToIdentify: [
-        "O nome deve indicar exatamente o que a pessoa, empresa ou instituição poderá fazer. Comece com um verbo no infinitivo, como Solicitar, Emitir, Consultar, Agendar, Renovar ou Cadastrar.",
+        "O nome diz o que a pessoa, empresa ou instituição pode fazer com o serviço. Comece com um verbo no infinitivo, como solicitar, emitir, consultar, agendar, renovar ou cadastrar.",
       ],
-      avoid: "“Solicitação para emissão de segunda via de certificado”",
-      prefer: "“Solicitar 2ª via do certificado”",
+      prefer: "Emitir Carteira de Identidade Nacional (CIN)",
+      avoid: "Emissão de Carteira de Identidade Nacional",
       additionalGuidance: {
         title: "Como usar letras maiúsculas e minúsculas?",
         paragraphs: [
-          "Escreva com letra maiúscula apenas a primeira palavra do nome do serviço, além de nomes próprios, siglas e nomes oficiais de documentos, programas ou instituições.",
-          "Termos genéricos devem ser escritos com letra minúscula.",
+          "Use letra maiúscula só na primeira palavra do nome, em siglas e em nomes oficiais de documentos, programas ou instituições.",
+          "Termos genéricos ficam em letra minúscula.",
         ],
-        examples: [
-          "Solicitar declaração escolar ✅",
-          "Solicitar Declaração Escolar ❌",
-          "Emitir Carteira de Identidade Nacional (CIN) ✅",
-        ],
+        prefer: "Solicitar segunda via da Carteira de Identidade Nacional (CIN)",
+        avoid: "Solicitar Segunda Via Da Carteira De Identidade",
       },
       tips: [
-        "Use linguagem simples;",
-        "Evite siglas e termos técnicos;",
-        "Seja específico;",
-        "Comece com uma ação sempre que possível;",
-        "Evite usar letras maiúsculas em todas as palavras.",
+        "Troque substantivos como “emissão” ou “solicitação” pelo verbo: “emitir”, “solicitar”.",
+        "Use até 7 palavras. Os detalhes vão no campo “O que é o serviço”.",
+        "Escreva a sigla por extenso e coloque a sigla entre parênteses.",
+        "Não use nomes de sistemas, setores ou códigos internos.",
       ],
     },
     {
@@ -121,19 +141,14 @@ export const organizeInformationPageContent = {
       title: "Nome popular",
       summary: "Informe outro nome pelo qual o serviço é conhecido pelo público.",
       howToIdentify: [
-        "Pense em como as pessoas costumam procurar ou se referir ao serviço no dia a dia. O nome popular pode ser diferente do nome oficial.",
+        "Pense em como as pessoas procuram ou chamam o serviço no dia a dia, sem termos técnicos. Informe um único nome popular, diferente do nome oficial.",
       ],
-      avoid: "repetir o mesmo nome do serviço;",
-      /* A real example (the popular name of the CIN), not an instruction. */
-      prefer: "Nova identidade",
-      example: [
-        { label: "Nome do serviço:", value: "Emitir Carteira de Identidade Nacional (CIN)" },
-        { label: "Nome popular:", value: "Nova identidade" },
-      ],
+      prefer: "Tirar a nova identidade",
+      avoid: "Expedição de documento de identificação civil",
+      example: "Tirar a nova identidade",
       tips: [
-        "Use apenas quando houver outro nome conhecido;",
-        "Pode incluir uma sigla conhecida pelo público;",
-        "Não invente nomes alternativos;",
+        "Pense em como alguém pediria o serviço a um amigo.",
+        "Não repita o nome oficial nem invente nomes que ninguém usa.",
         "Se não houver nome popular, deixe o campo vazio.",
       ],
     },
@@ -143,17 +158,15 @@ export const organizeInformationPageContent = {
       title: "O que é o serviço",
       summary: "Explique o que o serviço oferece e qual resultado o público pode obter.",
       howToIdentify: [
-        "Responda de forma simples: para que esse serviço serve e o que a pessoa recebe ou consegue ao utilizá-lo? Use até 20 palavras significativas.",
+        "Explique de forma direta o que o público recebe ou consegue com o serviço. Não descreva o trabalho interno da equipe e não precisa citar o nome do órgão. O ideal é usar até 20 palavras.",
       ],
-      avoid: "explicar procedimentos internos do órgão;",
-      prefer: "apresentar a finalidade e o resultado do serviço.",
-      example:
-        "Solicite a segunda via do certificado do Ensino Médio para comprovar sua escolaridade em empregos, cursos ou concursos.",
+      prefer: "Permite tirar a nova carteira de identidade, com número único válido em todo o Brasil.",
+      avoid: "O órgão realiza a coleta biométrica e a expedição do documento de identificação civil.",
+      example: "Permite tirar a Carteira de Identidade Nacional (CIN), a nova identidade com número único válido em todo o Brasil.",
       tips: [
-        "Vá direto ao objetivo do serviço;",
-        "Evite repetir o nome;",
-        "Não descreva as etapas nesse campo;",
-        "Explique o benefício ou resultado para o público.",
+        "Comece pelo resultado, sem introduções longas.",
+        "Não repita o nome do serviço.",
+        "Não descreva as etapas neste campo.",
       ],
     },
     {
@@ -162,15 +175,23 @@ export const organizeInformationPageContent = {
       title: "Quem pode utilizar?",
       summary: "Informe quem pode solicitar, acessar ou utilizar o serviço.",
       howToIdentify: [
-        "Identifique os grupos atendidos pelo serviço, como pessoas, empresas, instituições, servidores, estudantes ou outros públicos específicos.",
+        "Diga quem pode usar o serviço e quais condições precisa cumprir. O público pode ser formado por pessoas, empresas ou instituições.",
+        {
+          intro: "Escolha o formato pelo número de públicos:",
+          options: [
+            { label: "Texto corrido:", text: "quando há um único público, mesmo com mais de uma condição, ou um público e quem pode representá-lo." },
+            { label: "Lista:", text: "quando há 3 ou mais públicos ou condições diferentes. Use um item para cada grupo, com a condição dele." },
+          ],
+        },
       ],
-      avoid: "“Qualquer pessoa”, quando houver alguma condição;",
-      prefer: "“Estudantes que concluíram o Ensino Médio na Rede Estadual de Ensino.”",
+      prefer: "Brasileiros de qualquer idade. Menores de 16 anos vão acompanhados do pai, da mãe ou do responsável legal.",
+      avoid: "Cidadão",
+      example: "Brasileiros de qualquer idade. Menores de 16 anos vão acompanhados do pai, da mãe ou do responsável legal.",
       tips: [
-        "Informe todos os públicos atendidos;",
-        "Inclua condições importantes quando existirem;",
-        "Evite termos genéricos;",
-        "Não coloque documentos ou requisitos neste campo.",
+        "Nunca use uma palavra solta, como “Cidadão” ou “Servidor”.",
+        "Mostre aqui as condições importantes, não só nos documentos ou nas etapas.",
+        "Não coloque a lista de documentos neste campo.",
+        "O ideal é usar até 20 palavras.",
       ],
     },
     {
@@ -179,48 +200,45 @@ export const organizeInformationPageContent = {
       title: "Categoria do serviço",
       summary: "Escolha o tema que melhor representa o serviço.",
       howToIdentify: [
-        "A classificação é organizada em três níveis:",
-        "Categoria: representa o tema mais amplo do serviço;",
-        "Subcategoria: detalha a área dentro da categoria escolhida;",
-        "Tópico: especifica ainda mais o assunto relacionado ao serviço.",
-        "Pense primeiro na finalidade do serviço e na necessidade que ele atende, e não apenas no órgão responsável.",
-        "Comece escolhendo a categoria e uma subcategoria disponível. No campo Tópico, escreva o assunto mais específico, se houver; ele é um campo de texto, não uma lista.",
+        "Pense na finalidade do serviço e na necessidade que ele atende, e não apenas no órgão responsável.",
+        {
+          intro: "A classificação tem três níveis:",
+          options: [
+            { label: "Categoria:", text: "o tema mais amplo do serviço." },
+            { label: "Subcategoria:", text: "a área dentro da categoria." },
+            { label: "Tópico:", text: "o assunto mais específico, se houver." },
+          ],
+        },
       ],
-      avoid: "escolher uma categoria apenas porque ela está relacionada ao órgão responsável;",
-      prefer: "classificar o serviço de acordo com o assunto e a necessidade atendida.",
+      prefer: "Classificar pelo assunto e pela necessidade atendida.",
+      avoid: "Escolher a categoria só porque ela tem relação com o órgão responsável.",
       example: [
-        { label: "Categoria:", value: "Educação e Pesquisa" },
-        { label: "Subcategoria:", value: "Ensino Superior" },
-        { label: "Tópico:", value: "escreva o assunto específico, se houver." },
+        { label: "Categoria:", value: "Justiça e Segurança" },
+        { label: "Subcategoria:", value: "Nacionalidade, Estadia e Outros Direitos" },
+        { label: "Tópico:", value: "Documentos de identificação" },
       ],
       tips: [
-        "Escolha a categoria mais próxima da finalidade principal;",
-        "Evite categorias muito amplas quando houver uma opção mais adequada.",
+        "Escolha a categoria mais próxima da finalidade principal.",
+        "Evite categorias amplas quando houver uma opção mais adequada.",
+        "Deixe o tópico vazio se a subcategoria já for específica.",
       ],
     },
     {
       id: "keywords",
       topicId: "about-service",
       title: "Palavras-chave",
-      summary:
-        "Cadastre os termos que auxiliam os usuários a localizarem este serviço nos campos de pesquisa com praticidade.",
+      summary: "Cadastre os termos que ajudam o público a encontrar o serviço na busca do portal.",
       howToIdentify: [
-        "Reflita sobre os vocábulos que os cidadãos empregariam na pesquisa, independente de saberem a denominação formal.",
-        "Adicione expressões vinculadas ao tópico, certidão, atividade ou designação popular do atendimento.",
+        "Pense nas palavras que as pessoas digitariam na busca, mesmo sem saber o nome oficial do serviço.",
+        "Inclua siglas, sinônimos, o nome antigo do documento e o nome popular.",
       ],
-      avoid: "expressões excessivamente amplas, como “atendimento”, “papel” ou “requerimento”;",
-      prefer:
-        "termos diretamente vinculados ao atendimento, como “diploma”, “supletivo”, “2ª via” e “ensino médio”.",
-      example: [
-        { label: "Nome do serviço:", value: "Solicitar 2ª via do certificado do Supletivo" },
-        { label: "Palavras-chave:", value: "diploma, supletivo, 2ª via, finalização, ensino médio" },
-      ],
+      prefer: "CIN, RG, identidade, nova identidade, segunda via",
+      avoid: "Atendimento, documento, requerimento",
+      example: "CIN, RG, identidade, carteira de identidade, nova identidade, segunda via",
       tips: [
-        "Empregue expressões habitualmente utilizadas pela população em buscas;",
-        "Insira equivalentes ou nomes conhecidos, se for pertinente;",
-        "Dê preferência a termos precisos e alinhados à finalidade;",
-        "Não utilize orações inteiras;",
-        "Evite inserir variações da mesma expressão desnecessariamente.",
+        "Use palavras soltas, não frases.",
+        "Prefira termos ligados à finalidade do serviço.",
+        "Não repita variações da mesma palavra sem necessidade.",
       ],
     },
     {
@@ -230,16 +248,17 @@ export const organizeInformationPageContent = {
       summary:
         "Inclua informações importantes que ajudam o público a utilizar o serviço, mas que não pertencem aos outros campos.",
       howToIdentify: [
-        "Use este espaço para complementar o serviço com legislação, regras específicas, exceções ou outras orientações importantes.",
+        "Use este campo só para regras extras que não cabem nos outros campos, como legislação, validade, exceções ou outras orientações importantes.",
       ],
-      avoid: "repetir documentos, etapas, prazos ou outras informações já apresentadas;",
-      prefer: "incluir somente conteúdos que complementam o entendimento do serviço.",
-      example: "O serviço é regulamentado pela Resolução nº XXX/XXXX.",
+      prefer: "A validade da CIN depende da idade de quem tira o documento.",
+      avoid: "Repetir documentos, etapas, prazos ou custos que já estão em outros campos.",
+      example:
+        "A validade da CIN depende da idade: 5 anos até 11 anos, 10 anos de 12 a 59 anos e indeterminada a partir dos 60 anos. O RG antigo vale até 2032.",
       tips: [
-        "Use apenas quando houver informação complementar;",
-        "Pode incluir legislação relacionada ao serviço;",
-        "Explique condições ou exceções importantes;",
-        "Não transforme o campo em um espaço para repetir toda a Carta de Serviço.",
+        "Se a informação cabe em outro campo, coloque nele.",
+        "Pode incluir a legislação do serviço.",
+        "Explique exceções e condições importantes.",
+        "Se houver isenção de taxa, explique aqui quem tem direito.",
       ],
     },
     {
@@ -247,14 +266,22 @@ export const organizeInformationPageContent = {
       topicId: "requirements",
       title: "Documentos necessários",
       summary: "Informe os documentos que o público precisa apresentar ou enviar.",
-      howToIdentify: ["Liste apenas os documentos realmente necessários para realizar o serviço."],
-      avoid: "“Documentação pessoal”",
-      prefer: "“CPF; documento de identificação com foto; comprovante de residência.”",
+      howToIdentify: [
+        "Liste só os documentos exigidos por lei, sempre em tópicos. Use nomes conhecidos e informe a validade ou o formato no próprio item.",
+        "Se um documento for exigido só em alguns casos, escreva a condição em negrito antes dele.",
+      ],
+      prefer: "Certidão de nascimento ou de casamento (original);",
+      avoid: "Documentação pessoal",
+      example: [
+        { value: "Certidão de nascimento ou de casamento (original);" },
+        { value: "Cadastro de Pessoas Físicas (CPF) em situação regular." },
+        { value: "Para menores de 16 anos: documento de identidade com foto do responsável legal." },
+      ],
       tips: [
-        "Informe o nome de cada documento;",
-        "Indique quando um documento for exigido somente em alguma situação;",
-        "Não solicite documentos que o órgão já possui, quando não forem necessários;",
-        "Informe se é necessário apresentar original, cópia ou arquivo digital, quando for importante.",
+        "Não peça documentos que o órgão já tem ou pode consultar.",
+        "Diga se aceita cópia ou só original, e se aceita versão digital.",
+        "Escreva a sigla por extenso na primeira vez: Cadastro de Pessoas Físicas (CPF).",
+        "Termine cada item com ponto e vírgula e o último com ponto.",
       ],
     },
     {
@@ -263,19 +290,26 @@ export const organizeInformationPageContent = {
       title: "Custos",
       summary: "Informe se o serviço é gratuito ou se possui algum valor a ser pago.",
       howToIdentify: [
-        "Verifique se há cobrança para utilizar o serviço ou concluir alguma etapa.",
-        "Você pode encontrar situações como:",
-        "Gratuito: não há cobrança;",
-        "Taxa fixa: existe um valor definido;",
-        "Taxa sob consulta: o valor depende de alguma condição e precisa ser consultado.",
+        "Verifique se há cobrança para usar o serviço ou concluir alguma etapa.",
+        {
+          intro: "Você pode encontrar três situações:",
+          options: [
+            { label: "Gratuito:", text: "não há cobrança. Informe só que é gratuito." },
+            { label: "Taxa fixa:", text: "existe um valor definido. Informe só que tem taxa e o valor, sem outras informações." },
+            { label: "Taxa sob consulta:", text: "o valor depende de alguma condição. Informe que é sob consulta e coloque o link de onde consultar." },
+          ],
+        },
       ],
-      avoid: "“Pode haver cobrança”",
-      prefer: "“Taxa de R$ 35,00” ou “Valor calculado conforme o serviço solicitado.”",
+      prefer: "Gratuito",
+      avoid: "A primeira via é gratuita. A segunda via tem taxa, paga por boleto antes do atendimento.",
+      example: [
+        { label: "Custo:", value: "Gratuito" },
+      ],
       tips: [
-        "Informe quando o serviço for gratuito;",
-        "Indique o valor da taxa quando ele for fixo;",
-        "Explique onde consultar o valor quando ele variar;",
-        "Informe apenas cobranças relacionadas ao serviço.",
+        "Mesmo que pareça óbvio, informe quando o serviço for gratuito.",
+        "Para taxa fixa, informe só o valor, como R$ 30,00.",
+        "Para taxa sob consulta, coloque o link da página onde consultar o valor.",
+        "Não explique forma de pagamento neste campo.",
       ],
     },
     {
@@ -284,24 +318,29 @@ export const organizeInformationPageContent = {
       title: "Etapas do serviço",
       summary: "Mostre o que o público precisa fazer, do início até receber o resultado.",
       howToIdentify: [
-        "Cada etapa deve representar uma ação do usuário e elas podem ocorrer de forma online, presencial ou híbrida.",
-        "Online: realizada pelo usuário em um sistema, site ou aplicativo;",
-        "Presencial: exige que o usuário compareça a um local de atendimento;",
-        "Híbrida: pode envolver ações digitais e presenciais ou oferecer mais de uma forma de realização.",
+        "Cada etapa é uma ação do público. O título começa com verbo no infinitivo (agendar, pagar, receber) e a descrição com verbo no imperativo (acesse, compareça, retire).",
+        {
+          intro: "Classifique cada etapa:",
+          options: [
+            { label: "Online:", text: "feita só pela internet, em um site, sistema ou aplicativo." },
+            { label: "Presencial:", text: "exige ir a um local de atendimento." },
+            { label: "Híbrida:", text: "pode ser feita das duas formas. Separe as duas opções na descrição." },
+          ],
+        },
+        "A última etapa diz onde e como o público recebe o resultado.",
       ],
-      avoid: "incluir atividades internas, como “servidor analisa o processo”;",
-      prefer: "“Envie os documentos e aguarde o resultado da análise.”",
+      prefer: "Receber a CIN: retire a carteira na mesma unidade, com o protocolo.",
+      avoid: "Aguarde a análise.",
       example: [
-        { label: "1. Preencha a solicitação — Online", value: "Acesse o sistema, informe os dados solicitados e envie o pedido." },
-        { label: "2. Efetue o pagamento da taxa — Híbrida", value: "Realize o pagamento pela forma disponível, que pode ser online ou presencial." },
-        { label: "3. Compareça à unidade de atendimento — Presencial", value: "Vá até a unidade indicada e apresente os documentos necessários para concluir o serviço." },
+        { label: "1. Agendar atendimento", tag: "Online", value: "Acesse o Paraíba Digital e escolha a unidade, o dia e o horário." },
+        { label: "2. Comparecer ao atendimento", tag: "Presencial", value: "Vá à unidade no dia marcado, com os documentos originais, para tirar a foto e coletar as digitais." },
+        { label: "3. Receber a CIN", tag: "Híbrida", value: "Online: baixe a versão digital no aplicativo gov.br.\nPresencial: retire a carteira na mesma unidade, com o protocolo." },
       ],
       tips: [
-        "Comece cada etapa com um verbo no imperativo;",
-        "Informe se cada etapa é online, presencial ou híbrida;",
-        "Mostre apenas ações importantes para o público;",
-        "Indique quando uma etapa acontecer apenas em situações específicas;",
-        "Não transforme atividades internas do órgão em etapas do usuário.",
+        "Nunca termine com “Aguarde a análise”.",
+        "Use uma ação principal por etapa.",
+        "Não transforme atividades internas do órgão em etapas, como “conferir documentos”.",
+        "Diga quando uma etapa vale só em alguns casos.",
       ],
     },
     {
@@ -309,24 +348,36 @@ export const organizeInformationPageContent = {
       topicId: "service-flow",
       title: "Agendamento",
       summary:
-        "Informe se o cidadão precisa agendar previamente para utilizar o serviço ou realizar alguma de suas etapas.",
+        "Informe se o público precisa agendar antes de utilizar o serviço ou realizar alguma de suas etapas.",
       howToIdentify: [
-        "Verifique se é necessário escolher ou reservar uma data ou horário antes do atendimento.",
-        "Se houver agendamento, informe como ele pode ser realizado: online e/ou presencial",
-        "Se o agendamento for online, informe também qual sistema será utilizado:",
-        "Paraíba Digital: quando o agendamento é realizado pelo próprio Paraíba Digital;",
-        "Outro sistema ou site: quando o órgão utiliza uma plataforma externa para realizar o agendamento.",
-        "Quando houver um sistema externo, informe o link do agendamento e escolha como ele será apresentado ao cidadão:",
-        "Dentro do Paraíba Digital: a página de agendamento será exibida dentro da plataforma, sem que o cidadão precise sair do Paraíba Digital;",
-        "Em uma nova página: ao clicar para agendar, o cidadão será direcionado para o site externo.",
+        "Verifique se é preciso reservar uma data ou um horário antes do atendimento. Se houver, informe se o agendamento é online, presencial ou os dois.",
+        {
+          intro: "Se for online, veja onde o agendamento acontece. No Paraíba Digital, isso é o campo Local do agendamento:",
+          options: [
+            { label: "Interno:", text: "o agendamento é feito no próprio Paraíba Digital." },
+            {
+              label: "Externo:",
+              text: "o órgão usa outro sistema ou site. Informe o link e escolha, no campo Link do agendamento, como ele aparece:",
+              children: [
+                { label: "Integrado:", text: "a página de agendamento abre dentro do Paraíba Digital." },
+                { label: "Externo:", text: "o público é levado para o outro site, em uma nova página." },
+              ],
+            },
+          ],
+        },
+      ],
+      prefer: "Para marcar seu atendimento, acesse o agendamento no Paraíba Digital.",
+      avoid: "Para agendar, clique aqui.",
+      example: [
+        { label: "Precisa agendar?", value: "Sim" },
+        { label: "Tipo de agendamento:", value: "Online" },
+        { label: "Local do agendamento:", value: "Interno" },
       ],
       tips: [
-        "Informe se o agendamento é necessário;",
-        "Selecione todas as formas de agendamento disponíveis;",
-        "Verifique se o agendamento será feito pelo Paraíba Digital ou por outro sistema ou site;",
-        "Se utilizar um sistema externo, informe o link correto;",
-        "Defina se o site externo será exibido dentro do Paraíba Digital ou aberto em uma nova página;",
-        "Se não houver necessidade de agendamento, selecione “Não” e siga para as próximas informações.",
+        "Marque todas as formas de agendamento disponíveis.",
+        "Se o local for Externo, confira se o link está correto e escolha entre Integrado ou Externo.",
+        "No texto, coloque o link em palavras que dizem o destino, sem “clique aqui” e sem endereço solto.",
+        "Se não houver agendamento, marque “Não” e siga para a próxima informação.",
       ],
     },
     {
@@ -334,14 +385,20 @@ export const organizeInformationPageContent = {
       topicId: "service-flow",
       title: "Prazo",
       summary: "Informe quanto tempo pode levar para o público receber o resultado do serviço.",
-      howToIdentify: ["Considere o período entre a solicitação e a entrega final."],
-      avoid: "“O mais rápido possível”",
-      prefer: "“Até 5 dias úteis.”",
+      howToIdentify: [
+        "Informe o tempo máximo entre o pedido e a entrega do resultado, só com o número exato e a unidade, como dias úteis ou dias corridos. Não use “até” nem intervalos. Se não houver prazo máximo, deixe o campo em branco.",
+      ],
+      prefer: "15 dias úteis",
+      avoid: "Até 15 dias úteis, conforme a demanda",
+      example: [
+        { label: "Prazo:", value: "15" },
+        { label: "Tipo de prazo:", value: "Dias úteis" },
+      ],
       tips: [
-        "Informe um prazo realista;",
-        "Use dias úteis ou corridos;",
-        "Quando o resultado for imediato, informe “Imediato”;",
-        "Se o prazo variar, explique em quais situações isso acontece.",
+        "Informe o prazo máximo, e não a média.",
+        "Escreva só o número, sem “até”, “cerca de” ou intervalos.",
+        "Quando o resultado sai na hora, informe “Imediato”.",
+        "Se o prazo mudar conforme o canal, informe cada um.",
       ],
     },
     {
@@ -350,22 +407,24 @@ export const organizeInformationPageContent = {
       title: "Recorrência",
       summary: "Informe se o serviço precisa ser realizado novamente após determinado período.",
       howToIdentify: [
-        "Considere se a pessoa, empresa ou instituição precisa repetir o serviço regularmente, como a cada determinado número de dias, meses ou anos.",
-        "Se o serviço for recorrente, reúna o intervalo e a unidade para confirmar com a equipe responsável:",
-        "Tipo de recorrência: período utilizado para calcular a repetição, como dia, mês ou ano;",
-        "Quantidade: número correspondente ao intervalo entre uma realização e outra.",
-        "Esta informação é complementar: não há campo de recorrência no formulário da Carta deste manual.",
+        "Veja se a pessoa, empresa ou instituição precisa repetir o serviço de tempos em tempos.",
+        {
+          intro: "Se for recorrente, reúna duas informações:",
+          options: [
+            { label: "Tipo de recorrência:", text: "a unidade de tempo, como dia, mês ou ano." },
+            { label: "Quantidade:", text: "o intervalo entre uma vez e outra." },
+          ],
+        },
+        "Esta informação é complementar: o formulário da Carta deste manual não tem campo de recorrência.",
       ],
       example: [
-        { value: "Se o serviço precisa ser realizado a cada 6 meses:" },
-        { label: "Tipo de recorrência:", value: "Mês" },
-        { label: "Quantidade:", value: "6" },
+        { value: "A CIN de quem tem de 12 a 59 anos vale 10 anos:", note: true },
+        { label: "Tipo de recorrência:", value: "Ano" },
+        { label: "Quantidade:", value: "10" },
       ],
       tips: [
-        "Confirme se o serviço precisa ser realizado novamente após um período definido;",
-        "Informe o intervalo real entre uma realização e outra;",
-        "Não confunda recorrência com prazo: o prazo indica quanto tempo leva para receber o resultado do serviço; a recorrência indica quando o serviço precisará ser realizado novamente;",
-        "Se não houver um período definido para repetir o serviço, não o considere recorrente.",
+        "Não confunda com prazo: o prazo é quanto tempo leva para receber o resultado; a recorrência é quando o serviço precisa ser feito de novo.",
+        "Se não há um período definido para repetir, o serviço não é recorrente.",
       ],
     },
   ] satisfies readonly PreparationInformation[],

@@ -195,235 +195,196 @@ textarea {
   margin-inline: auto;
 }
 
-.charter-intro {
-  background: var(--color-white);
-}
+/* ===== "O que é a Carta?" ===== */
+.charter-page { padding-bottom: var(--space-16); }
 
-.charter-intro__grid {
+/* Icon tile of the page: lucide outline icon, 24px, on a soft background (as the cards of "Preciso de ajuda"). */
+.charter-icon {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(20rem, 0.9fr);
-  align-items: center;
-  gap: clamp(2rem, 7vw, 7rem);
-  padding-block: 0 clamp(3rem, 7vw, 6rem);
+  flex: 0 0 var(--space-12);
+  width: var(--space-12);
+  height: var(--space-12);
+  place-items: center;
+  color: var(--ciano-texto);
+  background: var(--ciano-icone-fundo);
+  border-radius: var(--radius-explore-icon);
 }
+.charter-icon--roxo { color: var(--roxo); background: var(--roxo-claro); }
+.charter-icon--laranja { color: color-mix(in srgb, var(--laranja) 85%, #000); background: var(--laranja-claro); }
+.charter-icon--verde { color: var(--verde-texto); background: var(--verde-claro); }
+.charter-icon--rosa { color: var(--rosa); background: var(--rosa-claro); }
+.charter-icon--amarelo { color: var(--amarelo-texto); background: var(--amarelo-claro); }
+.charter-icon--azul { color: var(--azul-escuro); background: color-mix(in srgb, var(--azul-escuro) 10%, var(--color-white)); }
+.charter-icon--solid-laranja { color: var(--color-white); background: var(--laranja); }
+.charter-icon--solid-ciano { color: var(--color-white); background: var(--ciano); }
+.charter-icon--solid-roxo { color: var(--color-white); background: var(--roxo-vivo); }
 
-.charter-intro__copy {
-  max-width: 42rem;
-}
+.charter-page h2 { color: var(--azul-escuro); }
 
-.charter-intro h1 {
-  max-width: 38rem;
-  margin-bottom: var(--space-5);
+.charter-page h3,
+.legal-reference-item h4 {
+  margin: 0 0 var(--space-1);
   color: var(--azul-escuro);
-  font-size: clamp(2.25rem, 4vw, 2.8125rem);
+  font-size: 1rem;
+  line-height: 1.35;
 }
 
-.charter-intro__copy > p:last-child {
-  max-width: 39rem;
-  margin-bottom: 0;
-  color: var(--cinza-texto);
-  font-size: 1.125rem;
-  line-height: 1.65;
-}
-
-.importance-panel {
-  padding: clamp(1.5rem, 4vw, 2.5rem);
-  background: var(--color-charter-cream-strong);
-  border-radius: var(--radius-charter-card);
-}
-
-.importance-panel h2,
-.foundations-section h2,
-.information-section h2,
-.legislation-section h2 {
-  color: var(--azul-escuro);
-}
-
-.importance-panel h2 {
-  margin-bottom: var(--space-6);
-  font-size: 1.75rem;
-}
-
-.importance-panel ul {
+.importance-grid,
+.foundations-grid {
   display: grid;
-  gap: var(--space-5);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.importance-panel li {
+.importance-card,
+.foundation-card {
   display: flex;
   align-items: flex-start;
   gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--color-white);
+  border: 1px solid var(--cinza-borda);
+  border-radius: var(--radius-xl);
 }
 
-/* "Por que é importante?": white check in a verde circle (positive). */
-.importance-panel__check {
-  display: grid;
-  flex: 0 0 1.75rem;
-  width: 1.75rem;
-  height: 1.75rem;
-  place-items: center;
-  color: var(--color-white);
-  background: var(--verde);
-  border-radius: 50%;
+/* Translucent card on the blue band. */
+.importance-card {
+  background: color-mix(in srgb, var(--color-white) 6%, transparent);
+  border-color: color-mix(in srgb, var(--color-white) 22%, transparent);
 }
 
-.importance-panel h3,
-.foundation-card h3 {
-  margin-bottom: var(--space-1);
-  color: var(--azul-escuro);
-  font-size: 1rem;
-}
+.charter-page .importance-card h3 { margin-bottom: var(--space-2); font-size: 1.1875rem; line-height: 1.35; }
 
-.importance-panel p,
-.foundation-card p {
+.importance-card p,
+.foundation-card p,
+.service-information-card p,
+.legal-reference-item p {
   margin: 0;
   color: var(--cinza-texto);
+  font-size: 0.9375rem;
   line-height: 1.55;
 }
 
-.foundations-section {
-  color: var(--color-white);
-  background: var(--gradient-charter-foundations);
+/* Blue bands of the page: "Quem ganha com a Carta de Serviço?" and "Veja na prática". */
+.importance-section,
+.charter-example {
+  padding-block: var(--space-16);
+  background: var(--gradient-explore-hero);
 }
 
-.foundations-section .page-container {
-  padding-block: clamp(3rem, 7vw, 5.5rem);
-}
+.importance-section { margin-top: var(--space-16); }
 
-.foundations-section h2 {
-  margin-bottom: var(--space-4);
-  color: var(--color-white);
-  font-size: clamp(2rem, 3.5vw, 2.5rem);
-}
+.charter-page .importance-section h2,
+.charter-page .charter-example h2,
+.charter-page .importance-card h3 { color: var(--color-white); }
 
-.foundations-section__description {
-  max-width: 62rem;
-  margin-bottom: var(--space-8);
-  color: var(--color-text-on-dark);
-  font-size: 1.125rem;
-  line-height: 1.65;
-}
+.importance-card p { color: var(--color-text-on-dark); }
 
-.foundations-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-6);
-}
+.charter-section { padding-top: var(--space-16); }
+.charter-section--before-band { padding-bottom: var(--space-16); }
 
-.foundation-card {
-  display: flex;
-  gap: var(--space-4);
-  padding: var(--space-6);
-  background: rgba(255, 255, 255, 0.06);
-  border: 2px solid var(--laranja);
-  border-radius: var(--radius-charter-card);
-}
+.charter-section__heading { margin-bottom: var(--space-8); }
 
-.foundation-card--public-agency {
-  border-color: var(--ciano);
-}
-
-.foundation-card > img {
-  flex: 0 0 2rem;
-  width: 2rem;
-  height: 2rem;
-  object-fit: contain;
-}
-
-.foundation-card h3 {
-  color: var(--color-white);
-}
-
-.foundation-card p {
-  color: var(--color-text-on-dark);
-}
-
-.information-section {
-  padding-block: clamp(3.5rem, 8vw, 6rem);
-}
-
-.information-section__heading {
-  max-width: 48rem;
-  margin: 0 auto var(--space-10);
-  text-align: center;
-}
-
-.information-section__heading h2 {
-  margin-bottom: var(--space-3);
-  font-size: clamp(2rem, 3.5vw, 2.5rem);
-}
-
-.information-section__heading p {
+.charter-section__heading p,
+.charter-section__subheading p {
+  max-width: var(--page-lead-max);
   margin: 0;
   color: var(--cinza-texto);
-  line-height: 1.6;
+  line-height: var(--page-lead-leading);
 }
 
+/* "Legislação aplicável", inside the "Fundamentos" block. */
+.charter-section__subheading { margin-block: var(--space-12) var(--space-6); }
+.charter-page .charter-section__subheading h3 { font-size: 1.5rem; }
+
+.importance-section .charter-section__heading p,
+.charter-example .charter-section__heading p { color: var(--color-text-on-dark); }
+
+/* 10 fields: 5 + 5, or 2 per row on smaller screens, so no card is left alone. */
 .service-information-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--space-5);
 }
 
 .service-information-card {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
   gap: var(--space-4);
-  min-height: 8rem;
-  padding: var(--space-6);
+  padding: var(--space-5);
   background: var(--color-white);
   border: 1px solid var(--cinza-borda);
-  border-radius: var(--radius-charter-card);
+  border-radius: var(--radius-xl);
 }
 
-/* Field icon: the SVG as a mask, painted in the color of its topic (as in "Organizar informações"). */
-.service-information-card__icon {
-  flex: 0 0 2.1875rem;
-  width: 2.1875rem;
-  height: 2.1875rem;
-  background: var(--topic-color, var(--ciano));
-  -webkit-mask: var(--icon) center / contain no-repeat;
-  mask: var(--icon) center / contain no-repeat;
+@media (max-width: 1080px) {
+  .service-information-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.service-information-card--about-service { --topic-color: var(--verde); }
-.service-information-card--requirements { --topic-color: var(--ciano); }
-.service-information-card--service-flow { --topic-color: var(--roxo); }
+.charter-example__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  color: var(--color-white);
+  font-weight: 700;
+  text-decoration: none;
+}
 
-.service-information-card h3 {
+.charter-example__link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* A finished Carta: name and description on top, the main fields in columns below. */
+.charter-sheet {
+  overflow: hidden;
+  background: var(--color-white);
+  border-top: 6px solid var(--laranja);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-explore-card);
+}
+
+.charter-sheet__header { padding: var(--space-8) var(--space-8) var(--space-6); }
+
+.charter-sheet .charter-sheet__label {
   margin-bottom: var(--space-2);
-  color: var(--azul-escuro);
-  font-size: 1.125rem;
+  color: var(--ciano);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.service-information-card p {
+.charter-sheet__header h3 { margin-bottom: var(--space-2); font-size: 1.5rem; }
+
+.charter-sheet p,
+.charter-sheet li {
   margin: 0;
   color: var(--cinza-texto);
   font-size: 0.9375rem;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
-.legislation-section {
-  padding-block: clamp(3.5rem, 8vw, 6rem);
-  background: var(--color-background-default);
+.charter-sheet__fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin: 0 var(--space-8);
+  padding-block: var(--space-6) var(--space-8);
+  border-top: 1px solid var(--cinza-borda);
 }
 
-.legislation-section__heading {
-  margin-bottom: var(--space-8);
+.charter-sheet h4 {
+  margin: 0 0 var(--space-3);
+  color: var(--azul-escuro);
+  font-size: 1rem;
+  line-height: 1.35;
 }
 
-.legislation-section__heading h2 {
-  margin-bottom: var(--space-2);
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
-}
-
-.legislation-section__heading p {
-  margin: 0;
-  color: var(--cinza-texto);
-}
+.charter-sheet ul,
+.charter-sheet ol { display: grid; gap: var(--space-2); margin: 0; padding-left: var(--space-5); }
+.charter-sheet li::marker { color: color-mix(in srgb, var(--laranja) 85%, #000); font-weight: 700; }
 
 .legal-reference-list {
   display: grid;
@@ -432,60 +393,16 @@ textarea {
 
 .legal-reference-item {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-5);
   padding: var(--space-5) var(--space-6);
   background: var(--color-white);
   border: 1px solid var(--cinza-borda);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-xl);
 }
 
-/* Balance icon (mask) and "LEI FEDERAL" / "DECRETO FEDERAL" tag in roxo: reference. */
-.legal-reference-item__icon {
-  width: 2.5rem;
-  height: 2.5rem;
-  background: var(--roxo);
-  -webkit-mask: var(--icon) center / contain no-repeat;
-  mask: var(--icon) center / contain no-repeat;
-}
-
-.legal-reference-item__kind {
-  margin-bottom: var(--space-1);
-  color: var(--roxo);
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-.legal-reference-item h3 {
-  display: inline;
-  margin-right: var(--space-3);
-  color: var(--azul-escuro);
-  font-size: 1.125rem;
-}
-
-.legal-reference-item__body > p:last-child {
-  display: inline;
-  color: var(--cinza-texto);
-  line-height: 1.5;
-}
-
-.legal-reference-item > a {
-  min-width: 6rem;
-  padding: 0.625rem 0.875rem;
-  color: var(--azul-escuro);
-  font-weight: 800;
-  text-align: center;
-  text-decoration: none;
-  border: 1px solid var(--azul-escuro);
-  border-radius: var(--radius-md);
-}
-
-.legal-reference-item > a:hover {
-  color: var(--color-white);
-  background: var(--ciano-texto);
-}
+.legal-reference-item .button-link:hover { background: var(--color-neutral-100); }
 
 .sr-only {
   position: absolute;
@@ -746,7 +663,8 @@ textarea {
 .help-page {
   --help-ink: var(--azul-escuro);
   --help-accent: var(--ciano-texto);
-  --help-action: var(--roxo);
+  /* "Ainda preciso de ajuda" link in azul-escuro. The "Precisa de apoio?" card uses the standard (orange) .cta-banner, like the home page. */
+  --help-action: var(--azul-escuro);
   min-width: 0;
   padding-bottom: var(--space-12);
 }
@@ -769,8 +687,9 @@ textarea {
 
 .help-page__intro h1 {
   color: var(--help-ink);
-  font-size: clamp(2.25rem, 4vw, 3.25rem);
-  letter-spacing: -0.035em;
+  font-size: var(--page-title-size);
+  font-weight: var(--page-title-weight);
+  line-height: var(--page-title-leading);
 }
 
 .help-page__intro h1 span {
@@ -810,40 +729,8 @@ textarea {
   scroll-margin-block-start: calc(var(--sticky-header-offset, 4.25rem) + var(--space-4));
 }
 
-.help-faq:focus,
-.help-faq:focus-visible {
+.help-faq:focus {
   outline: none;
-}
-
-
-.help-page__support .cta-banner__notice {
-  margin-top: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  color: var(--color-brand-navy);
-  background: var(--color-warning-background);
-  border-left: 3px solid var(--color-warning-border);
-  border-radius: var(--radius-sm);
-}
-
-.help-page__support .cta-banner__icon {
-  width: 4.5rem;
-  height: 4.5rem;
-  background: #ffa066;
-}
-
-.help-page__support .button-link--primary {
-  background: var(--help-action);
-}
-
-.help-page__support .button-link--primary:hover,
-.help-page__support .button-link--primary:active {
-  background: #ff760f;
-  filter: brightness(0.95);
-}
-
-.help-faq h2 {
-  margin: 0 0 var(--space-4);
-  font-size: 1.25rem;
 }
 
 .help-faq__items {
@@ -883,12 +770,18 @@ textarea {
 
 .help-faq__item[open] summary::after {
   content: "−";
-  color: var(--help-action);
+  color: var(--laranja);
+}
+
+/* No outline on click; a discreet one only for keyboard navigation. */
+.help-faq__item summary:focus {
+  outline: none;
 }
 
 .help-faq__item summary:focus-visible {
   border-radius: var(--radius-sm);
-  outline-color: var(--help-action);
+  outline: 2px solid var(--azul-escuro);
+  outline-offset: 2px;
 }
 
 .help-faq__item p {
@@ -914,10 +807,43 @@ textarea {
   font-weight: 800;
 }
 
-.help-page__return {
+/* "Agendar visita" (em desenvolvimento): standard header, a yellow warning, standard footer nav. */
+.schedule-visit-page {
+  min-width: 0;
+  padding-bottom: var(--space-12);
+}
+
+.schedule-visit-page .page-breadcrumb {
+  margin-bottom: var(--space-8);
+}
+
+.page-heading.schedule-visit-header .page-heading__eyebrow {
+  color: var(--ciano);
+}
+
+.page-heading.schedule-visit-header .page-heading__title span {
+  color: var(--laranja);
+}
+
+/* Warning (amarelo): light yellow background, yellow border, amber icon (--amarelo-texto), text --azul-escuro. */
+.schedule-visit-notice {
   display: flex;
-  justify-content: flex-end;
-  margin-top: var(--space-4);
+  align-items: center;
+  gap: var(--space-3);
+  max-width: var(--page-lead-max);
+  margin: var(--space-8) 0 0;
+  padding: var(--space-4) var(--space-5);
+  color: var(--azul-escuro);
+  font-weight: 600;
+  line-height: 1.5;
+  background: var(--amarelo-claro);
+  border-left: 4px solid var(--amarelo);
+  border-radius: var(--radius-sm);
+}
+
+.schedule-visit-notice svg {
+  flex-shrink: 0;
+  color: var(--amarelo-texto);
 }
 
 @media (max-width: 760px) {
@@ -940,14 +866,6 @@ textarea {
   .help-page__support.cta-banner .button-link {
     grid-column: 1;
     justify-self: stretch;
-  }
-
-  .help-page__return {
-    justify-content: flex-start;
-  }
-
-  .help-page__return .button-link {
-    width: 100%;
   }
 }
 
@@ -1003,6 +921,8 @@ textarea {
   color: var(--color-white);
   font-size: 1rem;
   line-height: 1.65;
+  /* No orphan word on the last line ("Carta de Serviço" is joined with non-breaking spaces in home.ts). */
+  text-wrap: pretty;
 }
 
 .home-hero__visual {
@@ -1032,14 +952,6 @@ textarea {
 .home-hero__float svg {
   width: 58%;
   height: 58%;
-}
-
-.home-hero__float--support {
-  top: 25.2%;
-  left: 4.2%;
-  width: 12.6%;
-  aspect-ratio: 1;
-  background: var(--roxo);
 }
 
 .home-hero__float--done {
@@ -1447,10 +1359,11 @@ h3 {
 
 .required-badge {
   padding: var(--space-1) var(--space-2);
-  color: var(--azul-escuro);
+  color: var(--amarelo-texto);
   font-size: 0.6875rem;
   font-weight: 800;
   background: var(--amarelo-claro);
+  border: 1px solid var(--amarelo);
   border-radius: var(--radius-sm);
 }
 
@@ -1526,13 +1439,10 @@ h3 {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .charter-intro__grid,
-  .foundations-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .service-information-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .importance-grid,
+  .foundations-grid,
+  .charter-sheet__fields {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1573,11 +1483,29 @@ h3 {
   }
 
   .service-information-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-information-card {
+    flex-direction: row;
+  }
+
+  .importance-card {
+    padding: var(--space-5);
+  }
+
+  .charter-sheet__header {
+    padding: var(--space-6) var(--space-5) var(--space-5);
+  }
+
+  .charter-sheet__fields {
+    margin-inline: var(--space-5);
   }
 
   .legal-reference-item {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    padding: var(--space-5);
   }
 
   .legal-reference-item > a {
@@ -1606,8 +1534,9 @@ h3 {
 .organize-sidebar { position: sticky; top: calc(4.1875rem + var(--space-4)); padding: var(--space-6); background: var(--color-white); border: 1px solid var(--cinza-borda); border-radius: var(--radius-panel); box-shadow: var(--shadow-explore-card); }
 .organize-progress { display: grid; gap: var(--space-3); }
 .organize-progress__label { margin: 0; color: var(--azul-escuro); font-size: .8125rem; font-weight: 700; letter-spacing: .08em; line-height: 1.3; text-transform: uppercase; }
-.organize-progress__count { margin: 0; color: var(--cinza-texto); font-size: 1.125rem; line-height: 1.2; }
-.organize-progress__count strong { color: var(--azul-escuro); font-size: 1.75rem; font-weight: 700; }
+/* Counter "0 de 13 informadas": text 1rem (16px), number 1.5rem (24px) bold azul-escuro, same baseline. */
+.organize-progress__count { margin: 0; color: var(--cinza-texto); font-size: 1rem; line-height: 1.2; }
+.organize-progress__count strong { color: var(--azul-escuro); font-size: 1.5rem; font-weight: 700; vertical-align: baseline; }
 .organize-progress__bar { height: .5rem; background: var(--color-neutral-200); border-radius: 999px; overflow: hidden; }
 .organize-progress__bar i { display: block; height: 100%; background: var(--ciano); border-radius: inherit; transition: width .2s ease; }
 .organize-progress__remaining { margin: 0; color: var(--cinza-texto); font-size: .875rem; line-height: 1.45; }
@@ -1623,8 +1552,11 @@ h3 {
 .organize-topics .step-list__item[aria-current] { color: var(--azul-escuro); font-weight: 600; background: var(--laranja-claro); }
 .organize-topics .step-list__item[aria-current] .organize-topic__icon { color: var(--laranja); }
 .organize-topic__status--pending { width: 1rem; height: 1rem; border: 1.5px solid var(--cinza-borda); border-radius: 50%; }
-/* Some information of the topic marked: half-filled ciano circle (in progress). */
-.organize-topic__status--partial { --status-cor: var(--ciano); width: 1rem; height: 1rem; border: 1.5px solid var(--status-cor); border-radius: 50%; background: linear-gradient(90deg, var(--status-cor) 50%, transparent 50%); }
+/* Some information of the topic marked: the ciano circle fills little by little, clockwise from the top, by the share marked
+   (--topic-progress, set on the element: 1 of 5 = 20%). @property lets the fill animate when an item is marked. */
+@property --topic-progress { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.organize-topic__status--partial { --status-cor: var(--ciano); width: 1rem; height: 1rem; border: 1.5px solid var(--status-cor); border-radius: 50%; background: conic-gradient(var(--status-cor) var(--topic-progress), transparent 0); transition: --topic-progress .3s ease; }
+@media (prefers-reduced-motion: reduce) { .organize-topic__status--partial { transition: none; } }
 /* Active (selected) and in progress: laranja half circle and ring. */
 .organize-topics .step-list__item[aria-current] .organize-topic__status--partial { --status-cor: var(--laranja); }
 /* Topic heading, then one card per information (copy on the left; status pill and "Ver orientação" on the right; panel below). */
@@ -1635,24 +1567,52 @@ h3 {
 .organize-information-card { padding: var(--space-6); background: var(--color-white); border: 1px solid var(--cinza-borda); border-radius: var(--radius-card); transition: border-color .15s ease, background-color .15s ease; }
 /* Marked ("Informação reunida"): thin ciano border on ciano-clarissimo. */
 .organize-information-card.is-marked { background: var(--ciano-clarissimo); border-color: var(--ciano); }
-.organize-information-card__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-6); align-items: start; }
+/* Grid: text | status pill on the first row; "Ver exemplo" (left, under the text) and "Ver orientação" (right) on the same second row.
+   The actions wrapper is display: contents so its items sit on this grid. */
+.organize-information-card__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-6); align-items: start; }
+.organize-information-card__copy { grid-column: 1; grid-row: 1; }
 .organize-information-card__copy { display: grid; gap: var(--space-2); }
 .organize-information-card__copy h3 { margin: 0; color: var(--azul-escuro); font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
 .organize-information-card__copy p { margin: 0; color: var(--cinza-texto); font-size: .9375rem; line-height: 1.5; }
-/* Example: its own block under the description, aligned with it. */
-.organize-information-card__copy .organize-information-card__example { margin-top: var(--space-1); color: var(--cinza-texto); font-size: .875rem; font-style: italic; line-height: 1.6; }
-/* Example with several parts: "Exemplo:" alone on the first line, then one part per line ("Categoria:" upright, value in italics). */
-.organize-information-card__example--list { display: grid; gap: var(--space-1); }
-.organize-information-card__example--list > .organize-information-card__example-label { display: block; margin: 0; }
-.organize-information-card__example--list ul { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
-.organize-information-card__example-part { color: var(--cinza-texto); font-style: normal; }
-/* "Exemplo:" — same in every card (also a <p> in multi-part examples, hence the card-scoped selector over ".organize-information-card__copy p"). */
-.organize-information-card__copy .organize-information-card__example-label { color: var(--azul-escuro); font-size: .875rem; font-style: normal; font-weight: 700; line-height: inherit; }
+/* "Exemplo de preenchimento" under the description: the example looks like form fields already filled in
+   (light grey fill, thin border, azul-escuro text). Several parts: label in cinza + field per row, labels aligned.
+   Steps: one field per step, numbered title + modality in cinza, text below. Read-only: no focus, no hover. */
+.organize-example { display: grid; gap: var(--space-2); margin-top: var(--space-2); }
+.organize-information-card .organize-example p { margin: 0; }
+.organize-information-card .organize-example__label { color: var(--azul-escuro); font-size: .8125rem; font-weight: 600; line-height: 1.4; }
+.organize-information-card .organize-example__field { padding: var(--space-2) var(--space-3); color: var(--azul-escuro); font-size: .9375rem; line-height: 1.5; background: var(--color-neutral-50); border: 1px solid var(--cinza-borda); border-radius: var(--radius-md); }
+.organize-example__rows { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-2) var(--space-4); align-items: center; }
+.organize-example__row { display: contents; }
+.organize-example__row-label { color: var(--cinza-texto); font-size: .8125rem; }
+.organize-example__field--full, .organize-information-card .organize-example__note { grid-column: 1 / -1; }
+.organize-information-card .organize-example__note { color: var(--cinza-texto); font-size: .875rem; }
+@media (max-width: 560px) { .organize-example__rows { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); } .organize-example__row-label { margin-top: var(--space-1); } }
+.organize-example__steps { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.organize-information-card .organize-example__step-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); color: var(--azul-escuro); font-size: .9375rem; font-weight: 700; line-height: 1.4; }
+/* white-space: pre-line: a "\n" in the text starts a new line (e.g. Online / Presencial of a Híbrida step). */
+.organize-information-card .organize-example__step-text { margin-top: 2px; white-space: pre-line; color: var(--cinza-texto); font-size: .875rem; line-height: 1.5; }
+.organize-example__tag { color: var(--cinza-texto); font-size: .75rem; font-weight: 500; }
+/* "Ver exemplo" + popup: the button sits under the description, on the same line as "Ver orientação" (same look); the popup opens below it,
+   over the content (white, thin border, soft shadow), max 34rem wide, full width on small screens. */
+.organize-example-popover { position: relative; }
+.organize-example-popover p { margin: 0; }
+.organize-example-popover__toggle { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; color: var(--azul-escuro); font: inherit; font-size: .875rem; font-weight: 600; background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
+.organize-example-popover__toggle svg { color: var(--ciano-texto); }
+.organize-example-popover__toggle:hover { text-decoration: underline; text-underline-offset: .2rem; }
+.organize-example-popover__toggle:focus-visible, .organize-example-popover__close:focus-visible { outline: 2px solid var(--azul-escuro); outline-offset: 2px; }
+.organize-example-popover__panel { position: absolute; z-index: 20; top: calc(100% + var(--space-2)); left: 0; width: min(34rem, calc(100vw - 2 * var(--page-gutter) - 2rem)); display: grid; gap: var(--space-3); padding: var(--space-4); background: var(--color-white); border: 1px solid var(--cinza-borda); border-radius: var(--radius-card); box-shadow: 0 12px 28px rgba(0, 57, 91, .14); }
+.organize-example-popover__header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.organize-information-card .organize-example-popover__header .organize-example__label { margin: 0; }
+.organize-example-popover__close { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; color: var(--cinza-texto); background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
+.organize-example-popover__close:hover { color: var(--azul-escuro); background: var(--color-neutral-100); }
+.organize-example-popover__panel .organize-example { margin-top: 0; }
 .organize-topic-card { scroll-margin-top: calc(4.1875rem + var(--space-4)); }
 .organize-topic-heading h2:focus { outline: none; }
-.organize-information-card__actions { display: grid; justify-items: end; gap: var(--space-2); }
+.organize-information-card__actions { display: contents; }
+.organize-information-card__actions .organize-status { grid-column: 2; grid-row: 1; justify-self: end; }
+.organize-information-card__actions .organize-example-popover { grid-column: 1; grid-row: 2; align-self: center; justify-self: start; }
 /* "Ver orientação" always on the right, also when the actions go below the text (mobile). */
-.organize-information-card__actions .field-guidance-toggle { justify-self: end; }
+.organize-information-card__actions .field-guidance-toggle { grid-column: 2; grid-row: 2; align-self: center; justify-self: end; }
 .organize-status { display: inline-flex; align-items: center; justify-content: center; /* Fixed width: the pill does not change size when marked (fits "Já tenho essa informação"). */ min-width: 15.5rem; gap: var(--space-2); min-height: 2.5rem; padding: var(--space-2) var(--space-4); color: var(--azul-escuro); font-size: .875rem; font-weight: 600; white-space: nowrap; background: var(--color-white); border: 1px solid var(--cinza-borda); border-radius: 999px; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
 .organize-status:hover { background: var(--color-neutral-50); }
 /* "Informação reunida": filled ciano pill (no contrasting border), white text and check; hover in ciano-texto. */
@@ -1666,8 +1626,8 @@ h3 {
 /* Guidance on this page (the shared panel keeps its colours in "Elaborar a Carta"): ciano toggle and icons, ciano/laranja compare cards. */
 .organize-page .field-guidance-toggle { color: var(--azul-escuro); }
 .organize-page .field-guidance-toggle svg { color: var(--ciano-texto); }
-.organize-page .field-guidance__title--tips svg { color: var(--ciano); }
-.organize-page .field-guidance__tips li::before { color: var(--azul-escuro); }
+.organize-page .field-guidance__title--tips svg { color: var(--laranja); }
+
 /* Prefira / Evite: very light fill + 1px solid light border (inset, so the size and spacing do not change). */
 .organize-page .compare-card--prefer { background: var(--ciano-clarissimo); box-shadow: inset 0 0 0 1px var(--ciano-borda-clara); }
 .organize-page .compare-card--prefer .compare-card__label { color: var(--ciano-texto); }
@@ -1681,7 +1641,8 @@ h3 {
 .organize-tip.cta-banner { gap: var(--space-4); margin-top: var(--space-8); padding: var(--space-4) var(--space-6); }
 .organize-tip .cta-banner__icon { width: 2.5rem; height: 2.5rem; }
 .organize-tip .cta-banner__icon svg { width: 1.25rem; height: 1.25rem; }
-.organize-tip .cta-banner__label { margin-bottom: .125rem; color: var(--ciano); line-height: 1.3; }
+.organize-tip .cta-banner__label { margin-bottom: .125rem; line-height: 1.3; }
+.organize-tip.cta-banner--ciano .cta-banner__label { color: var(--ciano); }
 .organize-tip .cta-banner__title { margin-bottom: .125rem; font-size: 1rem; }
 @media (max-width: 560px) { .organize-tip.cta-banner { padding: var(--space-4); } }
 .organize-tip__copy { min-width: 0; }
@@ -1690,14 +1651,12 @@ h3 {
 .organize-progress__current, .organize-topics__toggle { display: none; }
 .footer-nav--organize { margin-top: var(--space-10); }
 @media (max-width: 900px) { .organize-layout { grid-template-columns: 1fr; }.organize-sidebar { position: static; } }
-@media (max-width: 620px) { .organize-information-card__top { grid-template-columns: 1fr; }.organize-information-card__actions { justify-items: start; }}
+@media (max-width: 620px) { .organize-information-card__copy, .organize-information-card__actions .organize-status { grid-column: 1 / -1; } .organize-information-card__actions .organize-status { grid-row: 2; justify-self: start; } .organize-information-card__actions .organize-example-popover, .organize-information-card__actions .field-guidance-toggle { grid-row: 3; } }
 /* Mobile: compact progress panel (counter + bar + current topic, collapsible topic list) and less padding in the cards. */
 @media (max-width: 768px) {
   .organize-sidebar { padding: var(--space-4); }
   .organize-progress { gap: var(--space-2); }
   .organize-progress__label, .organize-progress__remaining { display: none; }
-  .organize-progress__count { font-size: 1rem; }
-  .organize-progress__count strong { font-size: 1.25rem; }
   .organize-progress__current { display: block; margin: 0; color: var(--cinza-texto); font-size: .875rem; line-height: 1.4; }
   .organize-progress__current strong { color: var(--ciano-texto); }
   .organize-topics { margin-top: var(--space-3); padding-top: var(--space-2); }
@@ -1735,8 +1694,8 @@ h3 {
 /* Status badge next to the label: "Preenchido" (filled) / "Necessário" (required and empty). */
 .field-status { display: inline-flex; align-items: center; padding: .125rem var(--space-2); font-size: .7rem; font-weight: 700; line-height: 1.4; border-radius: var(--radius-sm); }
 .field-status--filled { color: var(--verde-texto); background: var(--verde-claro); }
-/* Warning (amarelo): light yellow, yellow border, text always --azul-escuro. */
-.field-status--required { color: var(--azul-escuro); background: var(--amarelo-claro); box-shadow: inset 0 0 0 1px var(--amarelo); }
+/* Warning (amarelo): light yellow, yellow border, amber text (--amarelo-texto). */
+.field-status--required { color: var(--amarelo-texto); background: var(--amarelo-claro); box-shadow: inset 0 0 0 1px var(--amarelo); }
 
 .field-guidance-toggle { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; color: var(--azul-escuro); font: inherit; font-size: .875rem; font-weight: 600; background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; }
 /* Guidance = support: roxo icon. */
@@ -1746,15 +1705,28 @@ h3 {
 .field-guidance { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .25s ease, visibility 0s linear .25s; }
 .field-guidance.is-open { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .25s ease, visibility 0s; }
 .field-guidance__inner { min-height: 0; overflow: hidden; }
-.field-guidance__content { display: grid; gap: var(--space-3); margin-top: var(--space-3); padding: var(--space-5); color: var(--cinza-texto); font-size: .9375rem; font-weight: 400; line-height: 1.6; background: var(--ciano-claro); border: 1px solid var(--color-guidance-border); border-radius: var(--radius-card); }
-.field-guidance__subtitle { color: var(--azul-escuro); font-weight: 700; }
-.field-guidance__additional { display: grid; gap: var(--space-2); }
+.field-guidance__content { display: grid; gap: var(--space-6); margin-top: var(--space-3); padding: var(--space-5); color: var(--cinza-texto); font-size: .9375rem; font-weight: 400; line-height: 1.6; background: var(--ciano-claro); border: 1px solid var(--color-guidance-border); border-radius: var(--radius-card); }
+/* Sections of the panel ("Como identificar?", extra subtopic such as "Como usar letras maiúsculas e minúsculas?"): same title style,
+   text and Prefira/Evite inside; sections separated by space only (no lines). */
+.field-guidance__section { display: grid; gap: var(--space-3); }
+.field-guidance__section > .compare-cards { margin-top: var(--space-1); }
+/* Options inside "Como identificar?" (e.g. "Gratuito:", "Online:"): bold azul-escuro label + text, ciano dot; sub-options indented with a thin line. */
+.field-guidance__options-block { display: grid; gap: var(--space-2); }
+.field-guidance__options { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.field-guidance__options > li { position: relative; padding-left: var(--space-5); }
+.field-guidance__options > li::before { content: ""; position: absolute; top: .65em; left: var(--space-1); width: 6px; height: 6px; background: var(--ciano); border-radius: 50%; }
+.field-guidance__option-label { color: var(--azul-escuro); font-weight: 700; }
+.field-guidance__options--nested { margin-top: var(--space-2); padding-left: var(--space-4); border-left: 2px solid var(--cinza-borda); }
+.field-guidance__options--nested > li::before { background: var(--cinza-borda); }
+/* "Dicas": closes the panel in its own white box with a thin border; azul-escuro dots, laranja lamp icon (to balance the ciano). */
+.field-guidance__tips { display: grid; gap: var(--space-3); padding: var(--space-4) var(--space-5); background: var(--color-white); border: 1px solid var(--cinza-borda); border-radius: var(--radius-md); }
 .field-guidance__content p { margin: 0; }
 .field-guidance__title { display: flex; align-items: center; gap: var(--space-2); color: var(--azul-escuro); font-size: .95rem; font-weight: 700; }
 .field-guidance__title svg { flex: none; color: var(--ciano); }
-.field-guidance__title--tips svg { color: var(--roxo); }
-.field-guidance__tips ul { display: grid; gap: var(--space-1); margin: var(--space-2) 0 0; padding: 0 0 0 var(--space-6); color: var(--cinza-texto); font-size: .875rem; list-style: none; }
-.field-guidance__tips li::before { content: "· "; }
+.field-guidance__title--tips svg { color: var(--laranja); }
+.field-guidance__tips ul { display: grid; gap: var(--space-2); margin: 0; padding: 0; color: var(--cinza-texto); font-size: .9375rem; line-height: 1.5; list-style: none; }
+.field-guidance__tips li { position: relative; padding-left: var(--space-5); }
+.field-guidance__tips li::before { content: ""; position: absolute; top: .6em; left: var(--space-1); width: 6px; height: 6px; background: var(--azul-escuro); border-radius: 50%; }
 
 /* EVITE / PREFIRA cards (guidance panel and the Linguagem simples page). */
 .compare-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
@@ -1767,7 +1739,7 @@ h3 {
 .compare-card__label { font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .compare-card--avoid .compare-card__label { color: var(--laranja); }
 .compare-card--prefer .compare-card__label { color: var(--verde-texto); }
-.compare-card__text { color: var(--azul-escuro); font-size: .9375rem; font-style: italic; font-weight: 700; line-height: 1.5; }
+.compare-card__text { color: var(--azul-escuro); font-size: .9375rem; font-weight: 600; line-height: 1.5; }
 
 /* "Sugestão de melhoria" below the service name. */
 .field-suggestion { display: grid; gap: var(--space-2); margin-top: var(--space-3); padding: var(--space-4) var(--space-5); color: var(--azul-escuro); font-size: .88rem; font-weight: 400; background: var(--ciano-claro); border: 1px solid color-mix(in srgb, var(--ciano) 22%, var(--color-white)); border-radius: var(--radius-md); }
@@ -1855,7 +1827,7 @@ h3 {
 .diagnostic-layout, .diagnostic-result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .diagnostic-highlights { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .9rem; color: var(--cinza-texto); }.diagnostic-highlights li::before { content: "✓"; color: var(--ciano); font-weight: 800; margin-right: .75rem; }
 .diagnostic-card, .diagnostic-result-card { background: var(--color-white); border-radius: var(--radius-diagnostic-card); box-shadow: var(--shadow-diagnostic-card); padding: clamp(1.5rem, 4vw, 2.75rem); }
-.diagnostic-card fieldset { border: 0; padding: 0; margin: 0; }.diagnostic-card__controls { display: flex; gap: .75rem; justify-content: space-between; align-items: center; margin-top: 2rem; }.diagnostic-card__controls button:disabled { opacity: .45; cursor: not-allowed; }.diagnostic-result { align-items: center; }.diagnostic-illustration { height: 21rem; position: relative; margin-top: 1rem; }.diagnostic-illustration img { position: absolute; max-width: 100%; max-height: 100%; inset: 0; margin: auto; }.diagnostic-result-card__icon { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--ciano); color: var(--color-white); display: grid; place-items: center; font-weight: 800; font-size: 1.4rem; }.diagnostic-result-card h2 { color: var(--azul-escuro); font-size: 1.6rem; margin: 1rem 0 .75rem; }.diagnostic-result-card p { color: var(--cinza-texto); line-height: 1.6; }
+.diagnostic-card fieldset { border: 0; padding: 0; margin: 0; }.diagnostic-card__controls { display: flex; gap: .75rem; justify-content: space-between; align-items: center; margin-top: 2rem; }.diagnostic-card__controls button:disabled { opacity: .45; cursor: not-allowed; }.diagnostic-result { align-items: center; }.diagnostic-illustration { height: 21rem; position: relative; margin-top: 1rem; }.diagnostic-illustration img { position: absolute; width: auto; height: auto; max-width: 100%; max-height: 100%; inset: 0; margin: auto; }.diagnostic-result-card__icon { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--ciano); color: var(--color-white); display: grid; place-items: center; font-weight: 800; font-size: 1.4rem; }.diagnostic-result-card h2 { color: var(--azul-escuro); font-size: 1.6rem; margin: 1rem 0 .75rem; }.diagnostic-result-card p { color: var(--cinza-texto); line-height: 1.6; }
 /* Diagnostic page: full-width white main, content on the header's container. */
 .site-main:has(.diagnostic-page) { width: 100%; max-width: none; padding: 0; background: var(--color-white); }
 .diagnostic-layout { align-items: start; gap: clamp(var(--space-8), 5vw, var(--space-16)); }
@@ -1882,7 +1854,7 @@ h3 {
 .guide-stepper__step--upcoming .guide-stepper__marker { --ring-color: var(--azul-escuro); color: var(--color-white); background: var(--cinza-borda); border-color: var(--cinza-borda); }
 
 /* Left column. */
-.diagnostic-highlights { gap: var(--space-3); margin-top: var(--space-6); }
+.diagnostic-highlights { gap: var(--space-3); margin-top: var(--space-6); font-size: var(--page-lead-size); line-height: var(--page-lead-leading); }
 .diagnostic-highlights li { display: flex; align-items: center; gap: var(--space-3); }
 .diagnostic-highlights li::before { content: none; }
 .diagnostic-highlights svg { flex-shrink: 0; }
@@ -1924,15 +1896,18 @@ h3 {
 .diagnostic-result-card__badge { margin: 0; padding: var(--space-1) var(--space-3); color: var(--result-badge-text); font-size: .8125rem; font-weight: 700; line-height: 1.5; background: var(--result-badge-background); border: 1px solid var(--result-badge-border); border-radius: 999px; }
 .diagnostic-result-card .diagnostic-result-card__badge { color: var(--result-badge-text); }
 .diagnostic-result-card p .diagnostic-result-card__conclusion { color: var(--azul-escuro); }
+/* "Precisamos analisar melhor": what to check, one item per question answered "Não". Same text style as the card. */
+.diagnostic-result-card__reasons { margin: 0 0 var(--space-4); padding-left: 1.25rem; color: var(--cinza-texto); line-height: 1.6; }
+.diagnostic-result-card__reasons li + li { margin-top: var(--space-1); }
 /* Tones, all from existing tokens: positive = ciano, attention = amarelo, negative = vermelho. */
 /* Positive ("Sim, pode ser cadastrado"): ciano icon circle with white check; badge on ciano-claro with ciano border and
    ciano-texto text. Every result card keeps the standard grey border; only the badge and icon circle take the tone. */
 .diagnostic-result-card--positivo { --result-tone: var(--ciano); --result-badge-background: var(--ciano-claro); --result-badge-border: var(--ciano); --result-badge-text: var(--ciano-texto); }
-.diagnostic-result-card--atencao { --result-tone: var(--amarelo); --result-badge-background: var(--amarelo-claro); --result-badge-border: var(--amarelo); --result-badge-text: var(--azul-escuro); }
-/* Text and icons on yellow are always --azul-escuro. */
-.diagnostic-result-card--atencao .diagnostic-result-card__icon { color: var(--azul-escuro); }
-/* Negative: vermelho icon; badge on vermelho-claro (its text stays grey: vermelho has no contrast on it). */
-.diagnostic-result-card--negativo { --result-tone: var(--vermelho); --result-badge-background: var(--vermelho-claro); --result-badge-border: var(--vermelho); --result-badge-text: var(--cinza-texto); }
+.diagnostic-result-card--atencao { --result-tone: var(--amarelo); --result-badge-background: var(--amarelo-claro); --result-badge-border: var(--amarelo); --result-badge-text: var(--amarelo-texto); }
+/* Alert icon in the yellow circle: --amarelo-texto, the same as the "Atenção" badge text. */
+.diagnostic-result-card--atencao .diagnostic-result-card__icon { color: var(--amarelo-texto); }
+/* Negative: vermelho icon (white X); badge on vermelho-claro with vermelho border and dark red text (--vermelho-texto). */
+.diagnostic-result-card--negativo { --result-tone: var(--vermelho); --result-badge-background: var(--vermelho-claro); --result-badge-border: var(--vermelho); --result-badge-text: var(--vermelho-texto); }
 /* Card actions, the same in every result: no divider (dividers are only for the page footer), 32px below the text,
    "Recomeçar" (subtopic button) on the left and the main action (orange forward button) on the right. */
 .diagnostic-result-card .footer-nav--card { margin-top: 0; padding-top: 0; border-top: 0; }
@@ -2095,11 +2070,11 @@ h3 {
 .charter-progress__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 .charter-progress h2 { flex: 1; margin: 0; color: var(--azul-escuro); font-size: 1rem; font-weight: 700; }
 .charter-progress__count { color: var(--cinza-texto); font-size: .875rem; }
-.charter-progress__badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); color: var(--azul-escuro); font: inherit; font-size: .8rem; font-weight: 700; background: var(--amarelo-claro); border: 1px solid var(--amarelo); border-radius: 999px; cursor: pointer; }
+.charter-progress__badge { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-3); color: var(--amarelo-texto); font: inherit; font-size: .8rem; font-weight: 700; background: var(--amarelo-claro); border: 1px solid var(--amarelo); border-radius: 999px; cursor: pointer; }
 .charter-progress__badge:focus-visible { outline: 2px solid var(--azul-escuro); outline-offset: 2px; }
 .charter-progress__badge[aria-expanded="true"] .charter-progress__chevron { transform: rotate(180deg); }
 .charter-progress__chevron { transition: transform .2s ease; }
-.charter-progress__badge:not(.charter-progress__badge--done) > svg:first-child { color: var(--amarelo); }
+.charter-progress__badge:not(.charter-progress__badge--done) > svg:first-child { color: var(--amarelo-texto); }
 .charter-progress__badge--done { color: var(--verde-texto); background: var(--verde-claro); border-color: var(--verde); cursor: default; }
 .charter-progress__bar { height: .5rem; overflow: hidden; background: var(--color-neutral-100); border-radius: 999px; }
 .charter-progress__bar span { display: block; height: 100%; background: var(--ciano); border-radius: inherit; transition: width .3s ease; }
@@ -2115,7 +2090,7 @@ h3 {
 .charter-pending button { display: flex; align-items: center; gap: var(--space-4); width: 100%; padding: var(--space-4) var(--space-6); text-align: left; font: inherit; background: transparent; border: 0; cursor: pointer; }
 .charter-pending button:hover { background: var(--color-neutral-50); }
 .charter-pending button:focus-visible { outline: 2px solid var(--azul-escuro); outline-offset: -2px; }
-.charter-pending__icon { display: grid; flex: none; width: 2rem; height: 2rem; place-items: center; color: var(--azul-escuro); font-weight: 800; background: var(--amarelo-claro); border: 1px solid var(--amarelo); border-radius: 50%; }
+.charter-pending__icon { display: grid; flex: none; width: 2rem; height: 2rem; place-items: center; color: var(--amarelo-texto); font-weight: 800; background: var(--amarelo-claro); border: 1px solid var(--amarelo); border-radius: 50%; }
 .charter-pending strong { display: block; color: var(--azul-escuro); font-size: .9rem; }
 .charter-pending small { display: block; color: var(--cinza-texto); font-size: .8rem; }
 
@@ -2221,4 +2196,14 @@ h3 {
   .diagnostic-result__intro { grid-template-rows: 1fr auto 1fr; }
   .diagnostic-result__intro .page-heading { grid-row: 2; }
   .diagnostic-result__intro .diagnostic-illustration { grid-row: 1 / -1; }
+}
+/* Result illustration: its left edge on the text's left edge (eyebrow, title), on the three results. It takes the width of
+   the column, up to 30rem (20rem on mobile), and the box follows its height.
+   Not in the 561–900px layout, where the illustration sits in its own column beside the title. */
+@media (min-width: 901px), (max-width: 560px) {
+  .diagnostic-result__intro .diagnostic-illustration { height: auto; }
+  .diagnostic-result__intro .diagnostic-illustration img { position: static; display: block; width: 100%; max-width: 30rem; height: auto; max-height: none; margin: 0; }
+}
+@media (max-width: 560px) {
+  .diagnostic-result__intro .diagnostic-illustration img { max-width: 20rem; }
 }

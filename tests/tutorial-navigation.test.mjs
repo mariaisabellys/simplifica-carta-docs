@@ -12,10 +12,10 @@ function readStep(search) {
 
 test("six matching navigation entries with contracted progress percentages", () => {
   assert.equal(content.progress.totalSteps, 6);
-  assert.deepEqual(content.steps.map(step => step.id), ["prepare-data", "access-platform", "locate-registration", "fill-information", "review-data", "publish-service"]);
+  assert.deepEqual(content.steps.map(step => step.id), ["access-platform", "log-in", "locate-registration", "fill-information", "review-data", "publish-service"]);
   assert.deepEqual(content.progress.navigation.map(item => item.id), content.steps.map(step => step.id));
   assert.deepEqual(content.progress.navigation.map(item => item.label), content.steps.map(step => step.title));
-  assert.equal(content.steps.at(-1).title, "Siga o fluxo oficial");
+  assert.equal(content.steps.at(-1).title, "Envie para análise");
   assert.deepEqual(content.steps.map(step => step.number), [1, 2, 3, 4, 5, 6]);
   assert.deepEqual(content.steps.map(step => step.percentage), [17, 33, 50, 67, 83, 100]);
   assert(content.description.includes("seis etapas"));
@@ -42,8 +42,8 @@ test("next and previous actions traverse six steps and finish returns home", () 
   assert.equal(number, 1);
   assert.equal(content.steps[5 - 1].id, "review-data");
   assert(page.includes('navigate(number + (action.kind === "previous" ? -1 : 1))'));
-  assert(page.includes('action.kind === "finish" ? window.location.assign("/")'));
-  assert(page.includes("const icons = [ListChecks, MonitorCog, ScanSearch, FilePlusCorner, ClipboardCheck, Rocket]"));
+  assert(page.includes('action.kind === "finish" ? finish()'));
+  assert(page.includes("const icons = [MonitorCog, LogIn, ScanSearch, FilePlusCorner, ClipboardCheck, Send]"));
 });
 
 const returnReader = page.match(/function readReturnHref\(\) \{[\s\S]*?\n\}/)[0];

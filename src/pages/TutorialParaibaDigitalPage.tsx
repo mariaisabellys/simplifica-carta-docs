@@ -1,20 +1,27 @@
 import { useEffect, useRef, useState } from "react";
-import { ClipboardCheck, MonitorCog, ScanSearch, FilePlusCorner, Rocket, ListChecks } from "lucide-react";
+import { ChevronDown, ClipboardCheck, MonitorCog, ScanSearch, FilePlusCorner, LogIn, Send } from "lucide-react";
+import { VerifiedCheck } from "../components/ui/VerifiedCheck";
 import { tutorialParaibaDigitalContent as content } from "../content/tutorial/paraiba-digital";
-import { TutorialCartaData } from "../components/tutorial/TutorialCartaData";
+import { TutorialCartaData, TutorialTip } from "../components/tutorial/TutorialCartaData";
 import acessarPlataformaIllustration from "../assets/tutorial/acessar-plataforma.png";
 import computer from "../assets/tutorial/computer.svg";
 import { Breadcrumb } from "../components/ui/Breadcrumb";
 import { PageHeader, highlightTitle } from "../components/ui/PageHeader";
 import { GuideStepper } from "../components/diagnostico/GuideStepper";
-import { withFluxo } from "../features/fluxo/fluxo";
+import { readFluxo, withFluxo } from "../features/fluxo/fluxo";
 import { FlowStepBadge } from "../components/fluxo/StepBadge";
 import "../styles/tutorial.css";
+import { GuideCompletionDialog, preloadGuideCompletion } from "../components/fluxo/GuideCompletionDialog";
 import { GuideFooter } from "../components/fluxo/GuideFooter";
 import { SubtopicNav } from "../components/ui/SubtopicNav";
 import { navegacaoEtapasContent } from "../content/fluxo/navegacao";
 
-const icons = [ListChecks, MonitorCog, ScanSearch, FilePlusCorner, ClipboardCheck, Rocket];
+const icons = [MonitorCog, LogIn, ScanSearch, FilePlusCorner, ClipboardCheck, Send];
+
+/* The names between quotes are what the user looks for on the platform (menus, buttons): shown in bold. */
+function boldQuoted(text: string) {
+  return text.split(/("[^"]+")/).map((part, index) => index % 2 ? <strong key={index}>{part}</strong> : part);
+}
 
 function readStep() {
   const values = new URLSearchParams(window.location.search).getAll("etapa");
@@ -24,11 +31,13 @@ function readStep() {
 
 export function TutorialParaibaDigitalPage() {
   const [number, setNumber] = useState(readStep);
+  /* Mobile only: the step list of the compact progress panel is collapsible (always shown on desktop). */
+  const [stepsOpen, setStepsOpen] = useState(false);
+  const [completed, setCompleted] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const explicitChange = useRef(false);
   const step = content.steps[number - 1];
   const StepIcon = icons[number - 1];
-  const officialUrl = content.officialPlatformUrl;
   const stepLabel = content.progress.stepLabelTemplate.replace("{current}", String(number)).replace("{total}", String(content.progress.totalSteps));
 
   useEffect(() => {
@@ -60,6 +69,10 @@ export function TutorialParaibaDigitalPage() {
     }
   }, [number]);
 
+  useEffect(() => {
+    if (number === content.steps.length) preloadGuideCompletion();
+  }, [number]);
+
   function navigate(next: number) {
     if (next === number) return;
     const url = new URL(window.location.href);
@@ -67,6 +80,18 @@ export function TutorialParaibaDigitalPage() {
     window.history.pushState(null, "", url);
     explicitChange.current = true;
     setNumber(next);
+  }
+
+  /* Congratulations in both flows; only the texts and the destination change. */
+  const completion = navegacaoEtapasContent.completion[readFluxo()];
+
+  function finish() {
+    setCompleted(true);
+  }
+
+  function leave() {
+    setCompleted(false);
+    window.location.assign(completion.href);
   }
 
   return (
@@ -78,20 +103,36 @@ export function TutorialParaibaDigitalPage() {
         <PageHeader eyebrow={content.eyebrow} title={highlightTitle(content.title, content.titleHighlight)} description={content.description} />
       </div>
       <div className="page-container tutorial-workspace">
-        <nav className="tutorial-sidebar" aria-label={content.progress.title}>
-          <p>{content.progress.title}</p>
-          <strong>{stepLabel}</strong>
-          <ol className="step-list">
-            {content.progress.navigation.map((item, index) => (
-              <li key={item.id}>
-                <button type="button" className="step-list__item" aria-current={index + 1 === number ? "step" : undefined} onClick={() => navigate(index + 1)}>
-                  <span className={index + 1 < number ? "step-list__marker tutorial-step-number tutorial-step-number--past" : "step-list__marker tutorial-step-number"} aria-hidden="true">{index + 1 < number ? "✓" : index + 1}</span>
-                  <span className="step-list__label">{item.label}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        {/* Same card as "Preparação da Carta" in Organizar informações (same classes): label, divider and "Etapas"
+            list (no counter or bar: the progress is shown in the panel); on mobile the collapsible list. */}
+        <aside className="organize-sidebar tutorial-sidebar" aria-label={content.progress.title}>
+          <div className="organize-progress">
+            <h2 className="organize-progress__label">{content.progress.title}</h2>
+            <p className="organize-progress__current tutorial-sidebar__current">{content.progress.currentStepLabel} <strong>{content.progress.navigation[number - 1].label}</strong></p>
+          </div>
+          <nav className={`organize-topics${stepsOpen ? " is-open" : ""}`} aria-label={content.progress.stepsLabel}>
+            <h2 className="organize-topics__title">{content.progress.stepsLabel}</h2>
+            <button type="button" className="organize-topics__toggle" aria-expanded={stepsOpen} aria-controls="tutorial-step-list" onClick={() => setStepsOpen((open) => !open)}>
+              {content.progress.stepsLabel}<ChevronDown className="organize-topics__chevron" size={18} aria-hidden="true" />
+            </button>
+            <ol className="step-list" id="tutorial-step-list">
+              {content.progress.navigation.map((item, index) => {
+                const done = index + 1 < number;
+                return (
+                  <li key={item.id}>
+                    <button type="button" className="step-list__item" aria-current={index + 1 === number ? "step" : undefined} onClick={() => { setStepsOpen(false); navigate(index + 1); }}>
+                      {/* Left circle: check (as in Organizar) when done, laranja number when active, grey number ahead. */}
+                      <span className={done ? "step-list__marker" : "step-list__marker tutorial-step-number"} aria-hidden="true">
+                        {done ? <VerifiedCheck className="tutorial-step-check" size={28} /> : index + 1}
+                      </span>
+                      <span className="step-list__label">{item.label}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+        </aside>
         <section className="content-card tutorial-panel" aria-labelledby="tutorial-step-title">
           <div className="tutorial-progress-label"><span>{stepLabel}</span><span>{content.progress.completionLabelTemplate.replace("{percentage}", String(step.percentage))}</span></div>
           <progress max={100} value={step.percentage} aria-label={content.progress.title} />
@@ -101,15 +142,14 @@ export function TutorialParaibaDigitalPage() {
           {"description" in step && <p className="tutorial-description">{step.description}</p>}
           {"instructions" in step && <section className="tutorial-instructions">
             <h3>{step.instructionsTitle}</h3>
-            <ol>{step.instructions.map((instruction, index) => <li key={instruction}><span aria-hidden="true">{index + 1}</span>{instruction}</li>)}</ol>
+            <ol>{step.instructions.map((instruction, index) => <li key={instruction}><span aria-hidden="true">{index + 1}</span><div>{boldQuoted(instruction)}</div></li>)}</ol>
           </section>}
           {"cartaData" in step ? <>
             <TutorialCartaData />
             <p className="tutorial-edit">{step.editPrompt} <a href={withFluxo(step.editAction.href)}>{step.editAction.label}</a></p>
-          </> : number === 1 ? <a className="tutorial-access-link" href={officialUrl} target="_blank" rel="noopener noreferrer"
-            aria-label="Acessar a plataforma oficial do Paraíba Digital (abre em nova aba)">
-            <img className="tutorial-access-illustration" src={acessarPlataformaIllustration}
-            alt="Ilustração indicando o acesso à plataforma oficial do Paraíba Digital" />
+            <TutorialTip />
+          </> : "accessImage" in step ? <a className="tutorial-access-link" href={content.officialPlatformUrl} target="_blank" rel="noopener noreferrer">
+            <img className="tutorial-access-illustration" src={acessarPlataformaIllustration} alt={step.accessImage.alt} />
           </a> : <section className="tutorial-preview" aria-label={step.platformPreview.title}>
             <div className="tutorial-preview-bar"><span aria-hidden="true">🔴 🟠 🟢</span><span>{step.platformPreview.title}</span></div>
             <div className="tutorial-preview-body"><img src={computer} alt="" /><h3>{step.platformPreview.title}</h3><p>{step.platformPreview.placeholder}</p></div>
@@ -118,15 +158,16 @@ export function TutorialParaibaDigitalPage() {
           <SubtopicNav label={content.progress.title} actions={step.actions.map(action => ({
             kind: action.kind === "previous" ? "back" : action.kind,
             label: action.label,
-            onClick: () => action.kind === "finish" ? window.location.assign("/") : navigate(number + (action.kind === "previous" ? -1 : 1)),
+            onClick: () => action.kind === "finish" ? finish() : navigate(number + (action.kind === "previous" ? -1 : 1)),
           }))} />
         </section>
       </div>
-      {/* Below the tutorial: back to the previous page of the flow (not the previous tutorial step). */}
+      {/* Below the tutorial: back to the previous page of the flow (not the previous tutorial step).
+          Finishing is only in the card, on step 6. */}
       <div className="page-container">
-        <GuideFooter current="publicar" onFinish={() => window.location.assign("/")}
-          lockedHint={number < content.steps.length ? navegacaoEtapasContent.lockedHints.tutorial : undefined} />
+        <GuideFooter current="publicar" />
       </div>
+      {completed && <GuideCompletionDialog content={completion} onStay={() => setCompleted(false)} onLeave={leave} />}
     </div>
   );
 }

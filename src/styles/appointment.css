@@ -1,3 +1,4 @@
+/* "Preciso de ajuda": the gradient hero of "Explorar por etapas" (.explore-hero, in globals.css) and its own contact cards. */
 .site-main:has(.appointment-page) {
   width: 100%;
   max-width: none;
@@ -8,112 +9,27 @@
 .appointment-page {
   min-width: 0;
   padding-bottom: var(--space-16);
-  background: var(--color-white);
 }
 
-.appointment-hero {
-  color: var(--color-white);
-  background: linear-gradient(105deg, var(--azul-escuro) 0%, var(--color-explore-hero-end) 60%, var(--ciano-texto) 100%);
+/* "?" circles on the right of the hero (<HeroBubbles>), at any width with room beside the text. Absolute, so the
+   hero keeps the height of "Explorar por etapas". */
+.hero-bubbles { display: none; }
+@media (min-width: 761px) {
+  .appointment-page .explore-intro { position: relative; padding-right: 14rem; }
+  .hero-bubbles { display: block; position: absolute; top: 50%; right: 0; width: auto; height: 10.5rem; transform: translateY(-50%); }
 }
-
-.appointment-hero__inner {
-  padding: var(--space-8) 0 var(--space-12);
-}
-
-.appointment-hero .breadcrumb {
-  margin-bottom: var(--space-6);
-}
-
-.appointment-hero__content {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(18rem, .8fr);
-  align-items: center;
-  gap: var(--space-12);
-  min-height: 15rem;
-}
-
-.appointment-hero__content > div:first-child {
-  max-width: 42rem;
-}
-
-.appointment-hero__eyebrow {
-  margin-bottom: var(--space-2);
-  color: var(--ciano);
-  font-size: .875rem;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-
-.appointment-hero h1 {
-  max-width: 700px;
-  margin-bottom: var(--space-4);
-  color: var(--color-white);
-  font-size: clamp(2.5rem, 5vw, 3.75rem);
-  line-height: 1.05;
-}
-
-.appointment-hero__content p:last-child {
-  max-width: 38rem;
-  margin-bottom: 0;
-  color: var(--color-text-on-dark);
-  font-size: 1.05rem;
-  line-height: 1.65;
-}
-
-.appointment-hero__questions {
-  position: relative;
-  width: min(100%, 22rem);
-  aspect-ratio: 1.25;
-  justify-self: center;
-}
-
-.appointment-hero__questions span {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 4.2rem;
-  aspect-ratio: 1;
-  color: var(--color-white);
-  background: var(--ciano-texto);
-  border-radius: 50%;
-  font-size: 1.8rem;
-  font-weight: 800;
-}
-
-.appointment-hero__questions span:nth-child(1) { width: 8.4rem; top: 28%; left: 32%; background: var(--ciano); font-size: 3.4rem; }
-.appointment-hero__questions span:nth-child(2) { top: 6%; right: 8%; background: var(--roxo); }
-.appointment-hero__questions span:nth-child(3) { bottom: 12%; left: 7%; background: var(--ciano); }
-.appointment-hero__questions span:nth-child(4) { top: 20%; left: 15%; width: 3.2rem; background: var(--ciano-texto); }
-.appointment-hero__questions span:nth-child(5) { right: 13%; bottom: 10%; width: 3.2rem; background: var(--roxo); }
+.hero-bubbles__item { --bubble-ink: var(--color-white); }
+.hero-bubbles__circle { fill: var(--bubble-color); }
+.hero-bubbles text { fill: var(--bubble-ink); font-family: var(--font-display); font-weight: 800; }
+.hero-bubbles__item--ciano { --bubble-color: var(--ciano); }
+.hero-bubbles__item--laranja { --bubble-color: var(--laranja); }
+.hero-bubbles__item--azul { --bubble-color: color-mix(in srgb, var(--ciano-texto) 75%, var(--azul-escuro)); }
+.hero-bubbles__item--azul-claro { --bubble-color: color-mix(in srgb, var(--color-blue-light) 60%, var(--ciano-texto)); }
+.hero-bubbles__item--creme { --bubble-color: var(--laranja-claro); --bubble-ink: var(--laranja); }
+.hero-bubbles__dot { fill: color-mix(in srgb, var(--color-blue-light) 60%, var(--ciano-texto)); }
 
 .appointment-content {
-  padding-top: var(--space-10);
-}
-
-.appointment-channel-entry__intro {
-  max-width: 720px;
-  margin: 0 auto var(--space-8);
-  text-align: center;
-}
-
-.appointment-channel-entry__intro .eyebrow {
-  margin-bottom: var(--space-2);
-  color: var(--ciano-texto);
-  font-size: .78rem;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-}
-
-.appointment-channel-entry__intro h2 {
-  margin-bottom: var(--space-3);
-  color: var(--azul-escuro);
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
-}
-
-.appointment-channel-entry__intro > p:not(.eyebrow) {
-  color: var(--cinza-texto);
-  line-height: 1.65;
+  padding-top: var(--space-12);
 }
 
 .appointment-channel-grid {
@@ -126,26 +42,86 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: 17rem;
+  align-items: flex-start;
   padding: var(--space-8);
-  text-align: center;
   background: var(--color-white);
   border: 1px solid var(--cinza-borda);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-explore-card);
+  position: relative;
+  isolation: isolate;
+  transition: border-color 180ms ease;
 }
 
-.appointment-channel-card > svg { flex: 0 0 auto; color: var(--roxo); }
-.appointment-channel-card--email > svg { color: var(--azul-escuro); }
-.appointment-channel-card h3 { margin: 0; color: var(--azul-escuro); font-size: 1.35rem; }
-.appointment-channel-card > p { max-width: 30rem; margin: 0; color: var(--cinza-texto); line-height: 1.55; }
-.appointment-channel-card__unavailable { margin-top: auto; padding: var(--space-3); color: var(--azul-escuro); background: var(--amarelo-claro); border-left: 3px solid var(--amarelo); border-radius: var(--radius-sm); text-align: left; }
+/* Hover: the same effect as the "Explorar por etapas" cards (border and soft gradient in the card's colour),
+   with a lighter background. */
+.appointment-channel-card--email { --card-color: var(--ciano-texto); --card-hover-color: color-mix(in srgb, var(--ciano-claro) 50%, var(--color-white)); }
+/* Lilac border and almost white background: the full roxo looked too heavy next to the ciano card. */
+.appointment-channel-card--schedule { --card-color: color-mix(in srgb, var(--roxo) 45%, var(--color-white)); --card-hover-color: color-mix(in srgb, var(--roxo) 2%, var(--color-white)); }
+.appointment-channel-card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(35deg, var(--card-hover-color), var(--color-white) 90%); opacity: 0; transition: opacity 220ms ease; pointer-events: none; }
+.appointment-channel-card:has(:focus-visible) { border-color: var(--card-color); }
+.appointment-channel-card:has(:focus-visible)::before { opacity: 1; }
+@media (hover: hover) {
+  .appointment-channel-card:hover { border-color: var(--card-color); }
+  .appointment-channel-card:hover::before { opacity: 1; }
+}
+
+.appointment-channel-card__icon {
+  display: grid;
+  width: var(--space-12);
+  height: var(--space-12);
+  margin-bottom: var(--space-5);
+  place-items: center;
+  border-radius: var(--radius-explore-icon);
+}
+
+.appointment-channel-card--email .appointment-channel-card__icon { color: var(--ciano-texto); background: var(--ciano-icone-fundo); }
+.appointment-channel-card--schedule .appointment-channel-card__icon { color: var(--roxo); background: var(--roxo-claro); }
+.appointment-channel-card h2 { margin: 0 0 var(--space-2); color: var(--azul-escuro); font-size: 1.25rem; line-height: 1.3; }
+.appointment-channel-card > p { margin: 0 0 var(--space-6); color: var(--cinza-texto); line-height: 1.6; }
+.appointment-channel-card > p.appointment-alert { margin: var(--space-4) 0 0; color: var(--azul-escuro); }
+
+/* Last block of each card: same height and full width in both. */
+.appointment-email-box,
+.appointment-channel-card__unavailable {
+  flex: 1 0 auto;
+  width: 100%;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+}
+
+.appointment-email-box {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  align-items: center;
+  gap: 0 var(--space-4);
+  background: var(--ciano-clarissimo);
+}
+
+.appointment-email-box__address { margin: 0; line-height: 1.5; }
+.appointment-email-box__address span { display: block; color: var(--cinza-texto); font-size: .875rem; }
+.appointment-email-box__address strong { color: var(--azul-escuro); overflow-wrap: anywhere; user-select: text; }
+
+/* The shared copy control laid out in the box: button beside the address, message below. Copying does not go
+   to another page, so the button is ciano. */
+.appointment-email-box .email-copy-control { display: contents; }
+.appointment-email-box .email-copy-control__button { background: var(--ciano-texto); font-size: .875rem; border-radius: var(--radius-md); }
+.appointment-email-box .email-copy-control__button:hover:not(:disabled) { background: var(--ciano-texto-hover); }
+.appointment-email-box .email-copy-control__status { grid-column: 1 / -1; margin: var(--space-2) 0 0; color: var(--azul-escuro); font-size: .875rem; }
+.appointment-email-box .email-copy-control__status:empty { min-height: 0; margin: 0; }
+
+.appointment-channel-card__unavailable {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--azul-escuro);
+  background: var(--amarelo-claro);
+}
+
+.appointment-channel-card__unavailable > svg { flex-shrink: 0; margin-top: .125rem; color: var(--amarelo-texto); }
 .appointment-channel-card__unavailable strong { display: block; margin-bottom: var(--space-1); }
-.appointment-channel-card__unavailable p { margin: 0; line-height: 1.5; }
-.appointment-email-address { overflow-wrap: anywhere; }
-.appointment-email-address a { color: var(--azul-escuro); }
+.appointment-channel-card__unavailable p { margin: 0; font-size: .875rem; line-height: 1.5; }
 
 .appointment-button {
   display: inline-flex;
@@ -167,14 +143,14 @@
 }
 
 .appointment-button:disabled { cursor: not-allowed; opacity: .65; }
-.appointment-button--primary { color: var(--color-white); background: var(--color-action-forward); }
-.appointment-button--primary:hover:not(:disabled) { background: var(--color-action-forward-hover); }
+/* Actions that do not go forward: ciano. */
+.appointment-button--primary { color: var(--color-white); background: var(--ciano-texto); }
+.appointment-button--primary:hover:not(:disabled) { background: var(--ciano-texto-hover); }
 /* Forward buttons (with the right arrow): the same orange as every other forward button. */
 .appointment-button--forward { background: var(--color-action-forward); }
 .appointment-button--forward:hover:not(:disabled) { background: var(--color-action-forward-hover); }
 .appointment-button--secondary { color: var(--azul-escuro); background: var(--color-white); border-color: var(--azul-escuro); }
 .appointment-button--secondary:hover:not(:disabled) { background: var(--color-neutral-100); }
-.appointment-channel-card .appointment-button { margin-top: auto; }
 
 .appointment-alert,
 .appointment-feedback {
@@ -331,21 +307,22 @@
 .appointment-stage-card h2:focus,
 .appointment-result h2:focus { outline: 3px solid var(--laranja); outline-offset: 4px; }
 
+/* Two narrow cards: the button goes below the address, so the address does not break. */
+@media (max-width: 1000px) {
+  .appointment-email-box { grid-template-columns: minmax(0, 1fr); }
+  .appointment-email-box .email-copy-control__button { margin-top: var(--space-3); }
+}
+
 @media (max-width: 760px) {
-  .appointment-hero__inner { padding-block: var(--space-6) var(--space-8); }
-  .appointment-hero__content { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); min-height: 0; }
-  .appointment-hero__questions { width: min(16rem, 75%); aspect-ratio: 1.5; }
-  .appointment-hero__questions span:nth-child(1) { width: 6.5rem; font-size: 2.6rem; }
+  .appointment-channel-card { padding: var(--space-6); }
   .appointment-content { padding-top: var(--space-8); }
   .appointment-channel-grid,
   .appointment-calendar-layout { grid-template-columns: minmax(0, 1fr); }
-  .appointment-channel-card { min-height: 0; padding: var(--space-6); }
   .appointment-stage-card__heading { flex-direction: column; }
   .appointment-text-button { align-self: flex-start; }
 }
 
 @media (max-width: 520px) {
-  .appointment-hero h1 { font-size: clamp(2.1rem, 11vw, 2.8rem); }
   .appointment-progress__step { font-size: .68rem; }
   .appointment-stage-card { padding: var(--space-4); }
   .appointment-calendar,
