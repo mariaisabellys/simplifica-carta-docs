@@ -692,6 +692,10 @@ textarea {
   line-height: var(--page-title-leading);
 }
 
+.help-page__intro h1 span {
+  color: var(--color-home-cyan);
+}
+
 .help-page__intro > p:not(.eyebrow) {
   max-width: 34rem;
   color: var(--cinza-texto);
@@ -700,6 +704,7 @@ textarea {
 
 .help-page__intro .eyebrow,
 .help-page__support .cta-banner__label {
+  color: #00b5d8;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -789,10 +794,16 @@ textarea {
 
 .help-page__support.cta-banner {
   margin-top: var(--space-12);
+  padding: var(--space-8) var(--space-10);
+  gap: var(--space-8);
+  background: var(--color-home-cta-background);
+  border: none;
+  border-radius: var(--radius-xl);
+  box-shadow: none;
 }
 
 .help-page__support .cta-banner__icon span {
-  font-size: 2rem;
+  font-size: 2.25rem;
   font-weight: 800;
 }
 

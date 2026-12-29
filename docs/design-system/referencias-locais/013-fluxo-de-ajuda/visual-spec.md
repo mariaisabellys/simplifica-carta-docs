@@ -32,7 +32,7 @@ histórica. O conteúdo resolvido pelos estados editoriais prevalece:
 
 - atendimento ativo: `Receba orientação...` e `Consultar atendimento`;
 - pendente/pausado/inválido: `Consulte os canais de apoio`, aviso verdadeiro e
-  `Ver canais de apoio`;
+  `Agendar visita`;
 - a FAQ permanece utilizável mesmo quando ambos os canais estão indisponíveis.
 
 As quatro perguntas, respostas, ordem e destinos vêm do TypeScript. O frame não

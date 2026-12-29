@@ -30,7 +30,7 @@ sobre listas candidatas ou exemplos anteriores nos demais documentos da 013:
 - nenhum card de suporte por e-mail e nenhuma FAQ adicional nesta pagina.
 
 A seção de apoio segue o [contrato compartilhado de canais](../../docs/arquitetura/contrato-canais-ajuda.md): atendimento ativo usa
-“Consultar atendimento ->”; pendente/pausado usa “Ver canais de apoio ->”, com
+“Consultar atendimento ->”; pendente/pausado usa “Agendar visita ->”, com
 aviso verdadeiro. Em ambos, destino canônico da 014 abre a entrada compartilhada.
 Título e CTA fixos “Agende/Agendar visita” no conteúdo atual ainda precisam de migração.
 

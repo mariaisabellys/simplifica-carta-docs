@@ -40,7 +40,7 @@ for (const appointment of ["ativo", "pendente", "pausado"]) {
         const result = resolveSupportPresentation(input, context);
         assert.equal(result.faqSupport.action.href, "/agenda-teste");
         assert.equal(result.faqSupport.action.label, appointment === "ativo"
-          ? "Consultar atendimento ->" : "Ver canais de apoio ->");
+          ? "Consultar atendimento ->" : "Agendar visita ->");
         if (appointment === "ativo") {
           assert.equal(result.appointment.action.kind,
             context === "atendimento-agendado" ? "open-calendar" : "navigate");
@@ -83,7 +83,7 @@ test("current content consumes the canonical state, address and destinations", (
   assert.equal(supportChannels["suporte-email"].status, "ativo");
   assert.equal(helpPageContent.faq.items.length, 4);
   assert.equal(helpPageContent.support.title, "Consulte os canais de apoio");
-  assert.equal(helpPageContent.support.action.label, "Ver canais de apoio ->");
+  assert.equal(helpPageContent.support.action.label, "Agendar visita ->");
   assert.equal(helpPageContent.support.action.href, supportDestinations["atendimento-agendado"]);
   assert.equal(helpPageContent.support.notice, supportChannels["atendimento-agendado"].notice);
   const cards = getHelpChannelsContent("atendimento-agendado").channels;
